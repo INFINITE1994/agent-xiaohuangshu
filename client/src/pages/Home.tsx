@@ -40,12 +40,37 @@ import {
   hashAuthorCode,
   type EncryptedPrivatePayload,
 } from "@/lib/private-content";
-import { copyInitialContent, displayNumber, excerpt, initialContent, makeDraft, mergePrivateOverrides, partOrder, type ContentItem, type Draft } from "@/lib/tutorial-content";
+import { copyInitialContent, displayNumber, excerpt, getPartOrder, initialContent, LANGUAGE_STORAGE_KEY, makeDraft, mergePrivateOverrides, type ContentItem, type Draft, type TutorialLanguage } from "@/lib/tutorial-content";
+
+const resolveInitialLanguage = (): TutorialLanguage => {
+  const param = new URLSearchParams(window.location.search).get("lang")?.toLowerCase();
+  if (param === "en") return "en";
+  if (param === "zh") return "zh";
+  return window.localStorage.getItem(LANGUAGE_STORAGE_KEY) === "en" ? "en" : "zh";
+};
 
 export default function Home() {
   const [, setLocation] = useLocation();
   const cloudSyncEnabled = isCloudSyncEnabled();
-  const [content, setContent] = useState<ContentItem[]>(copyInitialContent);
+  const [language, setLanguage] = useState<TutorialLanguage>(resolveInitialLanguage);
+  const [zhContent, setZhContent] = useState<ContentItem[]>(() => copyInitialContent("zh"));
+  const enContent = useMemo(() => copyInitialContent("en"), []);
+  const content = language === "en" ? enContent : zhContent;
+  const setContent = setZhContent;
+  const isEn = language === "en";
+
+  const switchLanguage = (nextLang: TutorialLanguage) => {
+    setLanguage(nextLang);
+    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLang);
+    const url = new URL(window.location.href);
+    if (nextLang === "en") url.searchParams.set("lang", "en");
+    else url.searchParams.delete("lang");
+    window.history.replaceState({}, "", url.toString());
+  };
+
+  useEffect(() => {
+    document.documentElement.lang = isEn ? "en" : "zh-CN";
+  }, [isEn]);
   const [selectedId, setSelectedId] = useState(() => {
     const savedId = window.localStorage.getItem(SELECTED_STORAGE_KEY);
     return savedId ?? initialContent[0]?.id ?? "";
@@ -237,12 +262,14 @@ export default function Home() {
     return content.filter((item) => [item.part, item.title, item.markdown].join(" ").toLowerCase().includes(keyword));
   }, [content, query]);
 
+  const activePartOrder = useMemo(() => getPartOrder(content), [content]);
+
   const visibleParts = useMemo(() => {
-    const existingParts = Array.from(new Set([...partOrder, ...content.map((item) => item.part)]));
+    const existingParts = Array.from(new Set([...activePartOrder, ...content.map((item) => item.part)]));
     return existingParts
       .map((part) => ({ part, items: visibleItems.filter((item) => item.part === part) }))
       .filter(({ items }) => items.length > 0);
-  }, [content, visibleItems]);
+  }, [activePartOrder, content, visibleItems]);
 
   const selectItem = (id: string) => {
     persistSelectedId(id);
@@ -365,7 +392,7 @@ export default function Home() {
     if (!(await persistContent(restored))) return;
     persistSelectedId(restored[0]?.id ?? "");
     setQuery("");
-    toast.success("已恢复基础教程 V0.1。\n");
+    toast.success("已恢复基础教程 V0.2。\n");
   };
 
   const exportPdf = async () => {
@@ -392,9 +419,19 @@ export default function Home() {
           <div class="markdown-body">${renderMarkdown(item.markdown)}</div>
         </section>`)
       .join("");
-    const exportMarkup = `
+    const exportMarkup = isEn
+      ? `
       <section class="pdf-cover">
-        <p>AGENT小黄书 · V0.1</p>
+        <p>AGENT YELLOW BOOK · V0.2</p>
+        <h1>Agent Yellow Book</h1>
+        <h2>From Zero to Shippable AI Agents</h2>
+        <div><span>Complete Guide Export</span><span>${exportContent.length} Units</span></div>
+      </section>
+      <section class="pdf-directory"><p>CONTENTS</p><h2>Table of Contents</h2><ol>${directory}</ol></section>
+      <main>${chapters}</main>`
+      : `
+      <section class="pdf-cover">
+        <p>AGENT小黄书 · V0.2</p>
         <h1>Agent小黄书</h1>
         <h2>从零基础到可交付的能力</h2>
         <div><span>完整教程导出</span><span>${exportContent.length} 个内容单元</span></div>
@@ -405,7 +442,7 @@ export default function Home() {
 
     try {
       printWindow.document.open();
-      printWindow.document.write(`<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8" /><base href="${baseHref}" /><title>Agent小黄书｜完整教程</title><style>
+      printWindow.document.write(`<!doctype html><html lang="${isEn ? "en" : "zh-CN"}"><head><meta charset="UTF-8" /><base href="${baseHref}" /><title>${isEn ? "Agent Yellow Book | Complete Guide" : "Agent小黄书｜完整教程"}</title><style>
         @page { size: A4; margin: 12mm 10mm; }
         html,body { margin:0; background:#fffdf8; color:#20201d; font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
         .full-pdf-export { width:100%; background:#fffdf8; }
@@ -535,7 +572,7 @@ export default function Home() {
                 title={item.title}
               >
                 <span className="chapter-number">{displayNumber(item)}</span>
-                <span className="truncate">{item.title.replace(/^第\s*\d+\s*章\s*/, "")}</span>
+                <span className="truncate">{item.title.replace(/^(第\s*\d+\s*章\s*|Chapter\s*\d+:\s*)/i, "")}</span>
                 {item.isCustom && <span className="chapter-count">改</span>}
               </button>
             ))}
@@ -559,12 +596,12 @@ export default function Home() {
             <span><span className="brand-kicker">THE PRACTICAL GUIDE</span><span className="brand-name">Agent小黄书</span></span>
           </a>
           <div className="mt-12 flex min-h-0 flex-1 flex-col">
-            <div className="flex items-end justify-between"><p className="rail-label">全书目录</p><span className="rail-count">{content.length} 节</span></div>
+            <div className="flex items-end justify-between"><p className="rail-label">{isEn ? "Contents" : "全书目录"}</p><span className="rail-count">{content.length} {isEn ? "units" : "节"}</span></div>
             <div className="mt-4 min-h-0 flex-1 overflow-y-auto pr-1">{renderSectionLinks()}</div>
           </div>
           <div className="mt-6 border-t border-[#20201d]/10 pt-5">
-            <p className="rail-label">说明</p>
-            <p className="mt-3 text-sm leading-6 text-[#20201d]/62">你可导出整本教程为 PDF，也可随时恢复原始全文。</p>
+            <p className="rail-label">{isEn ? "About" : "说明"}</p>
+            <p className="mt-3 text-sm leading-6 text-[#20201d]/62">{isEn ? "Export the full guide or any chapter to PDF/Markdown. Author Workbench manages the primary Chinese edition." : "你可导出整本教程为 PDF，也可随时恢复原始全文。"}</p>
             {isAuthor ? <button type="button" onClick={resetContent} className="rail-reset mt-4"><RotateCcw size={14} /> 恢复原始教程</button> : <button type="button" onClick={() => setAuthorDialogOpen(true)} className="rail-reset mt-4"><LockKeyhole size={14} /> 作者解锁</button>}
           </div>
         </aside>
@@ -575,10 +612,14 @@ export default function Home() {
               <a href="#top" className="brand-lockup masthead flex items-center gap-2 lg:hidden" aria-label="返回页面顶部">
                 <span className="brand-mark h-8 w-8"><img src={staticAssetUrl("agent-book-mark.webp")} alt="" /></span><span className="brand-name text-[1.05rem]">Agent小黄书</span>
               </a>
-              <div className="hidden items-center gap-2 text-xs font-medium tracking-[0.12em] text-[#20201d]/52 md:flex"><span className="h-2 w-2 rounded-full bg-[#e94e1b]" /> 持续更新 V0.1</div>
+              <div className="hidden items-center gap-2 text-xs font-medium tracking-[0.12em] text-[#20201d]/52 md:flex"><span className="h-2 w-2 rounded-full bg-[#e94e1b]" /> {isEn ? "Updated Edition V0.2" : "持续更新 V0.2"}</div>
               <div className="ml-auto flex items-center gap-2">
+                <div className="inline-flex items-center rounded-full border border-[#20201d]/18 bg-[#ebe5d8]/80 p-0.5 text-xs font-semibold" role="group" aria-label="Language switch">
+                  <button type="button" onClick={() => switchLanguage("zh")} aria-pressed={!isEn} data-lang-switch="zh" className={`rounded-full px-2.5 py-1 transition ${!isEn ? "bg-[#20201d] text-[#f4f0e7]" : "text-[#20201d]/68 hover:text-[#20201d]"}`}>中文</button>
+                  <button type="button" onClick={() => switchLanguage("en")} aria-pressed={isEn} data-lang-switch="en" className={`rounded-full px-2.5 py-1 transition ${isEn ? "bg-[#20201d] text-[#f4f0e7]" : "text-[#20201d]/68 hover:text-[#20201d]"}`}>English</button>
+                </div>
                 {isAuthor ? <><button type="button" className="top-action hidden md:inline-flex" onClick={() => openAuthorWorkbench(selectedItem.id)}><FilePenLine size={16} /> 编辑排版</button><button type="button" className="top-action hidden sm:inline-flex" onClick={() => openAuthorWorkbench()}><LayoutList size={16} /> 作者工作台</button><button type="button" className="author-status hidden lg:inline-flex" onClick={exitAuthorMode}><LogOut size={14} /> 退出作者模式</button></> : <button type="button" className="top-action hidden sm:inline-flex" onClick={() => setAuthorDialogOpen(true)}><LockKeyhole size={16} /> 作者解锁</button>}
-                <button type="button" className="top-action top-action-primary" onClick={exportPdf} disabled={exporting}><Download size={16} /> <span className="hidden sm:inline">{exporting ? "正在导出" : "导出整本 PDF"}</span></button>
+                <button type="button" className="top-action top-action-primary" onClick={exportPdf} disabled={exporting}><Download size={16} /> <span className="hidden sm:inline">{isEn ? (exporting ? "Exporting" : "Export Full PDF") : (exporting ? "正在导出" : "导出整本 PDF")}</span></button>
                 <button type="button" className="mobile-menu sm:hidden" onClick={() => setMenuOpen(true)} aria-label="打开目录"><Menu size={20} /></button>
               </div>
             </div>
@@ -601,21 +642,21 @@ export default function Home() {
               <div className="relative z-10 flex min-h-[340px] max-w-[705px] flex-col justify-between p-7 sm:p-10 lg:min-h-[400px] lg:p-12">
                 <div className="eyebrow-row"><span>INFINITE</span></div>
                 <div><p className="hero-overline">AGENT小黄书 · LEARN AI FROM SCRATCH</p><h1 id="hero-title" className="hero-title">Agent<em>小黄书</em></h1><p className="hero-copy">抖音：001_INFINITE<span className="ml-8">X：@INFINITE_LIU</span></p></div>
-                <div className="flex flex-wrap gap-3"><button type="button" onClick={() => selectItem(content[0]?.id ?? "")} className="ink-button">从导读开始 <ArrowRight size={17} /></button>{isAuthor ? <button type="button" onClick={() => openAuthorWorkbench()} className="ghost-ink-button"><Plus size={17} /> 进入作者工作台</button> : <button type="button" onClick={() => setAuthorDialogOpen(true)} className="ghost-ink-button"><LockKeyhole size={17} /> 作者解锁后管理</button>}</div>
+                <div className="flex flex-wrap gap-3"><button type="button" onClick={() => selectItem(content[0]?.id ?? "")} className="ink-button">{isEn ? "Start Reading" : "从导读开始"} <ArrowRight size={17} /></button>{isAuthor ? <button type="button" onClick={() => openAuthorWorkbench()} className="ghost-ink-button"><Plus size={17} /> 进入作者工作台</button> : <button type="button" onClick={() => setAuthorDialogOpen(true)} className="ghost-ink-button"><LockKeyhole size={17} /> 作者解锁后管理</button>}</div>
               </div>
             </section>
 
             <section className="reading-shell mt-9 lg:mt-12" id="reading-canvas">
               <div className="reading-heading border-b border-[#20201d]/14 pb-6">
-                <div><p className="eyebrow">{selectedItem.part}</p><div className="mt-3 flex flex-wrap items-center justify-between gap-5"><h2 className="content-title">正在阅读</h2><div className="stat-rack"><div><strong>{content.length}</strong><span>内容单元</span></div><div><strong>{partOrder.length}</strong><span>篇章与附录</span></div><div><strong>{cloudSyncEnabled ? "云端" : "本地"}</strong><span>{cloudSyncEnabled ? "已发布" : "可编辑"}</span></div></div></div></div>
+                <div><p className="eyebrow">{selectedItem.part}</p><div className="mt-3 flex flex-wrap items-center justify-between gap-5"><h2 className="content-title">{isEn ? "Now Reading" : "正在阅读"}</h2><div className="stat-rack"><div><strong>{content.length}</strong><span>{isEn ? "Units" : "内容单元"}</span></div><div><strong>{activePartOrder.length}</strong><span>{isEn ? "Parts" : "篇章与附录"}</span></div><div><strong>{isEn ? "EN / 中文" : (cloudSyncEnabled ? "云端" : "本地")}</strong><span>{isEn ? "Bilingual" : (cloudSyncEnabled ? "已发布" : "可编辑")}</span></div></div></div></div>
               </div>
               <div className="print-hidden flex flex-col gap-3 border-b border-[#20201d]/10 py-5 sm:flex-row sm:items-center sm:justify-between">
-                <label className="search-field"><Search size={17} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜索教程正文、章节标题" aria-label="搜索教程内容" />{query && <button type="button" onClick={() => setQuery("")} aria-label="清空搜索"><X size={15} /></button>}</label>
-                <div className="flex items-center gap-2"><span className="hidden text-xs tracking-[0.12em] text-[#20201d]/50 sm:block">{visibleItems.length} 个结果</span>{isAuthor && <button type="button" onClick={() => openAuthorWorkbench()} className="add-content-button"><FilePlus2 size={16} /> 作者工作台</button>}</div>
+                <label className="search-field"><Search size={17} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={isEn ? "Search chapters, commands, terms..." : "搜索教程正文、章节标题"} aria-label={isEn ? "Search tutorial content" : "搜索教程内容"} />{query && <button type="button" onClick={() => setQuery("")} aria-label="清空搜索"><X size={15} /></button>}</label>
+                <div className="flex items-center gap-2"><span className="hidden text-xs tracking-[0.12em] text-[#20201d]/50 sm:block">{visibleItems.length} {isEn ? "results" : "个结果"}</span>{isAuthor && <button type="button" onClick={() => openAuthorWorkbench()} className="add-content-button"><FilePlus2 size={16} /> 作者工作台</button>}</div>
               </div>
 
               {query && (
-                <div className="print-hidden search-results"><p className="eyebrow">搜索结果</p><div className="mt-3 grid gap-2 md:grid-cols-2">{visibleItems.map((item) => <button type="button" key={item.id} onClick={() => selectItem(item.id)} className={`search-result ${selectedItem.id === item.id ? "is-current" : ""}`}><span>{displayNumber(item)}</span><strong>{item.title}</strong><p>{excerpt(item.markdown)}</p></button>)}</div></div>
+                <div className="print-hidden search-results"><p className="eyebrow">{isEn ? "Search Results" : "搜索结果"}</p><div className="mt-3 grid gap-2 md:grid-cols-2">{visibleItems.map((item) => <button type="button" key={item.id} onClick={() => selectItem(item.id)} className={`search-result ${selectedItem.id === item.id ? "is-current" : ""}`}><span>{displayNumber(item)}</span><strong>{item.title}</strong><p>{excerpt(item.markdown, language)}</p></button>)}</div></div>
               )}
 
               <article id="pdf-root" className="reader-paper mt-7">
@@ -626,22 +667,22 @@ export default function Home() {
                 </header>
                 <div className="reader-rule" />
                 <div className="chapter-export-bar print-hidden" aria-label="当前章节导出">
-                  <div><span>READER EXPORT</span><p>将当前章节带走，适合离线学习与笔记整理。</p></div>
+                  <div><span>READER EXPORT</span><p>{isEn ? "Save this chapter for offline reading or notes." : "将当前章节带走，适合离线学习与笔记整理。"}</p></div>
                   <div className="chapter-export-actions">
-                    <button type="button" onClick={() => { void openChapterPdfExport(selectedItem).then(() => toast.success("已打开当前章节打印窗口，请选择“另存为 PDF”。")).catch((error) => toast.error(error instanceof Error ? error.message : "当前章节 PDF 导出准备失败，请重试。")); }} title="打开打印窗口，可另存为 PDF"><Download size={15} /> 导出本节 PDF</button>
-                    <button type="button" onClick={() => { downloadChapterMarkdown(selectedItem); toast.success("当前章节的 Markdown 文件已开始下载。"); }} title="下载当前章节的原始 Markdown"><Download size={15} /> 下载 Markdown</button>
+                    <button type="button" onClick={() => { void openChapterPdfExport(selectedItem, language).then(() => toast.success(isEn ? "Print dialog opened—choose 'Save as PDF'." : "已打开当前章节打印窗口，请选择“另存为 PDF”。")).catch((error) => toast.error(error instanceof Error ? error.message : (isEn ? "Chapter PDF export failed. Please try again." : "当前章节 PDF 导出准备失败，请重试。"))); }} title={isEn ? "Open print dialog to save as PDF" : "打开打印窗口，可另存为 PDF"}><Download size={15} /> {isEn ? "Export Chapter PDF" : "导出本节 PDF"}</button>
+                    <button type="button" onClick={() => { downloadChapterMarkdown(selectedItem, language); toast.success(isEn ? "Chapter Markdown download started." : "当前章节的 Markdown 文件已开始下载。"); }} title={isEn ? "Download chapter as Markdown" : "下载当前章节的原始 Markdown"}><Download size={15} /> {isEn ? "Download Markdown" : "下载 Markdown"}</button>
                   </div>
                 </div>
                 <div className="markdown-body" onClick={handleTutorialCopy} dangerouslySetInnerHTML={{ __html: selectedMarkdownHtml }} />
               </article>
 
               <nav className="print-hidden reader-navigation" aria-label="章节翻页">
-                <button type="button" disabled={selectedIndex <= 0} onClick={() => selectItem(content[selectedIndex - 1]?.id ?? "")}><ArrowLeft size={17} /><span><small>上一节</small>{selectedIndex > 0 ? content[selectedIndex - 1].title : "已经是第一节"}</span></button>
-                <button type="button" disabled={selectedIndex >= content.length - 1} onClick={() => selectItem(content[selectedIndex + 1]?.id ?? "")}><span className="text-right"><small>下一节</small>{selectedIndex < content.length - 1 ? content[selectedIndex + 1].title : "已经是最后一节"}</span><ArrowRight size={17} /></button>
+                <button type="button" disabled={selectedIndex <= 0} onClick={() => selectItem(content[selectedIndex - 1]?.id ?? "")}><ArrowLeft size={17} /><span><small>{isEn ? "Previous" : "上一节"}</small>{selectedIndex > 0 ? content[selectedIndex - 1].title : (isEn ? "First unit" : "已经是第一节")}</span></button>
+                <button type="button" disabled={selectedIndex >= content.length - 1} onClick={() => selectItem(content[selectedIndex + 1]?.id ?? "")}><span className="text-right"><small>{isEn ? "Next" : "下一节"}</small>{selectedIndex < content.length - 1 ? content[selectedIndex + 1].title : (isEn ? "Last unit" : "已经是最后一节")}</span><ArrowRight size={17} /></button>
               </nav>
             </section>
           </main>
-          <footer className="print-hidden mx-5 border-t border-[#20201d]/12 py-7 text-xs tracking-[0.08em] text-[#20201d]/48 sm:mx-8 lg:mx-10 xl:mx-14"><div className="flex flex-wrap justify-between gap-3"><span>AGENT小黄书 · 专为小白提供的完整教程</span><span>作者：INFINITE</span></div></footer>
+          <footer className="print-hidden mx-5 border-t border-[#20201d]/12 py-7 text-xs tracking-[0.08em] text-[#20201d]/48 sm:mx-8 lg:mx-10 xl:mx-14"><div className="flex flex-wrap justify-between gap-3"><span>{isEn ? "AGENT YELLOW BOOK · Practical AI Agent Guide for Beginners" : "AGENT小黄书 · 专为小白提供的完整教程"}</span><span>{isEn ? "Author: INFINITE" : "作者：INFINITE"}</span></div></footer>
         </div>
       </div>
 

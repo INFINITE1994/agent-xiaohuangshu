@@ -83,7 +83,8 @@ server/
   sync-api.mjs            Render 同步 API
   sql/                    SQLPub 初始化脚本
 source/
-  agent-xiaohuangshu.md   教程原稿
+  agent-xiaohuangshu.md     中文教程原稿
+  agent-xiaohuangshu.en.md  英文教程原稿（English edition）
 scripts/
   prepare-github-pages.mjs  Pages 规范 URL、robots 与 sitemap 生成
 ```

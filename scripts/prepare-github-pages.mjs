@@ -31,18 +31,48 @@ if (!siteUrl) {
   process.exit(0);
 }
 
+const enSiteUrl = `${siteUrl}?lang=en`;
 const [indexHtml, today] = [
   await readFile(path.join(outputDirectory, "index.html"), "utf8"),
   new Date().toISOString().slice(0, 10),
 ];
 const heroImageUrl = new URL("offline-assets/agent-book-hero.webp", siteUrl).href;
-const canonicalTags = `<link rel="canonical" href="${siteUrl}" />\n    <meta property="og:url" content="${siteUrl}" />`;
+const canonicalTags = [
+  `<link rel="canonical" href="${siteUrl}" />`,
+  `<link rel="alternate" hreflang="zh-CN" href="${siteUrl}" />`,
+  `<link rel="alternate" hreflang="en" href="${enSiteUrl}" />`,
+  `<link rel="alternate" hreflang="x-default" href="${siteUrl}" />`,
+  `<meta property="og:url" content="${siteUrl}" />`,
+].join("\n    ");
 const enrichedIndexHtml = indexHtml
   .replace('meta property="og:image" content="./offline-assets/agent-book-hero.webp"', `meta property="og:image" content="${heroImageUrl}"`)
   .replace("</head>", `    ${canonicalTags}\n  </head>`);
 
 const robots = `User-agent: *\nAllow: /\nSitemap: ${siteUrl}sitemap.xml\n`;
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n  <url>\n    <loc>${escapeXml(siteUrl)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n    <image:image>\n      <image:loc>${escapeXml(heroImageUrl)}</image:loc>\n      <image:title>Agent小黄书：AI 智能体实践指南</image:title>\n    </image:image>\n  </url>\n</urlset>\n`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>${escapeXml(siteUrl)}</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="${escapeXml(siteUrl)}" />
+    <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(enSiteUrl)}" />
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>${escapeXml(heroImageUrl)}</image:loc>
+      <image:title>Agent小黄书：AI 智能体实践指南</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>${escapeXml(enSiteUrl)}</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="${escapeXml(siteUrl)}" />
+    <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(enSiteUrl)}" />
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+</urlset>
+`;
 const staticRouteFallback = `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8" /><meta name="robots" content="noindex" /><title>正在打开 Agent小黄书</title></head><body><script>
   (function () {
     var siteBase = ${JSON.stringify(new URL(siteUrl).pathname)};
