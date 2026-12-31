@@ -2,7 +2,7 @@
 
 > A practical guide to AI agents for complete beginners, together with a continuously maintained, publicly published bilingual tutorial website.
 
-**Current version: V0.3 · Updated 2026-12-31**
+**Current version: V0.4 · Updated 2026-12-31**
 
 [中文](./README.md) · English
 
@@ -10,7 +10,7 @@
 
 ## About
 
-The guide takes readers from understanding AI agents and setting up their environment to learning standard development workflows and practical ways to earn with AI. The primary edition is in Simplified Chinese, and a full English edition is also available. The book contains **27 focused units** across **8 parts and appendices**.
+The guide takes readers from understanding AI agents and setting up their environment to learning standard development workflows and practical ways to earn with AI. The primary edition is in Simplified Chinese, and a full English edition is also available. The book contains **30 focused units** across **10 parts and appendices**.
 
 The website opens in Simplified Chinese by default. Use the **中文 / English** switch at the top of the page, or open [?lang=en](https://infinite1994.github.io/agent-xiaohuangshu/?lang=en) directly. Both languages support Markdown export for individual chapters and PDF export for individual chapters or the entire book.
 

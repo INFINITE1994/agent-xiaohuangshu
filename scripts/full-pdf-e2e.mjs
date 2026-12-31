@@ -15,7 +15,7 @@ try {
   await button.click();
   const popup = await popupPromise;
   await popup.waitForLoadState("domcontentloaded");
-  if ((await popup.locator(".pdf-chapter").count()) !== 27) throw new Error("整本 PDF 打印文档未包含全部教程内容");
+  if ((await popup.locator(".pdf-chapter").count()) !== 30) throw new Error("整本 PDF 打印文档未包含全部教程内容");
   if (!(await popup.getByRole("heading", { name: "目录" }).isVisible())) throw new Error("整本 PDF 打印文档缺少目录页");
 
   await context.close();
