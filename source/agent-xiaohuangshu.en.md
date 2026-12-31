@@ -1,11 +1,11 @@
-# Agent Yellow Book (V0.4.1 · Updated Dec 31, 2026)
+# Agent Yellow Book (V0.4.2 · Updated Jan 1, 2027)
 
 > A practical late-2026 handbook covering AI agent fundamentals, frontier agent engineering, 3 end-to-end 0-to-1 hands-on project walkthroughs, and realistic monetization.
 
 <!-- unit: book-introduction | part: Preface & Getting Started -->
-## Agent Yellow Book: From Zero to Shippable AI Agents (V0.4.1)
+## Agent Yellow Book: From Zero to Shippable AI Agents (V0.4.2)
 
-> **Edition Note: V0.4.1 (Updated Dec 31, 2026)**
+> **Edition Note: V0.4.2 (Updated Jan 1, 2027)**
 > This is a practical **AI Agent handbook** written for everyday people, knowledge workers, and solo creators. You do not need to be a professional programmer: if you can describe what you want clearly, copy-paste commands, and verify results step by step, you can turn ideas into working web apps, automations, and shippable projects with late-2026 AI tools.
 
 ### What Is New in V0.4?
@@ -991,7 +991,7 @@ Agents that can edit files, run terminal commands, and browse the web need clear
 ---
 
 <!-- unit: section-1514 | part: Appendices & Resources -->
-## Appendix A: Command Cheat Sheet (V0.4.1)
+## Appendix A: Command Cheat Sheet (V0.4.2)
 
 ### 1. Claude Code (Official Native Installer)
 ```bash
@@ -1107,6 +1107,9 @@ git log --oneline -n 10
 | **DeepSeek-V4.1-Flash** (`deepseek-flash`) | Peak $0.30 / **Off-peak $0.15** | Peak **$0.006** / **Off-peak $0.003** | Peak $1.20 / **Off-peak $0.60** | 1M context, Vision, Anthropic format; server-side web search free per-call since Nov 18, 2026 (`api-docs.deepseek.com`) |
 | **DeepSeek-V4-Pro** (`deepseek-v4-pro`) | Peak $1.32 / **Off-peak $0.66** | Peak $0.044 / **Off-peak $0.022** | Peak $3.96 / **Off-peak $1.98** | 1M context flagship reasoning |
 | **Grok 4.7 (xAI)** | $2.00 (<200K input) | $0.50 | $6.00 | Real-time info & multimodal |
+| **Gemini 3.8 Flash / 3.6 Flash (Google)** | **$1.50** | **$0.15** | **$7.50** (incl. thinking tokens) | Standard paid pricing starting Jan 1, 2027; see below |
+
+> **Gemini API price change**: Starting January 1, 2027, standard paid pricing on the Google Gemini Developer API doubles for Gemini 3.8 Flash (`gemini-3.8-flash`) and Gemini 3.6 Flash (`gemini-3.6-flash`); the previous prices apply through December 31, 2026. Per million (1M) tokens, uncached input goes from $0.75 to $1.50, cached input from $0.075 to $0.15, and output from $3.75 to $7.50. Output charges also include the tokens the model uses for internal thinking. There are two kinds of caching: the automatic caching Gemini uses by default has no storage fee, while caches you create manually incur a storage fee of $1.00 per million tokens per hour. The free tier has usage limits; within those limits, the input, output, and caching listed above remain free of charge. Estimate costs using the new prices, and start with a small task to check actual usage. Source: [Official Google Gemini API pricing page](https://ai.google.dev/gemini-api/docs/pricing).
 
 ---
 
@@ -1507,9 +1510,9 @@ If you only want to remember the most common ones, these 6 are enough:
 <!-- unit: section-1706 | part: Part 8: Safety & Compliance -->
 ## Epilogue: Start Directing Agents Today
 
-You have finished **Agent Yellow Book V0.4.1** (late-2026 edition).
+You have finished **Agent Yellow Book V0.4.2**.
 
-Tools will keep changing next year—new models will launch and older ones will retire. What stays timeless are three habits:
+Tools will keep changing—new models will launch and older ones will retire. What stays timeless are three habits:
 1. **Ship first, polish second**: Pick one walkthrough from Chapters 13, 14, or 15 and publish your first working project today.
 2. **Lead with specs, guard with verification**: You do not need to memorize syntax to build useful software—you need clear goals and strict checks.
 3. **Respect real business value and compliance**: Ignore overnight-riches hype, stay compliant, and solve real problems for real people.

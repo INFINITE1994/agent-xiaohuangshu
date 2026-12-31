@@ -2,7 +2,7 @@
 
 > A practical guide to AI agents for complete beginners, together with a continuously maintained, publicly published bilingual tutorial website.
 
-**Current version: V0.4.1 · Updated 2026-12-31**
+**Current version: V0.4.2 · Updated 2027-01-01**
 
 [中文](./README.md) · English
 
