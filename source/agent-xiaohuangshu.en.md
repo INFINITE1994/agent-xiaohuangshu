@@ -1,11 +1,11 @@
-# Agent Yellow Book (V0.4 · Major Overhaul Dec 31, 2026)
+# Agent Yellow Book (V0.4.1 · Updated Dec 31, 2026)
 
 > A practical late-2026 handbook covering AI agent fundamentals, frontier agent engineering, 3 end-to-end 0-to-1 hands-on project walkthroughs, and realistic monetization.
 
 <!-- unit: book-introduction | part: Preface & Getting Started -->
-## Agent Yellow Book: From Zero to Shippable AI Agents (V0.4)
+## Agent Yellow Book: From Zero to Shippable AI Agents (V0.4.1)
 
-> **Edition Note: V0.4 (Major Overhaul — Dec 31, 2026)**
+> **Edition Note: V0.4.1 (Updated Dec 31, 2026)**
 > This is a practical **AI Agent handbook** written for everyday people, knowledge workers, and solo creators. You do not need to be a professional programmer: if you can describe what you want clearly, copy-paste commands, and verify results step by step, you can turn ideas into working web apps, automations, and shippable projects with late-2026 AI tools.
 
 ### What Is New in V0.4?
@@ -23,7 +23,7 @@
 <!-- unit: section-8 | part: Preface & Getting Started -->
 ## How to Use This Guide
 
-This book has **8 main parts (10 sections including Preface & Appendices) and 30 focused units**. You do not need to read linearly—pick the path that fits your goal today:
+This book has **8 main parts (10 sections including Preface & Appendices) and 31 focused units**. You do not need to read linearly—pick the path that fits your goal today:
 
 | Your Situation | Recommended Path | Fastest Win |
 | --- | --- | --- |
@@ -186,6 +186,8 @@ Instead of memorizing dozens of model IDs, pick by job tier:
 
 - **MCP (Model Context Protocol)** is the universal USB-C port connecting AI agents to external tools (browsers, GitHub, databases, Notion).
 - **Agent Skills (`SKILL.md`)** are portable workflow recipes. In 2026, MCP finalized **`SEP-2640` (`io.modelcontextprotocol/skills`)**, allowing MCP servers to serve Skills natively with progressive loading—write once, reuse across agents.
+
+> **Further reading**: To learn about model types beyond large language models (speech, image, video, recommendation, scientific computing, and more), see **Appendix F: AI Model Types Quick Reference**.
 
 ---
 
@@ -989,7 +991,7 @@ Agents that can edit files, run terminal commands, and browse the web need clear
 ---
 
 <!-- unit: section-1514 | part: Appendices & Resources -->
-## Appendix A: Command Cheat Sheet (V0.4)
+## Appendix A: Command Cheat Sheet (V0.4.1)
 
 ### 1. Claude Code (Official Native Installer)
 ```bash
@@ -1127,10 +1129,385 @@ git log --oneline -n 10
 
 ---
 
+<!-- unit: section-model-types | part: Appendices & Resources -->
+## Appendix F: AI Model Types Quick Reference — How to Choose Among 43 Types
+
+> **Reference & attribution**: This appendix is inspired by the classification in the popular-science article "AI模型类型简介 / 科普 43 类 AI 模型：基础讲解与场景选择" (Introduction to AI Model Types: 43 Types Explained and How to Choose) by QENZTECH (Mianyang Qianzhi Technology Co., Ltd. / 绵阳乾知科技有限公司). The text here is fully rewritten and reorganized in our own words, and the representative models are updated to December 2026. Thanks to the original authors.
+
+Many people think "AI model" only means chat assistants like ChatGPT or Doubao. Chat is just one type. Speech-to-text, old-photo restoration, product recommendations, and weather forecasts all rely on different kinds of models. This appendix groups **43 common model types** into **6 families**. For each type it answers four questions: **what it does, where it is used, representative examples in December 2026, and what to watch out for**.
+
+### How to use this reference
+
+1. Start from your task: **what goes in → what should come out**. Then find the matching type in the overview table.
+2. Most everyday uses fall in families 1–3, and these models are usually already built into apps such as Doubao, ChatGPT, Jimeng, or CapCut. You do not need to deploy them yourself.
+3. Families 4–6 mostly belong to enterprise, research, and hardware scenarios. Knowing what they are for is enough.
+4. To see how models fit into real projects, continue with Chapter 3 (models and coding tools), Chapter 7 (local models with Ollama), Chapter 10 (cost control), and Chapter 15 (building a knowledge-base assistant with Coze).
+
+---
+
+### 1. The six families at a glance
+
+| Family | Nos | In one sentence |
+| --- | --- | --- |
+| **1. Language, reasoning & operating software** | 1 to 8 | Understand text, solve hard problems, write code, read images, operate a computer |
+| **2. Speech & audio** | 9 to 14 | Hear speech, speak aloud, change voices, compose music |
+| **3. Images, video, digital humans & 3D** | 15 to 25 | Understand pictures, generate images and video, create digital humans and 3D scenes |
+| **4. Robots, self-driving & world models** | 26 to 30 | Let machines act and rehearse in the physical world |
+| **5. Retrieval, recommendation, decisions & safety** | 31 to 40 | The models behind search, recommendations, risk control, scheduling, and moderation |
+| **6. Tabular prediction & scientific computing** | 41 to 43 | Forecast sales, read biosignals, speed up research |
+
+---
+
+### 2. Overview of all 43 types
+
+| No | Type | Input → Output | Examples (December 2026) |
+| --- | --- | --- | --- |
+| 1 | Large language model (LLM) | Text → text | GPT-6.3 Astra, Claude Opus 5.6 / Sonnet 5.6, Gemini Helium, DeepSeek-V4.1-Flash, Qwen3.8-Max |
+| 2 | Reasoning model | Hard problem → reasoning + answer | GPT-6.3 Astra, Claude Opus 5.6, Gemini 4 Carbon, DeepSeek-V4-Pro |
+| 3 | Small language model (SLM) | Text → text (runs locally on devices) | Gemma 4 E2B / E4B, Phi-4-mini |
+| 4 | Code model | Request / code → code | Claude Sonnet 5.6, GPT-6.3 Astra, DeepSeek-V4, Qwen3-Coder |
+| 5 | Vision-language model (VLM) | Image / video + text → text | GPT-6.3 Astra, Claude Opus 5.6, Gemini, Qwen3-VL, Kimi K3 |
+| 6 | Omni / any-to-any model | Text / audio / image / video → multiple forms | Qwen3.8-Omni-Flash, Gemini Live Duplex 1, SeedRealtime |
+| 7 | UI action model (LAM / UI agent) | Screen + instruction → clicks and typing | ChatGPT Agent, Claude's browser actions, Gemini agent |
+| 8 | Specialized classification & translation | Text → label / entity / translation | ModernBERT, NLLB, DeepL, Gemini Decision 2 |
+| 9 | Speech recognition (ASR) | Speech → text | Gemini Transcribe 1, GPT-Realtime-Whisper, Whisper large-v3, Qwen3-ASR |
+| 10 | Text-to-speech (TTS) | Text → speech | Eleven v4, Qwen3-TTS, CosyVoice |
+| 11 | Speech-to-speech | Speech → speech | GPT-Realtime-2, Gemini Live Duplex 1, Qwen3.8-Omni-Flash |
+| 12 | Voice cloning | Short sample + text → speech in target voice | Qwen3-TTS, GPT-SoVITS, OpenVoice |
+| 13 | Voice detection, speaker ID & separation | Mixed audio → who spoke / clean voice | Silero VAD, pyannote, Demucs |
+| 14 | Music & sound-effect generation | Text / melody → music / sound effects | Suno v6.1, Lyria 4 |
+| 15 | Visual perception (detection / segmentation / OCR) | Image → boxes / masks / text | YOLO26, SAM 3.1 |
+| 16 | Video understanding & tracking | Video → tracks / action labels | SAM 3.1, ByteTrack, RAFT |
+| 17 | Super-resolution & restoration | Low-res / damaged image → sharp image | Real-ESRGAN, GFPGAN, Nano Banana 3 (upscaling up to 8K) |
+| 18 | Image generation & editing | Text / reference image → image | Nano Banana 3, ChatGPT Images 2.5, Seedream 5.5, FLUX.2 |
+| 19 | Video generation | Text / image → video | Veo 3.1, Kling 4.5 Preview, Seedance 2.6 |
+| 20 | Digital humans & lip sync | Audio + portrait → talking video | HeyGen, SadTalker, MuseTalk |
+| 21 | 3D generation | Text / single image → 3D model | Meshy, TRELLIS, TripoSR |
+| 22 | 3D reconstruction (NeRF / 3DGS) | Multi-view photos → walkable 3D scene | NeRF, 3D Gaussian Splatting, COLMAP |
+| 23 | Depth estimation & point clouds | Image / point cloud → depth map / 3D boxes | Depth Anything V2, Metric3D v2, PointNet++ |
+| 24 | Medical imaging models | CT / MRI / pathology slide → lesion hints | MedGemma 2, MedSAM, MONAI |
+| 25 | Geospatial & remote-sensing models | Satellite imagery → land-cover / disaster maps | Prithvi-EO-2.0, Clay, SatMAE |
+| 26 | Vision-language-action (VLA) | Camera view + instruction → robot actions | Gemini Robotics 2.5, NVIDIA GR00T 2 |
+| 27 | End-to-end autonomous driving | Cameras + radar → driving trajectory | UniAD, BEVFormer |
+| 28 | Human motion generation | Text / music → 3D motion sequence | MDM, EDGE, MotionGPT |
+| 29 | Reinforcement-learning policy | Environment state → action | PPO, DQN, AlphaZero |
+| 30 | World model | Current state + action → next state | Genie 3, NVIDIA Cosmos 3 |
+| 31 | Neural combinatorial optimization | Constraints + routes → schedule | Pointer Network, POMO |
+| 32 | Embedding | Text / image → vector | Gemini Embedding 2, Qwen3-Embedding, BGE-M3 |
+| 33 | Reranker | Query + candidate docs → relevance score | Qwen3-Reranker, bge-reranker-v2, Cohere Rerank |
+| 34 | Reward model | Prompt + answer → preference score | Skywork-Reward-V2, ArmoRM |
+| 35 | Guardrail & deepfake detection | Input / output → risk class / AI-generated or not | Llama Guard 4, ShieldGemma 2 |
+| 36 | Recommendation & ranking | User + item → click / purchase probability | Two-tower models, DeepFM, Wide & Deep |
+| 37 | Graph neural network (GNN) | Relationship graph → node / link prediction | GCN, GraphSAGE, GAT |
+| 38 | Unsupervised anomaly detection | Monitoring data → anomaly score | Isolation Forest, LOF, Deep SVDD |
+| 39 | Causal / uplift model | Intervention + features → net effect | Causal Forest, EconML, DoWhy |
+| 40 | Synthetic data generation | Real-data patterns → simulated data | GAN, SDV, CARLA |
+| 41 | Tabular & time-series prediction | Table / history → numeric forecast | XGBoost, LightGBM, Prophet |
+| 42 | Biosignal models | EEG / ECG → physiological state | EEGNet, DeepSleepNet |
+| 43 | Scientific AI | Molecules / weather data → structure / forecast | AlphaFold 3, GenCast, CellGemma |
+
+> **About the examples**: These are examples, not rankings. Models change quickly, so check the vendor's official site before buying or integrating. Classic algorithms such as XGBoost and GCN have stayed stable for years and remain common baselines in their fields.
+
+---
+
+### 3. Family 1: Language, reasoning & operating software (1 to 8)
+
+**1. Large language model (LLM)**
+- **What it does**: Understands and generates text. It is the "brain" behind chat assistants, writing, Q&A, and agents.
+- **Use cases**: Customer service, drafting documents, summarizing material, enterprise knowledge Q&A.
+- **Examples**: GPT-6.3 Astra, Claude Opus 5.6 / Sonnet 5.6, Gemini Helium, DeepSeek-V4.1-Flash, Qwen3.8-Max.
+- **Watch out**: An answer can sound certain and still be wrong. When facts matter, ask it to name its sources and check them yourself.
+
+**2. Reasoning model**
+- **What it does**: Works through a problem step by step internally, checks itself, and only then answers.
+- **Use cases**: Math problems, hard debugging, decisions that need multi-step analysis.
+- **Examples**: By late 2026 most flagship models include adjustable thinking effort, such as GPT-6.3 Astra, Claude Opus 5.6, Gemini 4 Carbon, and DeepSeek-V4-Pro.
+- **Watch out**: More thinking means slower and more expensive. Use the normal mode for simple questions.
+
+**3. Small language model (SLM)**
+- **What it does**: Small and fast, able to run offline on phones or cars for small tasks like summarizing, rewriting, and intent detection.
+- **Use cases**: Offline phone assistants, in-car voice, local handling of private data.
+- **Examples**: Gemma 4 E2B / E4B (built for on-device use), Phi-4-mini.
+- **Watch out**: Hard reasoning and very long writing are usually weaker than on a large model. The reference article used Llama 4 Scout as a small-model example, but it is larger and is not a good example of a model that runs on a device.
+
+**4. Code model**
+- **What it does**: Specializes in writing, completing, and debugging code.
+- **Use cases**: Editor autocomplete, refactoring old code, generating tests.
+- **Examples**: Claude Sonnet 5.6, GPT-6.3 Astra, DeepSeek-V4, Qwen3-Coder. GitHub Copilot and Claude Code are **tools** that use such models, not models themselves.
+- **Watch out**: Generated code needs review and tests before release (see Chapter 10).
+
+**5. Vision-language model (VLM)**
+- **What it does**: "Looks at" images and answers questions about them, such as reading charts or receipts.
+- **Use cases**: Expense receipt entry, screenshot Q&A, reviewing camera footage.
+- **Examples**: GPT-6.3 Astra, Claude Opus 5.6, the Gemini family, Qwen3-VL, Kimi K3 (native vision).
+- **Watch out**: It can misread details, so double-check key numbers.
+
+**6. Omni / any-to-any model**
+- **What it does**: One model handles text, audio, images, and video together, so it can watch, listen, and speak at the same time.
+- **Use cases**: Real-time voice translation, video customer service, asking questions through a camera.
+- **Examples**: Qwen3.8-Omni-Flash, Gemini Live Duplex 1, ByteDance SeedRealtime.
+- **Watch out**: If you only need one kind of input, a model built for that job can be a better fit. Judge cost and response speed against the actual use.
+
+**7. UI action model (LAM / UI agent)**
+- **What it does**: Understands the screen and clicks, fills in forms, and switches pages for you until the task is done.
+- **Use cases**: Form filling, cross-app office work, automated app testing.
+- **Examples**: ChatGPT Agent, Claude's browser actions, Google's Gemini agent.
+- **Watch out**: It can click or type the wrong thing. Payments and deletions must be confirmed by a person (see Chapters 9 and 20).
+
+**8. Specialized classification & translation models**
+- **What it does**: Small models that do one job, such as labeling reviews as positive or negative, extracting names from contracts, or translating between languages.
+- **Use cases**: Review classification, content moderation, cross-border product translation.
+- **Examples**: ModernBERT, NLLB, DeepL, Gemini Decision 2 (outputs decision scores directly).
+- **Watch out**: A new task often means retraining; open-ended writing and Q&A suit LLMs better.
+
+---
+
+### 4. Family 2: Speech & audio (9 to 14)
+
+**9. Speech recognition (ASR)**
+- **What it does**: Turns spoken words into text.
+- **Use cases**: Meeting notes, subtitles, voice input, call-center quality checks.
+- **Examples**: Gemini Transcribe 1, GPT-Realtime-Whisper, Whisper large-v3, Qwen3-ASR.
+- **Watch out**: Accuracy drops with noise, overlapping speakers, or strong accents.
+
+**10. Text-to-speech (TTS)**
+- **What it does**: Reads text aloud, optionally with emotion and a chosen voice.
+- **Use cases**: Audiobooks, navigation prompts, virtual-host voiceovers.
+- **Examples**: Eleven v4, Qwen3-TTS, CosyVoice.
+- **Watch out**: Split long texts into sections; label voice and emotion for multi-speaker dialogue.
+
+**11. Speech-to-speech**
+- **What it does**: Listens to audio and replies with audio directly, skipping the "convert to text first" step, so it responds fast and picks up tone.
+- **Use cases**: Real-time voice assistants, simultaneous interpretation, voice customer service.
+- **Examples**: GPT-Realtime-2, Gemini Live Duplex 1, Qwen3.8-Omni-Flash.
+- **Watch out**: Without a transcript to check, numbers and technical terms are easier to get wrong.
+
+**12. Voice cloning**
+- **What it does**: Learns a person's voice from seconds or minutes of audio, then reads new text in that voice.
+- **Use cases**: Audiobook narration, film dubbing, restoring a voice for people who lost theirs.
+- **Examples**: Qwen3-TTS, GPT-SoVITS, OpenVoice.
+- **Watch out**: Cloning someone's voice without consent may infringe their rights and is often used in scams (see Chapter 19).
+
+**13. Voice detection, speaker ID & separation**
+- **What it does**: Detects which parts contain speech, who is speaking, and separates background sound from voices.
+- **Use cases**: Speaker-separated meeting transcripts, podcast noise reduction.
+- **Examples**: Silero VAD, pyannote, Demucs.
+- **Watch out**: Separation gets worse when people talk over each other or music is loud.
+
+**14. Music & sound-effect generation**
+- **What it does**: Creates music and sound effects from a text description or melody.
+- **Use cases**: Short-video soundtracks, game sound effects, podcast intros.
+- **Examples**: Suno v6.1, Google Lyria 4.
+- **Watch out**: Check the platform's license terms before commercial release, and label AI-generated content as required (see Chapter 19).
+
+---
+
+### 5. Family 3: Images, video, digital humans & 3D (15 to 25)
+
+**15. Visual perception (detection / segmentation / OCR)**
+- **What it does**: Draws boxes around objects (detection), cuts out exact outlines (segmentation), and reads text in images (OCR).
+- **Use cases**: Factory inspection, receipt text extraction, security cameras.
+- **Examples**: YOLO26, SAM 3.1.
+- **Watch out**: Small, crowded, or blocked objects are easy to miss; new scenes often need retraining.
+
+**16. Video understanding & tracking**
+- **What it does**: Follows the same object across frames, records its path, and recognizes actions.
+- **Use cases**: Camera behavior analysis, sports statistics, video editing alignment.
+- **Examples**: SAM 3.1 (video detection and tracking), ByteTrack, RAFT.
+- **Watch out**: Abrupt cuts or long occlusions can make it lose the target.
+
+**17. Super-resolution & restoration**
+- **What it does**: Makes blurry, low-resolution, or scratched images sharp and complete.
+- **Use cases**: Old photo restoration, film remastering.
+- **Examples**: Real-ESRGAN, GFPGAN; Nano Banana 3 supports upscaling up to 8K.
+- **Watch out**: Restoration "imagines" details and may alter faces or text, so be careful with forensic use.
+
+**18. Image generation & editing**
+- **What it does**: Creates images from text or reference images, and can edit just one object in a picture.
+- **Use cases**: E-commerce posters, illustrations, ad concepts.
+- **Examples**: Nano Banana 3, ChatGPT Images 2.5, Seedream 5.5, FLUX.2.
+- **Watch out**: Complex text and hands can still go wrong; use design software when layout must be exact.
+
+**19. Video generation**
+- **What it does**: Creates moving video from text or images.
+- **Use cases**: Ad clips, storyboard previews, short-video footage.
+- **Examples**: Veo 3.1, Kling 4.5 Preview, Seedance 2.6.
+- **Watch out**: Consistency over long shots is weaker, and generation takes time and money. Label AI content when publishing.
+
+**20. Digital humans & lip sync**
+- **What it does**: Given audio and a portrait, generates a video of that person speaking.
+- **Use cases**: Virtual hosts, course narration, multilingual dubbing.
+- **Examples**: HeyGen, SadTalker, MuseTalk.
+- **Watch out**: Using someone's likeness requires their permission.
+
+**21. 3D generation**
+- **What it does**: Creates a textured 3D model from text or a single image.
+- **Use cases**: Game props, 3D product displays.
+- **Examples**: Meshy, TRELLIS, TripoSR.
+- **Watch out**: Generated meshes are rough; detailed work still needs professional modeling.
+
+**22. 3D reconstruction (NeRF / 3DGS)**
+- **What it does**: Rebuilds a 3D scene viewable from any angle, from photos taken all around an object or space.
+- **Use cases**: VR property tours, digitizing cultural relics.
+- **Examples**: NeRF, 3D Gaussian Splatting (3DGS), COLMAP.
+- **Watch out**: Reflective or transparent objects often leave holes; capture every angle.
+
+**23. Depth estimation & point clouds**
+- **What it does**: Infers distance from flat images, or interprets 3D point clouds from lidar.
+- **Use cases**: Robot obstacle avoidance, placing furniture in AR.
+- **Examples**: Depth Anything V2, Metric3D v2, PointNet++.
+- **Watch out**: Depth from a single image is only an estimate; use proper sensors when safety distances matter.
+
+**24. Medical imaging models**
+- **What it does**: Helps doctors read CT, MRI, and pathology slides by marking suspicious areas.
+- **Use cases**: Assisted lung-nodule screening, draft imaging reports.
+- **Examples**: MedGemma 2, MedSAM, MONAI.
+- **Watch out**: Assistive only, never a replacement for a doctor; clinical use requires medical-device approval.
+
+**25. Geospatial & remote-sensing models**
+- **What it does**: Analyzes satellite imagery to identify farmland, buildings, and water, and to track disasters and urban change.
+- **Use cases**: Flood mapping, crop-yield estimation.
+- **Examples**: Prithvi-EO-2.0, Clay, SatMAE.
+- **Watch out**: Cloud cover affects results; important conclusions need ground checks.
+
+---
+
+### 6. Family 4: Robots, self-driving & world models (26 to 30)
+
+**26. Vision-language-action model (VLA)**
+- **What it does**: Understands camera views and language instructions together, and outputs robot actions directly.
+- **Use cases**: Warehouse sorting, home service robots.
+- **Examples**: Gemini Robotics 2.5, NVIDIA GR00T 2.
+- **Watch out**: Generalization to unseen tasks is still limited.
+
+**27. End-to-end autonomous driving**
+- **What it does**: Reads several cameras and radar together, then decides how the vehicle should move next.
+- **Use cases**: Driver assistance, automatic parking.
+- **Examples**: Research models such as UniAD and BEVFormer, plus carmakers' in-house systems.
+- **Watch out**: Rare extreme cases are still hard to guarantee, so safety rules remain necessary.
+
+**28. Human motion generation**
+- **What it does**: Generates 3D human motion from text or music.
+- **Use cases**: Game character animation, virtual-human dance.
+- **Examples**: MDM, EDGE, MotionGPT.
+- **Watch out**: Physical contact and realism are still weak and often need manual cleanup.
+
+**29. Reinforcement-learning policy**
+- **What it does**: Learns to make decisions in an environment through trial, error, and rewards.
+- **Use cases**: Robot walking control, game AI, scheduling optimization.
+- **Examples**: PPO, DQN, AlphaZero.
+- **Watch out**: Training is expensive and reward design is hard.
+
+**30. World model**
+- **What it does**: Predicts "what happens next if I do this," so an agent can simulate before acting.
+- **Use cases**: Self-driving simulation, robot training, interactive generated worlds.
+- **Examples**: Genie 3, NVIDIA Cosmos 3.
+- **Watch out**: Errors grow over longer predictions; safety decisions should not rely on it alone.
+
+---
+
+### 7. Family 5: Retrieval, recommendation, decisions & safety (31 to 40)
+
+**31. Neural combinatorial optimization**
+- **What it does**: Uses neural networks to quickly solve problems with huge numbers of combinations, such as routing and scheduling.
+- **Use cases**: Delivery routes, staff scheduling.
+- **Examples**: Pointer Network, POMO.
+- **Watch out**: Results are near-optimal but not guaranteed optimal; strict cases still need professional solvers.
+
+**32. Embedding**
+- **What it does**: Converts text, images, and similar inputs into a list of numbers, called a vector. Content with a close meaning gets a close list, so search can follow meaning rather than exact words.
+- **Use cases**: Enterprise knowledge-base Q&A, semantic search, RAG (retrieve documents first, then let an LLM answer).
+- **Examples**: Gemini Embedding 2 (text, images, video, audio), Qwen3-Embedding, BGE-M3.
+- **Watch out**: Split long documents into chunks first.
+
+**33. Reranker**
+- **What it does**: Reads an initial batch of search results one by one and reorders them by relevance.
+- **Use cases**: Improving knowledge-base Q&A and search accuracy.
+- **Examples**: Qwen3-Reranker, bge-reranker-v2, Cohere Rerank.
+- **Watch out**: Pairwise comparison is slow, so it is only used on a small set of candidates.
+
+**34. Reward model**
+- **What it does**: Learns human preferences and scores AI answers, to train and select better answers.
+- **Use cases**: LLM alignment training, picking the best of several candidates.
+- **Examples**: Skywork-Reward-V2, ArmoRM.
+- **Watch out**: A model may learn to please the scorer rather than answer well, so check regularly.
+
+**35. Guardrail & deepfake detection**
+- **What it does**: Checks whether AI inputs and outputs break rules, or whether images, audio, and video are AI-generated.
+- **Use cases**: Compliance for LLM apps, detecting fake media.
+- **Examples**: Llama Guard 4, ShieldGemma 2.
+- **Watch out**: False blocks and missed threats are hard to avoid at the same time; rules need constant updates.
+
+**36. Recommendation & ranking**
+- **What it does**: Predicts whether you will click or buy, based on user behavior and item features, and ranks accordingly.
+- **Use cases**: E-commerce recommendations, short-video feeds, ads.
+- **Examples**: Two-tower models, DeepFM, Wide & Deep.
+- **Watch out**: Works poorly for new users and new items with little data.
+
+**37. Graph neural network (GNN)**
+- **What it does**: Makes predictions using the structure of who is connected to whom.
+- **Use cases**: Detecting fraud rings, predicting molecule properties, social recommendations.
+- **Examples**: GCN, GraphSAGE, GAT.
+- **Watch out**: Very large graphs are expensive to train.
+
+**38. Unsupervised anomaly detection**
+- **What it does**: Learns what "normal" looks like from unlabeled data, then flags data that clearly deviates.
+- **Use cases**: Server monitoring alerts, transaction fraud detection, equipment defect detection.
+- **Examples**: Isolation Forest, LOF, Deep SVDD.
+- **Watch out**: Thresholds are hard to set and false alarms are common; rebuild the baseline when patterns change.
+
+**39. Causal / uplift model**
+- **What it does**: Separates correlation from causation and estimates the extra effect truly caused by an intervention, such as sending a coupon.
+- **Use cases**: Targeted coupons, measuring ad effectiveness.
+- **Examples**: Causal Forest, EconML, DoWhy.
+- **Watch out**: Conclusions are unreliable if the experiment is poorly designed.
+
+**40. Synthetic data generation**
+- **What it does**: Creates data with statistical patterns similar to real data but without real personal information.
+- **Use cases**: Privacy-compliant test data, topping up rare samples, self-driving simulation.
+- **Examples**: GAN, SDV, CARLA.
+- **Watch out**: Distorted distributions can mislead later training, so check consistency.
+
+---
+
+### 8. Family 6: Tabular prediction & scientific computing (41 to 43)
+
+**41. Tabular & time-series prediction**
+- **What it does**: Predicts numbers such as sales or risk scores from tables and historical records.
+- **Use cases**: Estimating sales and stock, judging loan risk, predicting electricity use.
+- **Examples**: XGBoost, LightGBM, Prophet.
+- **Watch out**: Results depend heavily on feature design; images and text are not its strength.
+
+**42. Biosignal models**
+- **What it does**: Analyzes physiological waveforms such as EEG and ECG to judge states like sleep stage or irregular heartbeat.
+- **Use cases**: Wearable heart alerts, sleep analysis, brain-computer interfaces.
+- **Examples**: EEGNet, DeepSleepNet. The original article listed Neuralink, but that is a brain-computer interface company, not a model.
+- **Watch out**: People differ a lot, so per-person calibration is usually needed.
+
+**43. Scientific AI**
+- **What it does**: Uses AI to speed up expensive scientific computation, such as predicting protein structures or forecasting weather.
+- **Use cases**: Drug discovery, weather forecasting, materials screening.
+- **Examples**: AlphaFold 3, GenCast, CellGemma.
+- **Watch out**: Results can be wrong when a question goes beyond what the model learned. Important conclusions still need experiments.
+
+---
+
+### 9. The 6 types ordinary users meet most
+
+If you only want to remember the most common ones, these 6 are enough:
+1. **Large language models**: everyday Q&A, writing, and getting agents to do work (Chapters 1–3).
+2. **Vision-language models**: reading images, receipts, and screenshots.
+3. **Speech recognition & text-to-speech**: meeting notes and voiceovers.
+4. **Image & video generation**: posters and short-video assets (remember AI content labels, see Chapter 19).
+5. **Embeddings & rerankers**: retrieving material for a knowledge base or support bot (the Coze knowledge base in Chapter 15 follows a similar idea).
+6. **Small language models**: handling private data locally or offline (Chapter 7, Ollama).
+
+---
+
 <!-- unit: section-1706 | part: Part 8: Safety & Compliance -->
 ## Epilogue: Start Directing Agents Today
 
-You have finished **Agent Yellow Book V0.4** (late-2026 edition).
+You have finished **Agent Yellow Book V0.4.1** (late-2026 edition).
 
 Tools will keep changing next year—new models will launch and older ones will retire. What stays timeless are three habits:
 1. **Ship first, polish second**: Pick one walkthrough from Chapters 13, 14, or 15 and publish your first working project today.

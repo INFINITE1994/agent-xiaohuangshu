@@ -2,7 +2,7 @@
 
 > A practical guide to AI agents for complete beginners, together with a continuously maintained, publicly published bilingual tutorial website.
 
-**Current version: V0.4 · Updated 2026-12-31**
+**Current version: V0.4.1 · Updated 2026-12-31**
 
 [中文](./README.md) · English
 
@@ -10,7 +10,7 @@
 
 ## About
 
-The guide takes readers from understanding AI agents and setting up their environment to learning standard development workflows and practical ways to earn with AI. The primary edition is in Simplified Chinese, and a full English edition is also available. The book contains **30 focused units** across **10 parts and appendices**.
+The guide takes readers from understanding AI agents and setting up their environment to learning standard development workflows and practical ways to earn with AI. The primary edition is in Simplified Chinese, and a full English edition is also available. The book contains **31 focused units** across **10 parts and appendices**.
 
 The website opens in Simplified Chinese by default. Use the **中文 / English** switch at the top of the page, or open [?lang=en](https://infinite1994.github.io/agent-xiaohuangshu/?lang=en) directly. Both languages support Markdown export for individual chapters and PDF export for individual chapters or the entire book.
 
@@ -20,14 +20,16 @@ The website opens in Simplified Chinese by default. Use the **中文 / English**
 
 | Part | Topics |
 | --- | --- |
-| Preface & Getting Started | How to use the book; installing your first agent in 30 minutes |
+| Preface & Getting Started | How to use the book; trying AI and your first agent in 30 minutes |
 | Part 1: Understanding AI Agents & the 2026 Ecosystem | Core concepts, popular China & overseas AI apps (Doubao, DeepSeek, Qwen, Kimi, ChatGPT, Claude, Gemini, Grok, Perplexity, Manus, Jimeng, Kling, Hailuo), and late-2026 models & coding tools |
-| Part 2: Installation & Setup | API keys and local tools; Claude Code, Codex, Hermes, Qwen Code, TRAE, ZCode, Deveco Code, and Ollama |
-| Part 3: Complete Guide to Skills | Cross-platform Agent Skills, MCP, finding and writing Skills |
-| Part 4: Building Projects & Prompt Templates | 5-step project workflow (scope, plan, diff, verify, rollback) and 6 copy-paste prompt templates |
-| Part 5: Monetization Guide | Monetization principles, 10 practical paths, 6-month starter roadmap, and pitfalls |
-| Part 6: Safety & Compliance | Permissions, security rules, legal boundaries, and compliance |
-| Appendices & Resources | Commands, resources, common errors, pricing, and glossary |
+| Part 2: Installation & Setup | API keys and local tools; Claude Code, Codex, China no-VPN tools (TRAE / Qwen Code / Hermes), and Ollama |
+| Part 3: Frontier Agent Engineering (2026) | Context engineering, spec-driven development, subagents and cloud agents, browser automation, verification loops, and prompt caching |
+| Part 4: Skills & MCP Guide | Agent Skills and MCP (SEP-2640), vetting community Skills, writing your own Skill |
+| Part 5: Hands-On Walkthroughs (0 to 1) | TRAE CN walkthrough, Claude Code / Codex walkthrough, no-code Lovable / v0 / Coze walkthrough |
+| Part 6: Prompt & Workflow Templates | 6 copy-paste templates for specs, plan review, debugging, diff audits, verification, and handoff |
+| Part 7: 2026 Monetization Guide | 8 realistic China & global paths, 90-day plan to first payment, anti-scam playbook and AI labeling rules |
+| Part 8: Safety & Compliance | Permissions, security rules, prompt-injection defense, legal boundaries |
+| Appendices & Resources | Commands, resources, common errors, pricing, glossary, and Appendix F: AI model types quick reference (43 types) |
 
 ## Tutorial Files
 

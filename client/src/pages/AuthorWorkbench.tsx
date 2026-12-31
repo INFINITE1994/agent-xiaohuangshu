@@ -337,7 +337,7 @@ export default function AuthorWorkbench() {
     if (!(await persistContent(restored))) return;
     persistSelectedId(restored[0]?.id ?? "");
     openCreate();
-    toast.success("已恢复基础教程 V0.4。");
+    toast.success("已恢复基础教程 V0.4.1。");
   };
 
   const unlockAuthorMode = async (event: FormEvent<HTMLFormElement>) => {

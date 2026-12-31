@@ -401,7 +401,7 @@ export default function Home() {
     if (!(await persistContent(restored))) return;
     persistSelectedId(restored[0]?.id ?? "");
     setQuery("");
-    toast.success("已恢复基础教程 V0.4。\n");
+    toast.success("已恢复基础教程 V0.4.1。\n");
   };
 
   const exportPdf = async () => {
@@ -431,7 +431,7 @@ export default function Home() {
     const exportMarkup = isEn
       ? `
       <section class="pdf-cover">
-        <p>AGENT YELLOW BOOK · V0.4</p>
+        <p>AGENT YELLOW BOOK · V0.4.1</p>
         <h1>Agent Yellow Book</h1>
         <h2>From Zero to Shippable AI Agents</h2>
         <div><span>Complete Guide Export</span><span>${exportContent.length} Units</span></div>
@@ -440,7 +440,7 @@ export default function Home() {
       <main>${chapters}</main>`
       : `
       <section class="pdf-cover">
-        <p>AGENT小黄书 · V0.4</p>
+        <p>AGENT小黄书 · V0.4.1</p>
         <h1>Agent小黄书</h1>
         <h2>从零基础到可交付的能力</h2>
         <div><span>完整教程导出</span><span>${exportContent.length} 个内容单元</span></div>
@@ -463,7 +463,7 @@ export default function Home() {
         .pdf-directory { min-height:265mm; padding:18mm 20mm; box-sizing:border-box; page-break-after:always; break-after:page; }.pdf-directory h2 { margin:4mm 0 0; font-family:"Noto Serif SC","Songti SC",serif; font-size:30pt; }
         .pdf-directory ol { display:grid; grid-template-columns:1fr 1fr; gap:2mm 8mm; margin-top:10mm; padding:0; list-style:none; }.pdf-directory li { display:grid; grid-template-columns:10mm minmax(0,1fr); gap:2mm; border-bottom:1px solid #ddd; padding:2mm 0; }.pdf-directory li span { color:#e94e1b; font:700 7pt monospace; }.pdf-directory li strong { overflow:hidden; font-family:"Noto Serif SC","Songti SC",serif; font-size:8.5pt; text-overflow:ellipsis; white-space:nowrap; }.pdf-directory li em { grid-column:2; color:#777; font-size:6.5pt; font-style:normal; }
         .pdf-chapter { min-height:265mm; padding:15mm 18mm 18mm; box-sizing:border-box; page-break-after:always; break-after:page; }.pdf-chapter-head { display:grid; grid-template-columns:12mm minmax(0,1fr); gap:4mm; border-bottom:1.3pt solid #e94e1b; padding-bottom:5mm; break-after:avoid; page-break-after:avoid; }.pdf-chapter-head>span { color:#e94e1b; font:700 8pt monospace; }.pdf-chapter-head p { margin:0; color:#777; font:7pt monospace; letter-spacing:.08em; }.pdf-chapter-head h2 { margin:2mm 0 0; font-family:"Noto Serif SC","Songti SC",serif; font-size:20pt; line-height:1.22; }.pdf-chapter-head small { display:block; margin-top:2mm; color:#777; font:6.5pt monospace; }
-        .markdown-body { padding-top:8mm; color:#2b2a26; font-size:10pt; line-height:1.75; overflow-wrap:anywhere; }.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4 { font-family:"Noto Serif SC","Songti SC",serif; color:#20201d; break-after:avoid; page-break-after:avoid; }.markdown-body h2 { border-left:3pt solid #e94e1b; padding-left:3mm; }.markdown-body blockquote { margin:5mm 0; border-left:2pt solid #e94e1b; padding:3mm 4mm; background:#f3ede1; }.markdown-body pre { white-space:pre-wrap; overflow-wrap:anywhere; border-left:3pt solid #e94e1b; padding:4mm; background:#24231f; color:#fff; }.markdown-body table { width:100%; border-collapse:collapse; font-size:8.5pt; }.markdown-body th,.markdown-body td { border:1px solid #bbb; padding:2mm; vertical-align:top; }.markdown-body th { background:#efe9dd; }
+        .markdown-body { padding-top:8mm; color:#2b2a26; font-size:10pt; line-height:1.75; overflow-wrap:anywhere; }.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4 { font-family:"Noto Serif SC","Songti SC",serif; color:#20201d; break-after:avoid; page-break-after:avoid; }.markdown-body h2 { border-left:3pt solid #e94e1b; padding-left:3mm; }.markdown-body blockquote { margin:5mm 0; border-left:2pt solid #e94e1b; padding:3mm 4mm; background:#f3ede1; }.markdown-body pre { white-space:pre-wrap; overflow-wrap:anywhere; border-left:3pt solid #e94e1b; padding:4mm; background:#24231f; color:#fff; }.markdown-body table { width:100%; border-collapse:collapse; font-size:8.5pt; }.markdown-body th,.markdown-body td { border:1px solid #bbb; padding:2mm; vertical-align:top; }.markdown-body th { background:#efe9dd; }.markdown-body th:first-child,.markdown-body td:first-child{overflow-wrap:normal;word-break:keep-all;}
         .copy-control { display:none !important; }.text-color-orange { color:#e94e1b; }.text-color-ink { color:#20201d; }.text-color-blue { color:#355c7d; }.text-color-green { color:#536b43; }.text-size-small { font-size:.82em; }.text-size-large { font-size:1.22em;font-weight:700; }.text-size-xl { color:#e94e1b;font-size:1.48em;font-weight:900; }
       </style></head><body><section class="full-pdf-export">${exportMarkup}</section></body></html>`);
       printWindow.document.close();
@@ -621,7 +621,7 @@ export default function Home() {
               <a href="#top" className="brand-lockup masthead flex items-center gap-2 lg:hidden" aria-label="返回页面顶部">
                 <span className="brand-mark h-8 w-8"><img src={staticAssetUrl("agent-book-mark.webp")} alt="" /></span><span className="brand-name text-[1.05rem]">Agent小黄书</span>
               </a>
-              <div className="hidden items-center gap-2 text-xs font-medium tracking-[0.12em] text-[#20201d]/52 md:flex"><span className="h-2 w-2 rounded-full bg-[#e94e1b]" /> {isEn ? "Updated Edition V0.4" : "持续更新 V0.4"}</div>
+              <div className="hidden items-center gap-2 text-xs font-medium tracking-[0.12em] text-[#20201d]/52 md:flex"><span className="h-2 w-2 rounded-full bg-[#e94e1b]" /> {isEn ? "Updated Edition V0.4.1" : "持续更新 V0.4.1"}</div>
               <div className="ml-auto flex items-center gap-2">
                 <div className="inline-flex items-center rounded-full border border-[#20201d]/18 bg-[#ebe5d8]/80 p-0.5 text-xs font-semibold" role="group" aria-label="Language switch">
                   <button type="button" onClick={() => switchLanguage("zh")} aria-pressed={!isEn} data-lang-switch="zh" className={`rounded-full px-2.5 py-1 transition ${!isEn ? "bg-[#20201d] text-[#f4f0e7]" : "text-[#20201d]/68 hover:text-[#20201d]"}`}>中文</button>
