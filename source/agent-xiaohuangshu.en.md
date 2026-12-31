@@ -1,50 +1,42 @@
 # Agent Yellow Book: From Complete Beginner to Monetization
 
-> **V0.2 (Updated 2026-12-31)** | Organized as a step-by-step learning path: clear parts and chapters, one-sentence takeaways, everyday analogies, command cheat sheets, safety rules, copy-paste templates, and **bilingual Chinese / English reading**.
+> **V0.3 (Restructured 2026-12-31)** | Streamlined into **27 focused units** covering popular AI apps & models in both Mainland China and overseas, late-2026 coding tools, official native installers, practical agent workflows, safety rules, copy-paste templates, and **bilingual Chinese / English reading**.
 >
-> Who this is for: complete beginners, office workers, parents, students, freelancers, and anyone who wants to start using AI Agents in real life.
+> Who this is for: complete beginners, office workers, students, freelancers, and anyone who wants to put AI to real work.
 
 ---
 
 ## How to Use This Guide
 
-This is a practical, plain-English handbook that demystifies **AI Agents**. It covers beginner setup, building Skills, engineering workflows, monetization, and safety & compliance—complete with quick takeaways, analogy tables, command cheat sheets, and ready-to-copy prompt templates.
+This is a plain-English handbook for **AI apps and AI Agents**. No academic jargon—every chapter gives you one-line takeaways, everyday analogies, up-to-date tool tables, command cheat sheets, and copy-paste prompt templates.
 
 **Three ways to read, depending on your goal:**
 
-| Your Goal | Where to Start |
-|---------|----------------|
-| Total beginner—just want your first agent running | Read the "30-Minute Quick Start" → Part 1 → Part 2 in order |
-| Already use AI a little—want 2x efficiency | Jump straight to Part 3 (Skills Guide) + Part 4 (Standard Workflows & Templates) |
-| Want to earn money with AI | Read Part 5 (Monetization) + Part 6 (Safety & Compliance), and skim Parts 1–2 |
+| Your Goal | Recommended Path |
+|-----------|-----------------|
+| Total beginner—don't want to touch a terminal yet | Start with Chapter 1 + **Chapter 2 (Popular China & Overseas AI Apps)** and use them right away |
+| Want to install your first local coding/file agent | Follow the "30-Minute Quick Start" → Part 2 (Chapters 4–8) step by step |
+| Already use AI—want to build projects, Skills, or earn money | Jump to Part 3 (Skills) + Part 4 (Project Workflows & Templates) + Parts 5–6 (Monetization & Safety) |
 
-**Five core pillars of this book:**
-
-1. Installing and setting up your first AI agent
-2. Understanding and using Agent Skills
-3. Writing your own Skills from scratch
-4. Standard software development workflows with agents
-5. Practical ways to monetize AI agents
-
-> **Important Notice**: This guide is not financial, legal, or medical advice. Tools, pricing, free tiers, and platform policies change frequently—always verify on official websites. Always follow local laws and prefer official channels over unofficial resellers or workarounds.
+> **Important Notice**: This guide is not financial, legal, or medical advice. AI tools, prices, and free tiers change fast—always verify on official websites, use official channels, and follow local laws.
 
 ---
 
-## 30-Minute Quick Start: Run Your First AI Agent
+## 30-Minute Quick Start: Try AI & Run Your First Agent
 
-> **Don't read the whole book before trying anything.** Follow these 5 steps to get your first AI agent running in 30 minutes. Treat the rest of the book like a reference manual.
+> **Don't read the whole book before trying anything.** If you just want everyday AI first, pick a consumer app from Chapter 2 and start chatting. If you want an AI agent on your computer that writes code and edits files, follow these 5 steps in 30 minutes:
 
 | Step | What to Do | Where to Look | How You Know It Worked |
 |------|-----------|---------------|------------------------|
-| 1 | Get an API Key (start with a free or ultra-low-cost tier like Zhipu GLM, DeepSeek, Xiaomi MiMo, or Doubao) | Chapter 4, Step 1 | You can see and copy your new key on the platform's API Key page |
-| 2 | Install the 3 foundations: Git, Node.js, and Python | Chapter 4, Steps 2–4 | All three version commands succeed (open a **new** terminal window first!) |
-| 3 | Install one AI agent (beginners can start with Claude Code, Codex App, Hermes Desktop, Qwen Code, or TRAE) | Chapters 5–7 | You launch the agent and it replies to your greeting |
-| 4 | Give it your first task: "Create a simple webpage with a black background and white centered text that says Hello" | Chapter 6 (App Walkthrough) | Double-click the generated HTML file and see it in your browser |
-| 5 | Spend 10 minutes reading the Five Safety Rules | Chapter 23 | You can name all 5 rules and know which commands to stop immediately |
+| 1 | Get an API Key (start with a free or ultra-low-cost tier like Zhipu GLM, DeepSeek, Xiaomi MiMo, or Doubao) | Chapter 4, Step 1 | You created and safely copied your API Key |
+| 2 | Install Git, Node.js, and Python | Chapter 4, Steps 2–4 | All 3 version commands pass in a **new** terminal window |
+| 3 | Install one AI agent (Claude Code, Codex, Hermes Desktop, Qwen Code, TRAE, ZCode, or Deveco Code) | Chapters 5–7 | You launch the agent and it replies to your greeting |
+| 4 | Give it your first task: "Build a simple webpage with a black background and white centered text reading Hello" | Chapter 6 (App Walkthrough) | Double-click the generated HTML file and see it in your browser |
+| 5 | Spend 10 minutes reading the Five Safety Rules | Chapter 17 | You know the 5 rules and which dangerous commands to stop immediately |
 
-> **Stuck on an error?** Copy the exact error message, paste it to an AI, and ask: *"I'm a beginner. Explain this error in plain English and tell me step-by-step how to fix it."* That solves 90% of setup issues.
+> **Stuck on an error?** Copy the exact error message to any AI and ask: *"I'm a beginner. Explain this error in plain English and tell me step-by-step how to fix it."* That solves 90% of setup issues.
 
-## Part 1: Understanding AI Agents
+## Part 1: Understanding AI Agents & the 2026 Ecosystem
 
 ### Chapter 1: What Is an AI Agent, Really?
 
@@ -90,86 +82,109 @@ Analyze spreadsheets, write code, build webpages, draft slide decks, organize fo
 
 > **Takeaway**: An AI agent is a capable intern with tools. Teach it, put guardrails around it, and check its work.
 
-### Chapter 2: How AI Coding Tools Evolved & the Late-2026 Landscape
-
-> **Beginner Tip**: This chapter is industry context. If you're in a hurry to install your first agent, feel free to skip it and come back later.
+### Chapter 2: Popular AI Apps in China & Overseas (Dec 2026)
 
 > Difficulty: Beginner | Updated: 2026-12-31
 >
-> **In plain English**: In five years, AI coding tools evolved through four stages—from "finishing your sentence" to "delivering a finished task." At the end of 2026, pick your tool by workflow: Claude Code is the deep terminal/desktop partner, Codex is OpenAI's multi-surface engineering agent, and open-source/Chinese tools (Hermes, Qwen Code, TRAE, Deveco Code, ZCode) make top-tier agent workflows accessible to everyone.
+> **Bottom line first**: You do NOT need to touch a command line to benefit from AI! By late 2026, both Mainland China and overseas ecosystems have polished mobile and desktop apps for writing, search, office tasks, image editing, video creation, and autonomous work.
 
-#### Four Eras of AI Coding
+#### 1. Popular AI Apps in Mainland China (Dec 2026)
 
-| Era | Years | Iconic Tool | What AI Did |
-|-----|-------|-------------|-------------|
-| Autocomplete Era | 2021 | GitHub Copilot | Smarter keyboard: you start a line, it finishes it |
-| Chat Era | 2022 | ChatGPT | Q&A buddy: you copy-paste code and errors into a chat box |
-| Editor Co-pilot Era | 2023–2024 | Cursor | Collaborator inside your editor: reads files and refactors across them |
-| Engineering Agent Era | 2025–2026 | Claude Code, Codex, Hermes, Qwen Code, TRAE | Autonomous executor: reads repo → plans → edits → runs commands → opens PRs |
+Based on Mainland China iPhone App Store Top 100 rankings (late Dec 2026) and independent benchmarks, the top consumer & assistant apps are:
 
-Remember this: **Copilot completes lines, ChatGPT discusses code, Cursor edits alongside you, and Engineering Agents execute whole tasks.**
+| App | Maker | Late-2026 Positioning & Strengths | Best For |
+|-----|-------|-----------------------------------|----------|
+| **Doubao (豆包)** | ByteDance | Top all-around everyday AI app—chat, voice, files/data, image generation, and slide decks in one place | Complete beginners & daily use |
+| **WorkBuddy** | Tencent Cloud | Top-10 chart AI office assistant that invokes skills via chat to finish everyday work tasks | Office workers & light automation |
+| **Qwen (千问)** | Alibaba | Flagship Alibaba AI assistant (powered by Qwen3.8-Max) for research, document creation, and work tasks | Research, writing & office work |
+| **Quark (夸克)** | Alibaba | Qwen-powered AI search & study assistant for lookups, homework, and document handling | Students & heavy searchers |
+| **DeepSeek** | DeepSeek | Official free assistant (DeepSeek-V4-Pro / V4.1-Flash), famous for reasoning, math, and coding | Technical users, math & coding |
+| **Kimi** | Moonshot AI | Powered by Kimi K3 / K3.1 Pro; top-tier long-document analysis and Chinese writing | Reading long PDFs & writing reports |
+| **Zhipu Qingyan (智谱清言)** | Zhipu AI | Powered by GLM-5.3 / GLM-5.4 with strong coding, multimodal, and agent features | Developers & office workflows |
+| **Ernie (文心)** | Baidu | Powered by ERNIE 5.1, tightly paired with Baidu's Chinese knowledge & search ecosystem | Chinese research & copywriting |
+| **Tencent Yuanbao (腾讯元宝)** | Tencent | Powered by Hunyuan Hy3, deeply integrated with WeChat articles & Tencent Docs | Heavy WeChat ecosystem users |
+| **Lingguang (灵光)** | Ant Group | Popular personal AI agent app that breaks down complex tasks and tracks them over time | Personal planning & follow-through |
 
-#### How to Choose a Mainstream Tool (Updated Dec 2026)
+**Top Chinese AI Image & Video Creation Apps (Dec 2026):**
 
-| Tool | One-Line Positioning | Windows Support | Late-2026 Status |
-|------|---------------------|-----------------|------------------|
-| **Claude Code** | Long-term engineering partner in terminal & desktop | Native one-line installer | **v2.1.358**; **npm install deprecated in favor of native installer**; supports cross-session messaging, Routines, Live Artifacts, and new **Claude Opus 5.6 / Sonnet 5.6** |
-| **Codex** | OpenAI's multi-surface engineering agent | Official Desktop App + CLI | **CLI v0.180.0**, **defaults to GPT-6.3 Astra**; integrated into ChatGPT Desktop App (Chat / Work / Codex), adds `--effort`, MCP long-task progress, auto approval review |
-| **Hermes** | Open-source self-improving agent | Official Desktop App + CLI | **v1.1.2 stable**; **Hermes Desktop** (macOS / Windows / Linux & Microsoft Store) is now generally available |
-| **TRAE** (ByteDance) | All-in-one Agent Workbench + IDE | Native desktop app | Merged TraeWork & TraeCode into unified **TRAE** in Oct 2026; supports 21 Chinese flagship models + BYOK (bring your own key) + SOLO mode |
-| **Qwen Code** (Alibaba) | Open-source multi-surface coding agent | Terminal + Desktop + IDE | **v0.35.0** (Apache 2.0 open source, 31k+ GitHub stars); runs across terminal, editor, desktop, and browser for free |
-| **Deveco Code** (Huawei) | HarmonyOS + general vibe coding | Native CLI | Built on open-source **OpenCode**, preserving Provider / MCP / Skill / Plugin architecture |
-| **ZCode** (Zhipu) | Deeply integrated GLM coding workspace | Native desktop app | Upgraded with Goal mode, Subagents, Remote Control, and Idle Task for **GLM-5.4** |
+| App | Maker | Late-2026 Highlights |
+|-----|-------|----------------------|
+| **Jimeng AI (即梦 AI)** | ByteDance | Strong image/video generation, local editing, and start/end-frame control; added Seedance 2.6 and Kuaishou's Kling 4.5 Preview in Dec 2026 |
+| **Kling (可灵)** | Kuaishou | Kling 4.0 (Oct 2026, up to 10 keyframes) and Kling 4.5 Preview (Dec 2026, up to 45s direct clips + low-cost 480p draft mode) |
+| **Hailuo AI (海螺 AI)** | MiniMax | Text-to-video, start/end frames, and reference-asset video generation with steady product/character consistency |
 
-#### Three Major Shifts in H2 2026
+#### 2. Popular Overseas AI Apps (Dec 2026)
 
-1. **Unified Workspaces**: OpenAI folded Codex into the ChatGPT desktop app (**Chat** to discuss, **Work** to deliver documents/outputs, **Codex** to touch project files); ByteDance merged TraeWork and TraeCode into **TRAE**.
-2. **Next-Gen Flagship Models**: December 2026 brought **GPT-6.3 Astra** (default in Codex CLI) and **Claude Opus 5.6 / Sonnet 5.6** (Dec 21), alongside DeepSeek V4.1-Flash/V4-Pro, GLM-5.4, Xiaomi MiMo-V2.6, Kimi K3.1 Pro, and MiniMax-M3.
-3. **Prompt Caching Changed the Economics**: Almost every major API now discounts repeated context by 70%–99% via **Prompt Cache**. Combine that with "plan in Chat, run small tasks on Flash models, save flagships for hard bugs," and heavy personal use costs just a few dollars a month.
+Based on US App Store Top 100 rankings (late Dec 2026) and independent reviews:
 
-> **Takeaway**: Pick the tool that matches your daily habit and budget. Open-source and free-tier options are now good enough for complete beginners to start immediately.
+| App | Maker | Late-2026 Positioning & Strengths | Typical Pricing |
+|-----|-------|-----------------------------------|-----------------|
+| **ChatGPT** | OpenAI | Best all-rounder (chat, voice, Images 2.5, desktop app uniting Chat / Work / Codex, powered by GPT-6.3 Astra) | Free tier; Plus ~$20/mo |
+| **Claude** | Anthropic | Top pick for careful writing and coding (Claude Opus 5.6 & Sonnet 5.6 launched Dec 2026), plus Desktop Live Artifacts & Tasks | Free tier; Pro ~$20/mo |
+| **Google Gemini** | Google | High-value multimodal assistant with **Nano Banana 2.1** (leading image editor) and **Veo 3.1** video, integrated with Google Workspace | Free tier; Google AI Pro $19.99/mo |
+| **Grok & Grok Bot** | xAI | Grok (Grok 4.7) excels at real-time info & X; **Grok Bot** executes cross-app and web tasks autonomously even after you close your laptop | Free tier; X / xAI plans |
+| **Muse from Meta / Meta AI** | Meta | Muse topped US App Store charts as a personal AI agent (calendar, email, bookings, shopping); Meta AI integrates with social & smart glasses | Free |
+| **Perplexity** | Perplexity | Go-to AI research engine with cited web sources for fact-checking | Free tier; Pro ~$20/mo |
+| **Manus** | Manus AI | Hosted autonomous general agent (independent since Sept 2026); **Manus 2.0 Max** added Persistent Mode (Dec 2026) to build, test, and refine projects overnight | Free starter tier + subscription |
 
-### Chapter 3: Late-2026 Snapshot — The AI Landscape on One Page
+> **15-minute beginner test**: Ignore online hype wars. Take **3 real tasks from your own week** (e.g., rewrite a resume, summarize a PDF, draft a post) and run them through 2–3 free apps. Keep whichever feels best, and only pay once you outgrow the free tier.
 
-> **Beginner Tip**: This is a quick news roundup. You can skip it for now and jump straight to Chapter 4 to start installing.
+### Chapter 3: Late-2026 Models & AI Coding Tools Landscape
+
+> **Beginner Tip**: Want to start installing right now? Skip to Chapter 4 and come back to this landscape overview anytime.
 
 > Difficulty: Beginner | Updated: 2026-12-31
 >
-> **In one sentence**: In late 2026, AI shifted from "who is smartest in chat" to "who gets real work done reliably and cheaply"—with Claude 5.6 and GPT-6.3 Astra leading flagships, 1M-context value models slashing costs, and Agent Skills + MCP converging into one open ecosystem.
+> **In plain English**: Over five years, AI coding evolved from line autocomplete (Copilot) → chat Q&A (ChatGPT) → editor co-pilots → **autonomous engineering agents** (read repo → plan → edit → run tests → open PR). By late 2026, flagship models jumped another generation, prompt caching slashed API bills, and several famous coding tools merged, renamed, or shut down.
 
-#### Model Layer: Stronger Flagships, Rock-Bottom Cache Pricing
+#### 1. Leading Flagship & High-Value Models (Dec 2026)
 
-| Release / Model | Date | Key Facts (Verified Dec 2026) |
-|----------------|------|-------------------------------|
-| **Claude Opus 5.6 & Sonnet 5.6** | 2026-12-21 | Anthropic's latest generation: Opus 5.6 ($4/$20 per 1M tokens) deepens complex coding & interactive artifacts; Sonnet 5.6 ($2/$10) upgrades everyday coding & bug fixes |
-| **GPT-6.3 Astra** | 2026-12-11 | OpenAI's new flagship and default Codex CLI model; 1.05M context, $8/$40 API pricing ($0.40 cached input) |
-| **DeepSeek V4.1-Flash & V4-Pro** | 2026-08 / 09 | Legacy `deepseek-chat` / `deepseek-reasoner` retired in July; replaced by `deepseek-flash` (V4.1-Flash, off-peak $0.15/$0.60) and `deepseek-v4-pro` (off-peak $0.66/$1.98), with both OpenAI and Anthropic-compatible endpoints |
-| **Zhipu GLM-5.4** | 2026-12 | Multimodal flagship with 1M context (¥8/¥28); GLM-5.3-Flash drops to ¥0.8/¥2.8, and GLM-4.7-Flash is free |
-| **Xiaomi MiMo-V2.6** | 2026-10 | V2.5 retired on Oct 21, 2026; replaced by `mimo-v2.6-pro` (¥3/¥6, cached input ¥0.025) and `mimo-v2.6-flash` (¥1/¥2) |
-| **Kimi K3.1 Pro** | H2 2026 | 1M context, over 30% cheaper than K3 (¥13/¥68); legacy K2.6/K2.7 retired at year-end |
-| **MiniMax-M3 / M3.1-Flash** | H2 2026 | Value standout: M3 at ¥2.1/¥8.4 (1M context) and M3.1-Flash at ¥1/¥4 |
+| Model | Provider | Verified Late-2026 Facts |
+|-------|----------|--------------------------|
+| **Claude Opus 5.6 & Sonnet 5.6** | Anthropic | Released Dec 21, 2026; Opus 5.6 ($4/$20 per 1M tokens) leads independent coding & reasoning indexes; Sonnet 5.6 ($2/$10) is the daily coding workhorse |
+| **GPT-6.3 Astra** | OpenAI | Released Dec 11, 2026 & default in Codex CLI; 1.05M context, $8/$40 API ($0.40 cached input) |
+| **Google Gemini (latest)** | Google | Strong multimodal value paired with Nano Banana 2.1 image editing and Veo 3.1 video |
+| **Grok 4.7** | xAI | 500K context; $2/$6 API under 200K input ($0.50 cached input) |
+| **DeepSeek V4.1-Flash & V4-Pro** | DeepSeek | Legacy `deepseek-chat`/`deepseek-reasoner` retired; now `deepseek-flash` (off-peak $0.15/$0.60) & `deepseek-v4-pro` (off-peak $0.66/$1.98), with OpenAI & Anthropic endpoints |
+| **Zhipu GLM-5.4 / 5.3-Flash** | Zhipu AI | GLM-5.4 multimodal flagship (1M context, ¥8/¥28); GLM-5.3-Flash ¥0.8/¥2.8; **GLM-4.7-Flash free** |
+| **Qwen3.8-Max** | Alibaba | Top-ranked Chinese general & coding model powering Qwen |
+| **Kimi K3 / K3.1 Pro** | Moonshot AI | 1M context; K3.1 Pro (¥13/¥68) is 30%+ cheaper than K3; legacy K2.6/K2.7 retired at year-end |
+| **Xiaomi MiMo-V2.6** | Xiaomi | V2.5 retired Oct 21, 2026; `mimo-v2.6-pro` (¥3/¥6, cached ¥0.025) & `mimo-v2.6-flash` (¥1/¥2) |
+| **MiniMax-M3 / M3.1-Flash** | MiniMax | High-value standout: M3 (¥2.1/¥8.4, 1M context), M3.1-Flash ¥1/¥4 |
+| **ERNIE 5.1 / Doubao Seed-2.1 / Hunyuan Hy3** | Baidu / ByteDance / Tencent | Flagship models powering Ernie, Doubao, and Yuanbao ecosystems |
 
-> **How beginners should read this**: Don't memorize model versions! Just remember two rules: (1) **Old model IDs get retired**—if an API returns "model not found," check the provider's docs for the current ID; (2) **Watch the "cached input" price**, because coding agents resend your project context on every turn.
+#### 2. Mainstream AI Coding Agents (Dec 2026)
 
-#### Tool Layer: Native Installers, Open Source & Desktop Apps
+| Tool | Positioning | Late-2026 Status |
+|------|-------------|------------------|
+| **Claude Code** | Anthropic's terminal & desktop partner | v2.1.358; **npm install deprecated in favor of native installer**; supports cross-session messaging, Routines, Live Artifacts & Claude 5.6 |
+| **Codex** | OpenAI's multi-surface engineering agent | CLI v0.180.0, **defaults to GPT-6.3 Astra**; integrated into ChatGPT Desktop (Chat / Work / Codex), adds `--effort` & MCP task progress |
+| **Hermes Agent** | Nous Research open-source self-improving agent | **v1.1.2 stable**; native **Hermes Desktop** (macOS / Windows / Linux) is now GA |
+| **TRAE** | ByteDance Agent Workbench + IDE | Merged TraeWork + TraeCode in Oct 2026; supports 21 Chinese flagship models + BYOK + SOLO mode |
+| **Qwen Code** | Alibaba open-source coding agent | **v0.35.0** (Apache 2.0, 31k+ GitHub stars) across terminal, editor, desktop, and browser |
+| **ZCode** | Zhipu GLM coding workspace | Upgraded with Goal mode, Subagents, Remote Control & Idle Task for GLM-5.4 |
+| **Deveco Code** | Huawei HarmonyOS + general coding CLI | Built on open-source OpenCode with Provider / MCP / Skill / Plugin support |
+| **GitHub Copilot** | GitHub / Microsoft ecosystem standard | Added Claude Sonnet 5.6 (Pro) & Opus 5.6 (Pro+) in Dec 2026 |
+| **Grok Build (formerly Cursor)** | AI-native IDE + multiplayer cloud agents | Cursor announced rename to **Grok Build** on Nov 30, 2026 (acquired Continue); supports Claude 5.6 |
+| **Devin Desktop (formerly Windsurf)** | AI IDE / engineering desktop | Windsurf relaunched as **Devin Desktop** on June 2, 2026 |
 
-- **Claude Code** reached v2.1.358, officially deprecated npm installation in favor of native scripts, and added Live Artifacts and shell-free Tasks on desktop.
-- **Codex CLI** reached v0.180.0, switched default to GPT-6.3 Astra, and added `--effort`, MCP task progress tracking, and automatic approval review for `workspace-write`.
-- **Hermes** hit **v1.1.2 stable**, with **Hermes Desktop** officially released for macOS, Windows (including Microsoft Store), and Linux.
-- **Ollama** reached v0.40/v0.41—still 100% free locally, plus transparent per-token cloud plans if your computer lacks a strong GPU.
-- **Open-source & Chinese tools surged**: Alibaba's **Qwen Code** (v0.35.0, Apache 2.0), ByteDance's unified **TRAE**, Zhipu's **ZCode** (Goal mode & Subagents), and Huawei's **Deveco Code** (built on OpenCode).
+#### 3. 2026 Tool Renames & Retirements (Don't Install Dead Packages!)
 
-#### Protocol & Ecosystem Layer: Skills Meet MCP
+| Legacy Name | What Happened in 2026 | What to Use Instead |
+|-------------|----------------------|---------------------|
+| **Roo Code** | Extension shut down & repo archived (May 15, 2026) | Active open-source agents like Qwen Code or Hermes |
+| **Gemini CLI (Individual accounts)** | Google transitioned individual users to **Antigravity CLI** (May–June 2026; enterprise licenses remain separate) | Google Antigravity CLI or another active CLI |
+| **Windsurf / Cursor / Continue / Cline** | Windsurf → Devin Desktop; Cursor → Grok Build (acquired Continue); Cline joined Replit (Dec 16, 2026) | Follow the updated official names & downloads |
 
-- **Agent Skills under AAIF**: The cross-platform `SKILL.md` specification is now hosted by the **Agentic AI Foundation (AAIF)**.
-- **Skills over MCP (SEP-2640)**: Finalized in September 2026, allowing agents to discover, serve, and verify Skills directly over MCP with per-file digests.
-- **MCP + A2A**: MCP connects agents to tools and data; A2A lets multiple agents collaborate with each other.
+#### 4. Open Protocols: Skills + MCP Converge
 
-> **Final thought**: Models get cheaper and faster every quarter, but the core habits—breaking down tasks, writing Skills, limiting permissions, and reviewing outputs—stay the same. Pick one tool and start building.
+- **Agent Skills (`SKILL.md`)** is now hosted by the neutral **Agentic AI Foundation (AAIF)**.
+- **Skills over MCP (SEP-2640)** was finalized in September 2026 so Skills can be served and verified directly over MCP.
+- **MCP (tools/data) + A2A (agent-to-agent)** form the standard interoperability stack.
 
 ---
 
-> Follow this order: **1. Get an API Key → 2. Install local foundations (Git / Node.js / Python) → 3. Install your agent.** 90% of setup headaches come from skipping step 2.
+> Ready to install your first local agent? Follow the exact order in Part 2: **API Key → Git / Node.js / Python → Agent.**
 
 ## Part 2: Installation & Setup
 
@@ -314,7 +329,7 @@ Download at https://code.claude.com/docs/en/desktop. Late-2026 Desktop builds in
 |---------|----------|--------------|
 | **Codex App** (ChatGPT Desktop) | Beginners who prefer a visual interface (Windows & macOS) | ChatGPT account |
 | **Codex CLI** | Terminal users & automation | Node.js, Git, project folder |
-| **IDE Extension** | VS Code / Cursor / Windsurf users | Editor + extension |
+| **IDE Extension** | VS Code / Grok Build (formerly Cursor) / Devin Desktop (formerly Windsurf) users | Editor + extension |
 | **Codex Web / Cloud** | Remote GitHub repo tasks & PRs | GitHub repository |
 
 #### Desktop App Walkthrough (Recommended for Beginners)
@@ -451,7 +466,7 @@ Built by Nous Research, Hermes is an open-source autonomous agent that **grows w
 
 ---
 
-> Whether you use Claude Code, Codex, Hermes, Qwen Code, or TRAE, they all share one superpower: **Skills**. Learn Skills in Part 3 to double your productivity. **Always inspect third-party Skills for malicious code before using them** (see Chapter 23).
+> Whether you use Claude Code, Codex, Hermes, Qwen Code, or TRAE, they all share one superpower: **Skills**. Learn Skills in Part 3 to double your productivity. **Always inspect third-party Skills for malicious code before using them** (see Chapter 17).
 
 ## Part 3: Complete Guide to Skills
 
@@ -489,7 +504,7 @@ Every good Skill has three parts:
 
 > **Takeaway**: Skills are the difference between a brand-new intern and an experienced assistant.
 
-### Chapter 10: Platform Skills & the 2026 Cross-Platform Standard
+### Chapter 10: Platform Skills & Cross-Platform Standards (AAIF & MCP)
 
 > Difficulty: Beginner | Updated: 2026-12-31
 >
@@ -503,7 +518,7 @@ Every good Skill has three parts:
 | **Claude Code** | Skills / `CLAUDE.md` | Markdown | Project root, `~/.claude/skills/` |
 | **Codex** | `AGENTS.md` / Skills (`/skills` or `$`) | Markdown | Project `.agents/skills/` / plugin marketplace |
 | **Hermes** | Skill | `SKILL.md` | `hermes skills browse` / chat |
-| **Cursor** | `.cursorrules` / Rules | Markdown / plain text | Project root / `.cursor/rules/` |
+| **Grok Build (formerly Cursor)** | `.cursorrules` / Rules | Markdown / plain text | Project root / `.cursor/rules/` |
 | **WorkBuddy** | Skill Packs | Built-in / plugins | In-app store |
 
 #### What a Standard 2026 `SKILL.md` Looks Like
@@ -546,7 +561,7 @@ Do not run when the user is only asking a conceptual question like "what is unit
 
 | Skill | What It Does | Repository |
 |-------|-------------|------------|
-| **Superpowers** | Full software engineering methodology (clarify → spec → plan → TDD) for Codex, Claude Code, Cursor | https://github.com/obra/superpowers |
+| **Superpowers** | Full software engineering methodology (clarify → spec → plan → TDD) for Codex, Claude Code, Grok Build (formerly Cursor) | https://github.com/obra/superpowers |
 | **baoyu-skills** | Content creation workflows (social posts, illustrations, publishing, web-to-Markdown) | https://github.com/JimLiu/baoyu-skills |
 | **Agent Reach** | Gives local agents web reading across webpages, YouTube, RSS, GitHub, X, and more | https://github.com/Panniantong/Agent-Reach |
 | **find-skills** | A meta-skill that searches and installs other Skills on demand | https://github.com/vercel-labs/skills/tree/main/skills/find-skills |
@@ -579,420 +594,248 @@ Do not run when the user is only asking a conceptual question like "what is unit
 | Recently maintained | Updated for current APIs & CLI versions | Untouched for 6+ months |
 | Trust & reviews | High stars, transparent code, positive reviews | Anonymous zip file with zero reviews |
 
-> **Tip**: Always inspect the "Pitfalls / Error handling" section first—that's where real experience shows. And never skip the security check in Chapter 23.
+> **Tip**: Always inspect the "Pitfalls / Error handling" section first—that's where real experience shows. And never skip the security check in Chapter 17.
 
-### Chapter 12: Writing Your Own Skill from Scratch
-
-> Difficulty: Intermediate | Updated: 2026-12-31
->
-> **Key principle**: A great Skill nails three things—clear trigger conditions, concrete commands/steps, and recorded pitfalls. Start small so it works end-to-end, then refine it over time.
-
-#### When You Should Write a Skill
-
-1. **You explained the same thing 3+ times** (formatting, tools, naming rules).
-2. **The agent made a silly mistake**—record the fix in "Pitfalls" so it never happens again.
-3. **You have a multi-step workflow** (e.g., draft copy → generate slides → export PDF).
-4. **Your project has strict conventions**—put them in a project-level `CLAUDE.md` or `AGENTS.md`.
-
-#### Universal Skill Template (Copy & Customize)
-
-```markdown
-## Title (What This Skill Does)
-
-### When to use
-- Trigger 1: User says "XXX"
-- Trigger 2: User wants to do XXX
-- Do NOT use when: XXX
-
-### Requirements & tools
-- Dependencies: XXX
-- Permissions needed: XXX
-
-### Steps
-1. Step 1: Exact action and command
-2. Step 2: Exact parameters and output path
-
-### Pitfalls & gotchas
-1. Never do XXX because it causes YYY
-2. Always verify XXX before proceeding
-3. If error ZZZ appears, fix it with WWW
-
-### Verification
-- Check that XXX succeeded
-- Preview or test the final output
-```
-
-#### Real Example: Project Rules (`CLAUDE.md` / `AGENTS.md`)
-
-```markdown
-# Project Rules
-
-## Tech Stack
-- Python 3.11, FastAPI, SQLAlchemy, pytest
-
-## Code Style
-- Use clear camelCase / snake_case per language conventions
-- Every public function must include a short docstring
-
-## Git Commits
-- Use Conventional Commits: feat: / fix: / docs: / test: / chore:
-
-## Testing
-- Add unit tests in tests/ for every new feature
-- Run: pytest tests/ -v
-
-## Guardrails
-- Do NOT modify database migration files under alembic/
-- Do NOT put business logic directly inside main.py
-```
-
-> **Takeaway**: The best way to write your first Skill is to take a task you just finished with AI and ask: *"Turn the exact steps and fixes we just used into a clean SKILL.md."*
-
-### Chapter 13: Complete Skill Example & Folder Layout
+### Chapter 12: Writing Your Own Skill — Template, Example & Layout
 
 > Difficulty: Intermediate | Updated: 2026-12-31
 >
-> **Rule of thumb**: One Skill = one folder + one `SKILL.md` (keep it under ~500 lines). Move long reference docs into `references/` so the agent only loads them when needed.
+> **Core idea**: One good Skill = one folder + one concise `SKILL.md` (aim for ≤500 lines) covering three things—**when to trigger, exact steps, and real-world pitfalls**. Put long manuals in `references/` so the agent loads them only when needed.
 
-#### Full Example: Auto-Organize Downloads Folder
+#### 1. When to Write a Skill
+
+1. **You repeated the same instruction 3+ times** (formatting, tools, naming conventions).
+2. **The agent made a preventable mistake**—record the guardrail so it never happens again.
+3. **You have a multi-step workflow** (gather inputs → draft → verify → export).
+4. **Your project has strict rules**—save them in `CLAUDE.md` or `AGENTS.md` at the repo root.
+
+#### 2. Universal Starter Template
+
+```markdown
+---
+name: your-skill-name
+description: "One clear sentence explaining what this Skill does and when to trigger it."
+---
+
+## When to use
+- Trigger 1: User asks for "XXX"
+- Do NOT use when: User is only asking a conceptual question
+
+## Steps
+1. Step 1: Exact action, tool, or command
+2. Step 2: Output format and destination path
+
+## Pitfalls & gotchas
+- Never do XXX because it causes YYY
+- If error ZZZ appears, resolve it by doing WWW
+
+## Verification
+- Run checks or preview output before finishing
+```
+
+#### 3. Complete Example: Auto-Organize Downloads Folder
 
 ```markdown
 ---
 name: organize-downloads
-description: "Sort files in the Downloads folder by type. Trigger when the user asks to clean up or organize Downloads."
+description: "Sort files in ~/Downloads by type. Trigger when the user asks to clean up or organize Downloads."
 ---
 
 ## When to use
-- User asks to "organize Downloads" or "sort my downloaded files"
+- User says "organize Downloads" or "sort my downloaded files"
 
 ## When NOT to use
-- User only asks where the Downloads folder is located
-
-## Inputs
-- Target folder path (default: ~/Downloads)
-
-## Outputs
-- Summary report showing total files moved and counts per category
+- User only asks where the Downloads folder is
 
 ## Steps
-1. Scan all files in the target folder.
-2. Group by extension:
-   - Images (.jpg .png .gif .webp) → ~/Downloads/Images/
-   - Docs (.pdf .doc .docx .txt) → ~/Downloads/Documents/
-   - Videos (.mp4 .mkv .avi) → ~/Downloads/Videos/
-   - Archives (.zip .rar .7z) → ~/Downloads/Archives/
+1. Scan all files in `~/Downloads`.
+2. Move by file type:
+   - Images (.jpg .png .gif .webp) → `~/Downloads/Images/`
+   - Docs (.pdf .doc .docx .txt) → `~/Downloads/Documents/`
+   - Videos (.mp4 .mkv .avi) → `~/Downloads/Videos/`
+   - Archives (.zip .rar .7z) → `~/Downloads/Archives/`
    - Other files → leave untouched
-3. Create destination folders if missing.
-4. If a file with the same name already exists, append today's date instead of overwriting.
-5. Print a clean summary table.
+3. Create missing folders; if a filename collides, append today's date instead of overwriting.
+4. Print a clean summary table of files moved.
 
 ## Error handling
-- File in use → skip and note "skipped (in use)"
-- Permission denied → skip and note "skipped (no permission)"
-- Move failed → never delete the original file; report the exact error
+- File in use or no permission → skip and note why in the report
+- Move fails → never delete the original file
 ```
 
-#### Standard Folder Layout
+#### 4. Standard Folder Layout (Progressive Disclosure)
 
 ```text
 skills/
   organize-downloads/
-    SKILL.md              # Required main instructions (<= 500 lines)
+    SKILL.md               # Required main instructions (<= 500 lines)
   running-tests/
     SKILL.md
-    references/           # Optional long docs (loaded on demand)
+    references/            # Optional long docs loaded on demand
       pytest-cheatsheet.md
-    scripts/              # Optional helper scripts
-    assets/               # Optional templates or assets
+    scripts/               # Optional helper scripts
+    assets/                # Optional templates or assets
 ```
 
-- Keep `SKILL.md` concise and put bulky manuals in `references/` (**progressive disclosure**).
-- Place project-specific Skills in `.agents/skills/` (or `.claude/skills/`) and personal Skills in your user home directory.
+- **Project-level**: `.agents/skills/`, `CLAUDE.md`, or `AGENTS.md` in the repository.
+- **Personal**: User home directory (e.g. `~/.claude/skills/`) to reuse across projects.
+- **Fastest way to author**: Right after finishing a tricky task with AI, ask: *"Turn the exact steps and fixes we just used into a clean SKILL.md."*
 
-> **Takeaway**: Clean folders + clear trigger descriptions = reliable automatic Skill activation.
+> **Takeaway**: Get it working first, then capture the steps and pitfalls into a concise `SKILL.md`.
 
-## Part 4: Development Process & Standard Workflows
+## Part 4: Building Projects & Prompt Templates
 
-### Chapter 14: Requirements & Planning
-
-> Difficulty: Beginner | Updated: 2026-12-31
->
-> **In plain English**: Real-world requirements are almost always messy. Two survival habits save you from overtime: ask about edge cases during review meetings, and always pad your time estimates with a buffer.
-
-#### Rookie Illusions vs. Reality
-
-| Illusion | Reality |
-|----------|---------|
-| "The PRD will have every detail" | Many specs are just three screenshots and two bullet points |
-| "Once I finish coding, we ship" | Integration, QA testing, bug fixes, and re-testing take multiple loops |
-| "QA will catch every bug" | Production bugs always exist—the goal is limiting blast radius |
-| "Launching is just clicking deploy" | One bad deploy can mean an all-night rollback |
-
-#### Two Goals in Every Requirement Review
-
-1. **Estimate realistically**: When someone says "just add a button," count the database fields, APIs, states, and edge cases behind it.
-2. **Spot missing edge cases**: Ask about empty states, error handling, mobile screens, and permissions *before* coding. If you don't ask now, you'll pay for it in rework later.
-
-#### Handling Scope Changes
-
-- **Tiny tweaks (copy/color)**: Agree quickly, but leave a written note in chat so there's a record.
-- **New features mid-sprint**: Never just say "impossible." Say: *"We can add it, which adds X days—or we can swap out feature Y for this release."*
-
-> **Takeaway**: Clarify edge cases before writing a single line of code, and always include buffer time.
-
-### Chapter 15: Coding, Integration & Code Review
+### Chapter 13: Standard Agent Project Workflow — From Idea to Launch
 
 > Difficulty: Beginner | Updated: 2026-12-31
 >
-> **Core idea**: Work in small, reviewable steps. Whether you or an AI agent writes the code, treat every pull request as a quality gate—not a formality.
+> **In one sentence**: The #1 beginner mistake with AI agents is typing one vague prompt and letting it rewrite 20 files at once. Follow a simple 5-step rhythm—**define scope → plan first → small edits + read diff → verify & commit → launch with rollback**—to cut rework in half.
 
-#### Healthy Development Rhythm
+#### The 5-Step Rhythm
 
-1. **One task, one Git branch**: Never pile unrelated changes into one huge branch.
-2. **Small commits**: Commit after each working step so you can roll back cleanly if AI breaks something.
-3. **Agree on API contracts early**: When frontend and backend integrate, lock down field names, types, and error codes first (use mock data if one side isn't ready).
+| Step | What You Do | Why It Matters |
+|------|-------------|----------------|
+| **1. Define scope & boundaries** | State what to build, **what NOT to touch**, and what "done" looks like | Stops AI from silently breaking working features |
+| **2. Ask for a Plan first** | Use `/plan` or say "propose a plan before editing any files" | Aligning upfront is 10x faster than untangling bad edits |
+| **3. Small steps + inspect diff** | Change one small feature at a time; read green additions & red deletions | Small diffs make mistakes obvious at a glance |
+| **4. Verify & `git commit`** | Run checks/tests, click through the result yourself, then commit | Every working step becomes a 1-second undo point |
+| **5. Launch with a rollback plan** | Confirm no secrets are committed, core flows pass, and you know how to revert | Safe launches aren't bug-free—they're easy to roll back |
 
-#### Code Review Habits (Especially with AI-Generated Code)
+#### 4 Bonus Habits for Team or Client Projects
 
-- **Review your own diff first**: Never open a PR without reading every changed line yourself.
-- **Check four things**: (1) Does it actually solve the requirement? (2) Are edge cases and errors handled? (3) Did it accidentally touch unrelated files or leak secrets? (4) Are tests included?
-- **Use AI as a first-pass reviewer**: Run `codex review --effort high` or ask Claude Code to inspect your diff for bugs and security risks *before* asking teammates.
+1. **One task, one Git branch**: Keep bug fixes and new features cleanly separated.
+2. **First-pass AI Code Review**: Run `codex review --effort high` or ask Claude Code to audit your diff for edge cases and security risks before asking teammates.
+3. **Test 4 essentials**: Happy path, empty/weird inputs, mobile + desktop layouts, and regression on nearby features.
+4. **Rollback first, debug second**: If production breaks, restore service immediately, save logs, and record the lesson in `CLAUDE.md` / `AGENTS.md`.
 
-> **Takeaway**: Small branches, frequent commits, and strict diff reviews keep AI-assisted codebases healthy.
+> **Takeaway**: Break big ideas into 3–5 verifiable steps and commit after every clean diff.
 
-### Chapter 16: Testing & Launching
-
-> Difficulty: Beginner | Updated: 2026-12-31
->
-> **One-line summary**: Testing is your armor, and the most important part of any launch isn't the deploy button—it's the **rollback plan**.
-
-#### Four Types of Testing
-
-| Type | What It Checks |
-|------|---------------|
-| Functional testing | Every requirement works step-by-step |
-| Boundary / edge testing | Empty inputs, huge text, rapid double-clicks—where most bugs hide |
-| Compatibility testing | Different browsers, mobile screens, and operating systems |
-| Regression testing | Fixing A didn't silently break B |
-
-#### Pre-Launch Checklist
-
-- [ ] Code merged cleanly into the release branch
-- [ ] Environment variables, API keys, and feature flags verified
-- [ ] Database migrations tested on staging first
-- [ ] **Rollback plan tested and ready**
-- [ ] Team notified and someone is on call to watch metrics
-
-#### Three Release Strategies
-
-| Strategy | Best For | How It Works |
-|----------|----------|--------------|
-| Direct deploy | Small, low-risk changes | Roll out to 100% of users immediately |
-| Canary / gradual rollout | Standard features | Release to 1% → 5% → 10% first while watching error rates |
-| Blue-green deploy | Mission-critical services | Keep old & new environments side by side; switch back in seconds if anything breaks |
-
-**Launch night rule**: Watch error rates closely for 30–60 minutes. If a serious bug hits production, **roll back first, debug second**—never panic-patch live.
-
-> **Takeaway**: Never launch anything you don't know how to roll back in under 5 minutes.
-
-### Chapter 17: Firefighting & Postmortems
+### Chapter 14: Standard Workflow & Copy-Paste Prompt Templates
 
 > Difficulty: Beginner | Updated: 2026-12-31
 >
-> **Key principle**: When production breaks, **restore service first and investigate root cause second**. After the fire is out, write a blameless postmortem so the same outage never happens twice.
+> **Core idea**: Don't improvise prompts from scratch every time. Use the 4-part prompt structure (**Goal / Context / Output / Boundaries**) and the 6 copy-paste templates below.
 
-#### 4-Step Incident Response
+#### The 4-Part Prompt Structure
 
-1. **Stop the bleeding**: Roll back the latest release, disable the failing feature flag, or switch traffic to backup.
-2. **Communicate clearly**: Tell stakeholders what is broken, who is affected, and when the next update is coming.
-3. **Preserve evidence**: Save logs, screenshots, and timestamps before restarting everything blindly.
-4. **Verify recovery**: Confirm core user flows work again and error rates return to normal.
-
-#### Blameless Postmortem Structure
-
-- **Timeline**: When it started, when it was detected, when it was resolved.
-- **Root cause**: Why it happened (process or technical gap—not "whose fault").
-- **Action items**: Concrete fixes with owners and deadlines (e.g., add automated test, add alert, tighten permissions).
-
-> **Takeaway**: Good engineers don't pretend bugs never happen—they recover fast and turn every incident into a permanent guardrail.
-
-### Chapter 18: Six-Step Enterprise Agent Development Method
-
-> Difficulty: Intermediate | Updated: 2026-12-31
->
-> **Bottom line**: Building a reliable AI agent for real business use isn't just "write a big prompt"—it takes six structured steps from scoping to ongoing monitoring.
-
-#### The Six Steps
-
-| Step | Focus | Key Output |
-|------|-------|------------|
-| 1. Scope & KPIs | Define one narrow, measurable job (e.g., support triage, invoice extraction) | Clear success criteria & failure boundaries |
-| 2. Model & Tool Selection | Match models (e.g., Claude 5.6 / GPT-6.3 / DeepSeek V4 / GLM-5.4 / Kimi K3.1) and MCP tools to budget & latency | Architecture & cost estimate |
-| 3. Prompts & Skills | Write modular system prompts, Skills, and structured output schemas | Version-controlled Skill files |
-| 4. Guardrails & Permissions | Enforce sandboxes, human-in-the-loop approvals, and PII redaction | Safety policy |
-| 5. Evaluation (Evals) | Test on 20–50 real cases (including tricky edge cases) before shipping | Pass-rate scorecard |
-| 6. Monitoring & Iteration | Track latency, token cost, cache hit rate, and user corrections in production | Continuous improvement loop |
-
-> **Takeaway**: Start narrow, measure with real test cases, and never put an unmonitored agent in front of paying customers.
-
-### Chapter 19: Standard Workflow & Copy-Paste Prompt Templates
-
-> Difficulty: Beginner | Updated: 2026-12-31
->
-> **Core idea**: Don't improvise prompts from scratch every time. Use the 4-part prompt framework (**Goal / Context / Output / Boundaries**) and the 6-step coding templates below to cut rework in half.
-
-#### The 4-Part Prompt Framework
-
-| Element | What to Specify | Example |
+| Element | What to Include | Example |
 |---------|----------------|---------|
-| **Goal** | Exact outcome you want | "Summarize this meeting transcript for executives" |
-| **Context** | Background, files, or audience | "Audience is non-technical leadership" |
-| **Output** | Format, length, structure | "One-page summary with decisions and next steps at the top" |
-| **Boundaries** | What NOT to touch or do | "Do not change numbers or dates; draft only, do not send" |
+| **Goal** | Exact outcome you want | "Summarize this meeting transcript for leadership" |
+| **Context** | Background, files, or audience | "Readers are non-technical operations managers" |
+| **Output** | Length, format, structure | "One page max, decisions and action items at the top" |
+| **Boundaries** | What NOT to change or do | "Do not alter numbers or dates; draft only, do not send" |
 
-#### 6-Step Agent Coding Templates (Copy & Paste)
+#### 6 Copy-Paste Agent Templates
 
 **Step 1: Break Down the Requirement (No Edits Yet)**
 ```text
 Please analyze this requirement first—do NOT edit any files yet.
-Requirement: [Describe your task here]
+Requirement: [Describe your task]
 Please list:
-1. Goal & scope (what is in scope and out of scope)
+1. Goal & scope (in scope vs. out of scope)
 2. Relevant files to inspect
 3. Existing features that must NOT be broken
-4. Clear definition of done & tests to run
+4. Definition of done & checks/tests to run
 5. Main risks and recommended first step
 ```
 
-**Step 2: Create an Implementation Plan**
+**Step 2: Propose a Plan**
 ```text
 Do not write code yet. Based on the requirement and current codebase, propose a step-by-step plan and wait for my approval.
 ```
-*(Tip: Use `/plan` in Codex or `Shift+Tab` Plan Mode in Claude Code.)*
 
-**Step 3: Implement in Small Steps**
+**Step 3: Implement One Small Step**
 ```text
-Proceed with Step [1] only: [describe the single small change].
+Proceed with Step [1] only: [describe the single focused change].
 Rules:
 1. Touch only files directly needed for this step.
 2. Do not refactor unrelated code or add unnecessary dependencies.
-3. Show me a summary of changes and run relevant checks when done.
+3. Summarize what changed and run verification commands when done.
 ```
 
-**Step 4: Self-Review & Verify**
+**Step 4: Full Self-Review Before Committing**
 ```text
-Review your own git diff carefully. Check for edge cases, broken types, security issues, and missing tests. Run the build/test commands and report the exact output.
+Review the full git diff carefully:
+1. Check every requirement for omissions or drift.
+2. Check edge cases, broken links, typos, types, and security (no leaked secrets).
+3. Run the project's check, build, and test commands and report exact output.
 ```
 
 **Step 5: Debug an Error**
 ```text
-Here is the exact error message and steps to reproduce: [paste error].
-Explain the root cause in plain language first, propose the smallest safe fix, and verify it passes.
+I hit this exact error while doing [steps to reproduce]:
+[Paste full error message]
+Explain the root cause in plain English first, propose the smallest safe fix, and verify it passes.
 ```
 
 **Step 6: Summarize for Commit / PR**
 ```text
-Summarize the changes in bullet points (what changed, why, and how it was verified) so I can use it for a commit message or pull request.
+Summarize the changes in clear bullet points (what changed, why, and how it was verified) for a commit message or pull request.
 ```
 
-> **Takeaway**: Plan before coding, move in small steps, and verify every step before moving on.
+> **Takeaway**: 80% of great AI output comes from clear goals and boundaries upfront; the other 20% comes from reviewing before you commit.
 
 ## Part 5: Monetization Guide
 
-### Chapter 20: Core Logic of AI Monetization
+### Chapter 15: AI Monetization Logic & Mainstream Paths
 
 > Difficulty: Beginner | Updated: 2026-12-31
 >
-> **Plain truth**: There are three levels of AI monetization—selling time (freelancing), selling outcomes (packaged products), and selling systems (automated assets). Judge every opportunity by one metric: your **effective hourly rate**.
+> **Plain truth**: AI monetization has three tiers—**sell time (freelancing) → sell outcomes (packaged services) → sell systems (automated assets)**. By late 2026, generic AI slop no longer sells; sustainable income comes from **"AI first draft + domain judgment + human quality control."**
 
-#### Why Late 2026 Is Still a Great Window for Everyday People
-
-1. **No-code & low-code tools matured**: Coze, Dify, and n8n let non-programmers assemble useful agents visually.
-2. **Small businesses want results, not tools**: Local shop owners know AI can save money, but they don't have time to set it up—that's your opening.
-3. **Open protocols expanded reach**: MCP + A2A let agents connect across business apps and collaborate together.
-
-#### Three Levels of Monetization
-
-| Level | Core Model | Typical Monthly Range |
-|-------|-----------|----------------------|
-| Level 1: Freelance (Sell Time) | Use AI to deliver client work faster | ¥1,000–10,000 ($150–$1,500) |
-| Level 2: Productized Service (Sell Outcomes) | Package a repeatable AI workflow into a fixed-price offer | ¥5,000–30,000 ($700–$4,500) |
-| Level 3: Automated Assets (Sell Systems) | Build recurring systems, SaaS, or media channels | ¥10,000–100,000+ ($1,500–$15,000+) |
-
-Start at Level 1 to learn real customer pain points, then productize into Levels 2 and 3.
-
-#### Simple Math Check
+#### 1. Check Your Effective Hourly Rate
 
 ```text
-Effective hourly rate = Project fee ÷ Actual hours you spend
-Worth doing if: Hourly rate meets your target (e.g., >= ¥50/hr part-time or >= ¥100/hr full-time)
+Effective hourly rate = Fee charged ÷ Actual hours spent
+Rule of thumb: aim for >= ¥50/hr ($15–$25/hr) part-time, >= ¥100/hr ($35+/hr) full-time
 ```
 
-> **Takeaway**: AI is not a money printer—it is a lever that multiplies your judgment, speed, and delivery quality.
+#### 2. 10 Realistic Paths for Everyday People
 
-### Chapter 21: 14 Practical Monetization Paths
+| # | Path | Barrier | How It Works & Common Tools |
+|---|------|---------|-----------------------------|
+| 1 | **AI-assisted copywriting & ghostwriting** | Lowest | Build niche style Skills; AI drafts in 5 min, you fact-check & polish in 20 min |
+| 2 | **Niche social media & content accounts** | Low | Pick one topic you know; use Doubao / Kimi / Claude for outlines & scripts; grow audience for sponsorships |
+| 3 | **AI short video & visual design** | Low–Med | Use Jimeng AI, Kling, Hailuo AI, Canva for product clips, covers, and ad creatives |
+| 4 | **E-commerce optimization** | Low | Batch-improve product listings, visuals, copy, and multilingual translations for small sellers |
+| 5 | **Quick landing pages & mini-tools** | Medium | Use Claude Code / Codex / TRAE / Qwen Code to build clean sites or utilities for local businesses |
+| 6 | **Local business AI customer support** | Medium | Build FAQ & lead-capture bots with Coze or Dify for clinics, studios, and agencies (setup + monthly retainer) |
+| 7 | **Workflow automation setup** | Med (High value) | Connect spreadsheets, email, chat, and AI via n8n / Make / Dify + MCP to save teams hours every week |
+| 8 | **Data cleanup & business reporting** | Medium | Turn messy spreadsheets into clean weekly reports and charts with human verification |
+| 9 | **Domain translation & localization** | Med (Language skill) | AI first pass + glossary Skill + native human editing for cross-border brands |
+| 10 | **Templates, Skills & practical guides** | Medium | Package proven workflows, prompts, or Skills into clean digital products |
 
-> Difficulty: Beginner | Updated: 2026-12-31
->
-> **Bottom line**: Writing, design, and content accounts have the lowest barrier; AI digital-human short videos and business workflow automation are top-earning tracks. Every path shares one rule: **"AI first draft + human quality control."**
+> **Golden rule**: Don't sell "I use AI." Sell "I deliver reliable, finished results faster."
 
-#### Overview of 14 Paths
-
-| # | Path | Barrier | Heat |
-|---|------|---------|------|
-| 1 | AI-assisted copywriting & ghostwriting | Lowest | Steady |
-| 2 | Niche content & social media matrix | Low | Steady |
-| 3 | AI digital-human & short-video agency | Medium | Very hot |
-| 4 | Local business AI customer-service setup | Medium | Underserved |
-| 5 | AI-assisted e-commerce (product copy & images) | Low | Steady |
-| 6 | AI graphic design (logos, thumbnails, assets) | Low | Steady |
-| 7 | Practical tutorials, templates & paid guides | Low | Competitive |
-| 8 | Business workflow automation (Coze / Dify / n8n) | Medium | High margin |
-| 9 | Adult learning & skill tutoring support | Medium | Steady |
-| 10 | AI-assisted translation & localization | Medium (domain skill) | Steady |
-| 11 | Data cleanup & business report drafting | Medium | Steady |
-| 12 | Resume & interview prep services | Low | Seasonal |
-| 13 | Real-estate / local lead-gen assistants | Medium | Vertical niche |
-| 14 | Contract / document triage support (non-legal-advice) | High (domain skill) | Strict compliance |
-
-#### Key Execution Principles Across Paths
-
-- **Writing / Content (#1–2)**: Build a custom style prompt or Skill → let AI draft in 5 minutes → spend 15–30 minutes fact-checking and adding human voice → turn one-off buyers into monthly retainers.
-- **Digital Humans & Short Video (#3)**: Combine scriptwriting + avatar/voice tools (HeyGen, D-ID, CapCut/Jianying) with real industry knowledge; always disclose AI generation and respect portrait/voice rights.
-- **Automation & Local Customer Support (#4, #8)**: Use Coze, Dify, or n8n to automate FAQs, appointment booking, or lead follow-ups for local businesses (clinics, salons, restaurants, agencies). Charge a setup fee + small monthly maintenance retainer.
-- **Design, E-commerce & Reports (#5–6, #11–12)**: Sell *finished, ready-to-use outcomes* (clean decks, ready-to-upload product listings, polished resumes), not raw AI outputs.
-
-> **Takeaway**: Pick ONE path that overlaps with something you already understand, and deliver human-checked results.
-
-### Chapter 22: Zero-to-One Roadmap & Pitfalls to Avoid
+### Chapter 16: Zero-to-One Roadmap & Pitfalls to Avoid
 
 > Difficulty: Beginner | Updated: 2026-12-31
 >
-> **Core roadmap**: Pick one niche → build 3 free sample pieces → win your first 3–5 paid testimonials → raise prices & build direct client relationships → standardize into repeatable systems.
+> **Core roadmap**: Pick 1 niche you understand → build 3 polished samples → land 3–5 real testimonials → raise prices & document your SOP → productize.
 
-#### 6-Month Starter Roadmap
+#### 1. Practical 6-Month Starter Plan
 
-| Phase | Concrete Actions |
+| Stage | Concrete Actions |
 |-------|-----------------|
-| Week 1 | Pick 1 path you understand; set up tools; create 3 polished sample pieces (e.g., 3 articles, 3 logos, or 1 working bot demo) |
-| Week 2 | Offer "free trial" or "50% off first order" to land 3–5 real cases—**your goal is portfolio & reviews, not big money yet** |
-| Weeks 3–4 | Raise rates to market average; document a repeatable SOP (checklist); keep repeat clients in direct contact |
-| Months 2–3 | Repeat the exact workflow for more clients in the same industry; turn common steps into Skills |
-| Months 4–6 | Package services into fixed tiers or templates; hire part-time help if demand exceeds your hours |
+| **Week 1** | Pick **1** direction you already understand; set up tools; build 3 showcase samples (articles, video clips, or a working bot/page demo) |
+| **Week 2** | Offer a free trial or 50% off first order to win 3–5 real cases—**your goal is portfolio and reviews, not big income yet** |
+| **Weeks 3–4** | Raise rates to market price; turn your delivery checklist into a repeatable SOP/Skill; keep happy clients in direct contact |
+| **Months 2–3** | Repeat the same workflow for more clients in the same industry, automating repetitive steps |
+| **Months 4–6** | Package offers into fixed tiers or templates to reduce pure time-for-money work |
 
-#### Five Traps Beginners Fall Into
+#### 2. Five Classic Beginner Traps
 
-1. **"Make $1,000 a day overnight" scams**: Real AI side hustles start modest and grow with skill. Be skeptical of expensive "secret AI money courses."
-2. **Pure AI copy-paste**: Platforms downrank generic AI slop and clients won't come back. Always edit and personalize.
-3. **Ignoring copyright & licensing**: Check commercial usage terms before delivering generated images, voices, or code.
-4. **No written scope**: Even for small gigs, write down deliverables, price, revision rounds, and deadline upfront.
-5. **Relying on a single platform**: Platform rules change overnight—always build direct relationships with happy clients.
+1. **"Make $1,000 a day overnight" hype courses**: Real side income grows with skill—avoid pricey courses promising effortless cash.
+2. **Pure AI copy-paste**: Platforms downrank generic output and clients won't return. Always verify facts and personalize.
+3. **Ignoring commercial licensing**: Check commercial rights for generated media and never clone someone's face or voice without written consent.
+4. **No written scope**: Always confirm deliverables, price, revision limits, and deadline in writing upfront.
+5. **Depending on one platform**: Platform algorithms shift overnight—build direct relationships with repeat clients.
 
-> **Takeaway**: Consistency and real delivery beat hype every single time.
+> **Takeaway**: Showing up on time with human-verified work beats chasing shiny tools every single time.
 
 ## Part 6: Safety & Compliance
 
-### Chapter 23: Permissions & the Five Safety Rules
+### Chapter 17: Permissions & the Five Safety Rules
 
 > Difficulty: Beginner | Updated: 2026-12-31
 >
@@ -1028,7 +871,7 @@ If an agent proposes any of these, stop and ask: *"Explain what this command doe
 
 > **Takeaway**: Keep your agent inside a sandbox, inspect every third-party Skill, and guard API keys like bank PINs.
 
-### Chapter 24: Legal Red Lines & Compliance Quick Reference
+### Chapter 18: Legal Red Lines & Compliance Quick Reference
 
 > Difficulty: Beginner | Updated: 2026-12-31
 >
@@ -1107,21 +950,48 @@ node -v && npm -v
 python --version
 ```
 
-## Appendix B: Tools & Resource Directory (Updated Dec 2026)
+## Appendix B: China & Overseas AI Tools Directory (Updated Dec 2026)
 
-### API & Model Providers
+### Popular AI Assistants & Creative Apps (Mainland China)
+
+| App | Focus | URL |
+|-----|-------|-----|
+| Doubao (豆包) | ByteDance all-around AI assistant | https://www.doubao.com/ |
+| DeepSeek | Reasoning, math & coding assistant | https://chat.deepseek.com/ |
+| Qwen (千问) | Alibaba flagship AI assistant | https://tongyi.aliyun.com/ |
+| Kimi | Long-document & writing assistant | https://kimi.moonshot.cn/ |
+| Zhipu Qingyan (智谱清言) | Zhipu GLM assistant | https://chatglm.cn/ |
+| Ernie (文心) | Baidu ERNIE assistant | https://yiyan.baidu.com/ |
+| Tencent Yuanbao (腾讯元宝) | Tencent Hunyuan assistant | https://yuanbao.tencent.com/ |
+| Jimeng AI (即梦 AI) | ByteDance AI image & video creation | https://jimeng.jianying.com/ |
+| Kling AI (可灵) | Kuaishou AI video generation | https://klingai.kuaishou.com/ |
+| Hailuo AI (海螺 AI) | MiniMax AI video & multimodal | https://hailuoai.com/ |
+
+### Popular Overseas AI Assistants & General Agents
+
+| App | Focus | URL |
+|-----|-------|-----|
+| ChatGPT | OpenAI all-rounder (Chat / Work / Codex) | https://chatgpt.com/ |
+| Claude | Anthropic writing & coding assistant | https://claude.ai/ |
+| Google Gemini | Multimodal assistant (image editing & Veo video) | https://gemini.google.com/ |
+| Grok | xAI real-time assistant | https://grok.com/ |
+| Perplexity | AI search engine with cited sources | https://www.perplexity.ai/ |
+| Manus | Hosted autonomous agent (Manus 2.0) | https://manus.im/ |
+
+### API & Model Platforms
 
 | Provider | URL |
 |----------|-----|
-| DeepSeek (V4.1-Flash / V4-Pro) | https://platform.deepseek.com/ |
+| DeepSeek API (V4.1-Flash / V4-Pro) | https://platform.deepseek.com/ |
 | Zhipu GLM (GLM-5.4 / Free GLM-4.7-Flash) | https://open.bigmodel.cn/ |
 | Xiaomi MiMo (V2.6 series; V2.5 retired) | https://platform.xiaomimimo.com/console/balance |
 | Doubao (Volcengine Ark) | https://www.volcengine.com/product/ark |
 | Moonshot Kimi (K3.1 Pro / K3) | https://platform.moonshot.cn/ |
 | MiniMax (M3 / M3.1-Flash) | https://platform.minimaxi.com/ |
+| xAI API (Grok 4.7) | https://docs.x.ai/ |
 | NVIDIA Build (Free tier) | https://build.nvidia.com/settings/api-keys |
 
-### AI Agent Tools
+### AI Coding Agents & Local Tools
 
 | Tool | URL |
 |------|-----|
@@ -1132,32 +1002,17 @@ python --version
 | TRAE (ByteDance unified Agent Workbench + IDE) | https://www.trae.cn/ |
 | ZCode (Zhipu) | https://zcode.z.ai/cn |
 | CodeArts (Huawei Cloud) | https://codearts.huaweicloud.com/ |
-| CC Switch | https://github.com/farion1231/cc-switch/releases |
-| VS Code | https://code.visualstudio.com/ |
 | Ollama (Local LLMs) | https://ollama.com/ |
+| VS Code | https://code.visualstudio.com/ |
+| CC Switch | https://github.com/farion1231/cc-switch/releases |
 
-### Local Foundations
-
-| Software | URL |
-|----------|-----|
-| Git | https://git-scm.com/download/win |
-| Node.js | https://nodejs.org/ |
-| Python | https://www.python.org/downloads/ |
-
-### Skills & Open Standards
+### Local Foundations & Open Standards
 
 | Resource | URL |
 |----------|-----|
-| Agent Skills Specification (AAIF) | https://agentskills.io/specification |
-| Agentic AI Foundation (AAIF) | https://aaif.io/ |
-| Hermes CLI Docs | https://hermesagent.org.cn/docs/reference/cli-commands |
-| Community Skills (Superpowers, baoyu-skills, Agent-Reach, find-skills) | See Chapter 10 |
-
-### Workflow & Creator Tools
-
-- **Agent Builders**: Coze, Dify, FastGPT, n8n, Make, Zapier
-- **Video & Avatars**: CapCut / Jianying, HeyGen, D-ID, ElevenLabs, ComfyUI (https://comfy.org/)
-- **Design**: Canva, Uiverse.io
+| Git / Node.js / Python | https://git-scm.com/download/win · https://nodejs.org/ · https://www.python.org/downloads/ |
+| Agent Skills Specification (AAIF) | https://agentskills.io/specification · https://aaif.io/ |
+| No-Code Workflow Builders | Coze, Dify, FastGPT, n8n, Make |
 
 ## Appendix C: Common Error Troubleshooting Table
 
@@ -1196,6 +1051,7 @@ Official public API rates per **1 million tokens** as of December 2026 (for refe
 | **Claude Sonnet 5.6** | 1M | $2.00 | up to 90% off | $10.00 | Everyday coding & reviews |
 | **Claude Opus 5.6** | 1M | $4.00 | $0.20 | $20.00 | Hardest architecture & engineering tasks |
 | **OpenAI GPT-6.3 Astra** | 1.05M | $8.00 | $0.40 | $40.00 | Default Codex flagship & complex tasks |
+| **xAI Grok 4.7** (≤200K input) | 500K | $2.00 | $0.50 | $6.00 | High-value reasoning & real-time info |
 | **Ollama (Local)** | Hardware-bound | **$0 (Free)** | — | **$0** | Privacy & offline use (optional cloud plans available) |
 
 > **Beginner budget check**: Why does **Cached Input** matter so much? Coding agents resend your project context on every turn. With Prompt Caching, repeated context costs just 1%–25% of list price—building a simple webpage typically costs pennies.

@@ -185,15 +185,24 @@ export default function Home() {
     try {
       await copyText(text);
       const originalLabel = copyButton.textContent;
-      copyButton.textContent = "已复制";
-      copyButton.setAttribute("aria-label", "复制成功");
-      toast.success(copyTarget === "code" ? "代码已复制到剪贴板。" : copyTarget === "table" ? "表格 Markdown 已复制到剪贴板。" : "重点文本已复制到剪贴板。");
+      copyButton.textContent = isEn ? "Copied" : "已复制";
+      copyButton.setAttribute("aria-label", isEn ? "Copied" : "复制成功");
+      toast.success(
+        isEn
+          ? copyTarget === "code" ? "Code copied to clipboard." : copyTarget === "table" ? "Table Markdown copied to clipboard." : "Highlight copied to clipboard."
+          : copyTarget === "code" ? "代码已复制到剪贴板。" : copyTarget === "table" ? "表格 Markdown 已复制到剪贴板。" : "重点文本已复制到剪贴板。"
+      );
       window.setTimeout(() => {
         copyButton.textContent = originalLabel;
-        copyButton.setAttribute("aria-label", copyTarget === "code" ? "复制代码" : copyTarget === "table" ? "复制表格为 Markdown" : "复制重点文本");
+        copyButton.setAttribute(
+          "aria-label",
+          isEn
+            ? copyTarget === "code" ? "Copy code" : copyTarget === "table" ? "Copy table as Markdown" : "Copy highlight"
+            : copyTarget === "code" ? "复制代码" : copyTarget === "table" ? "复制表格为 Markdown" : "复制重点文本"
+        );
       }, 1800);
     } catch {
-      toast.error("复制失败，请检查浏览器剪贴板权限。");
+      toast.error(isEn ? "Copy failed. Check browser clipboard permissions." : "复制失败，请检查浏览器剪贴板权限。");
     }
   };
 
@@ -253,7 +262,7 @@ export default function Home() {
 
   const selectedItem = content.find((item) => item.id === selectedId) ?? content[0];
   const selectedIndex = selectedItem ? content.findIndex((item) => item.id === selectedItem.id) : 0;
-  const selectedMarkdownHtml = useMemo(() => renderMarkdown(selectedItem?.markdown ?? ""), [selectedItem?.markdown]);
+  const selectedMarkdownHtml = useMemo(() => renderMarkdown(selectedItem?.markdown ?? "", isEn ? "en" : "zh"), [selectedItem?.markdown, isEn]);
   const draftMarkdownHtml = useMemo(() => renderMarkdown(draft.markdown), [draft.markdown]);
 
   const visibleItems = useMemo(() => {
@@ -392,7 +401,7 @@ export default function Home() {
     if (!(await persistContent(restored))) return;
     persistSelectedId(restored[0]?.id ?? "");
     setQuery("");
-    toast.success("已恢复基础教程 V0.2。\n");
+    toast.success("已恢复基础教程 V0.3。\n");
   };
 
   const exportPdf = async () => {
@@ -416,13 +425,13 @@ export default function Home() {
             <span>${String(index + 1).padStart(2, "0")}</span>
             <div><p>${escapeHtml(item.part)}</p><h2>${escapeHtml(item.title)}</h2><small>${escapeHtml(item.modifiedAt)}</small></div>
           </header>
-          <div class="markdown-body">${renderMarkdown(item.markdown)}</div>
+          <div class="markdown-body">${renderMarkdown(item.markdown, isEn ? "en" : "zh")}</div>
         </section>`)
       .join("");
     const exportMarkup = isEn
       ? `
       <section class="pdf-cover">
-        <p>AGENT YELLOW BOOK · V0.2</p>
+        <p>AGENT YELLOW BOOK · V0.3</p>
         <h1>Agent Yellow Book</h1>
         <h2>From Zero to Shippable AI Agents</h2>
         <div><span>Complete Guide Export</span><span>${exportContent.length} Units</span></div>
@@ -431,7 +440,7 @@ export default function Home() {
       <main>${chapters}</main>`
       : `
       <section class="pdf-cover">
-        <p>AGENT小黄书 · V0.2</p>
+        <p>AGENT小黄书 · V0.3</p>
         <h1>Agent小黄书</h1>
         <h2>从零基础到可交付的能力</h2>
         <div><span>完整教程导出</span><span>${exportContent.length} 个内容单元</span></div>
@@ -602,7 +611,7 @@ export default function Home() {
           <div className="mt-6 border-t border-[#20201d]/10 pt-5">
             <p className="rail-label">{isEn ? "About" : "说明"}</p>
             <p className="mt-3 text-sm leading-6 text-[#20201d]/62">{isEn ? "Export the full guide or any chapter to PDF/Markdown. Author Workbench manages the primary Chinese edition." : "你可导出整本教程为 PDF，也可随时恢复原始全文。"}</p>
-            {isAuthor ? <button type="button" onClick={resetContent} className="rail-reset mt-4"><RotateCcw size={14} /> 恢复原始教程</button> : <button type="button" onClick={() => setAuthorDialogOpen(true)} className="rail-reset mt-4"><LockKeyhole size={14} /> 作者解锁</button>}
+            {isAuthor ? <button type="button" onClick={resetContent} className="rail-reset mt-4"><RotateCcw size={14} /> {isEn ? "Reset Guide" : "恢复原始教程"}</button> : <button type="button" onClick={() => setAuthorDialogOpen(true)} className="rail-reset mt-4"><LockKeyhole size={14} /> {isEn ? "Author Unlock" : "作者解锁"}</button>}
           </div>
         </aside>
 
@@ -612,15 +621,15 @@ export default function Home() {
               <a href="#top" className="brand-lockup masthead flex items-center gap-2 lg:hidden" aria-label="返回页面顶部">
                 <span className="brand-mark h-8 w-8"><img src={staticAssetUrl("agent-book-mark.webp")} alt="" /></span><span className="brand-name text-[1.05rem]">Agent小黄书</span>
               </a>
-              <div className="hidden items-center gap-2 text-xs font-medium tracking-[0.12em] text-[#20201d]/52 md:flex"><span className="h-2 w-2 rounded-full bg-[#e94e1b]" /> {isEn ? "Updated Edition V0.2" : "持续更新 V0.2"}</div>
+              <div className="hidden items-center gap-2 text-xs font-medium tracking-[0.12em] text-[#20201d]/52 md:flex"><span className="h-2 w-2 rounded-full bg-[#e94e1b]" /> {isEn ? "Updated Edition V0.3" : "持续更新 V0.3"}</div>
               <div className="ml-auto flex items-center gap-2">
                 <div className="inline-flex items-center rounded-full border border-[#20201d]/18 bg-[#ebe5d8]/80 p-0.5 text-xs font-semibold" role="group" aria-label="Language switch">
                   <button type="button" onClick={() => switchLanguage("zh")} aria-pressed={!isEn} data-lang-switch="zh" className={`rounded-full px-2.5 py-1 transition ${!isEn ? "bg-[#20201d] text-[#f4f0e7]" : "text-[#20201d]/68 hover:text-[#20201d]"}`}>中文</button>
                   <button type="button" onClick={() => switchLanguage("en")} aria-pressed={isEn} data-lang-switch="en" className={`rounded-full px-2.5 py-1 transition ${isEn ? "bg-[#20201d] text-[#f4f0e7]" : "text-[#20201d]/68 hover:text-[#20201d]"}`}>English</button>
                 </div>
-                {isAuthor ? <><button type="button" className="top-action hidden md:inline-flex" onClick={() => openAuthorWorkbench(selectedItem.id)}><FilePenLine size={16} /> 编辑排版</button><button type="button" className="top-action hidden sm:inline-flex" onClick={() => openAuthorWorkbench()}><LayoutList size={16} /> 作者工作台</button><button type="button" className="author-status hidden lg:inline-flex" onClick={exitAuthorMode}><LogOut size={14} /> 退出作者模式</button></> : <button type="button" className="top-action hidden sm:inline-flex" onClick={() => setAuthorDialogOpen(true)}><LockKeyhole size={16} /> 作者解锁</button>}
+                {isAuthor ? <><button type="button" className="top-action hidden md:inline-flex" onClick={() => openAuthorWorkbench(selectedItem.id)}><FilePenLine size={16} /> {isEn ? "Edit" : "编辑排版"}</button><button type="button" className="top-action hidden sm:inline-flex" onClick={() => openAuthorWorkbench()}><LayoutList size={16} /> {isEn ? "Workbench" : "作者工作台"}</button><button type="button" className="author-status hidden lg:inline-flex" onClick={exitAuthorMode}><LogOut size={14} /> {isEn ? "Exit Author" : "退出作者模式"}</button></> : <button type="button" className="top-action hidden sm:inline-flex" onClick={() => setAuthorDialogOpen(true)}><LockKeyhole size={16} /> {isEn ? "Author Unlock" : "作者解锁"}</button>}
                 <button type="button" className="top-action top-action-primary" onClick={exportPdf} disabled={exporting}><Download size={16} /> <span className="hidden sm:inline">{isEn ? (exporting ? "Exporting" : "Export Full PDF") : (exporting ? "正在导出" : "导出整本 PDF")}</span></button>
-                <button type="button" className="mobile-menu sm:hidden" onClick={() => setMenuOpen(true)} aria-label="打开目录"><Menu size={20} /></button>
+                <button type="button" className="mobile-menu sm:hidden" onClick={() => setMenuOpen(true)} aria-label={isEn ? "Open menu" : "打开目录"}><Menu size={20} /></button>
               </div>
             </div>
           </header>
@@ -628,9 +637,9 @@ export default function Home() {
           {menuOpen && (
             <div className="print-hidden fixed inset-0 z-50 bg-[#20201d]/30 backdrop-blur-sm sm:hidden" role="dialog" aria-modal="true">
               <div className="absolute right-0 top-0 flex h-full w-[min(90vw,390px)] flex-col bg-[#f4f0e7] p-6 shadow-2xl">
-                <div className="flex items-center justify-between border-b border-[#20201d]/10 pb-5"><span className="brand-name text-xl">完整目录</span><button type="button" className="icon-button" onClick={() => setMenuOpen(false)} aria-label="关闭目录"><X size={20} /></button></div>
+                <div className="flex items-center justify-between border-b border-[#20201d]/10 pb-5"><span className="brand-name text-xl">{isEn ? "Contents" : "完整目录"}</span><button type="button" className="icon-button" onClick={() => setMenuOpen(false)} aria-label={isEn ? "Close menu" : "关闭目录"}><X size={20} /></button></div>
                 <div className="mt-6 min-h-0 flex-1 overflow-y-auto">{renderSectionLinks(true)}</div>
-                <button type="button" onClick={() => { if (isAuthor) openAuthorWorkbench(); else setAuthorDialogOpen(true); setMenuOpen(false); }} className="top-action mt-5 w-full justify-center">{isAuthor ? <><FilePenLine size={16} /> 作者工作台</> : <><LockKeyhole size={16} /> 作者解锁</>}</button>
+                <button type="button" onClick={() => { if (isAuthor) openAuthorWorkbench(); else setAuthorDialogOpen(true); setMenuOpen(false); }} className="top-action mt-5 w-full justify-center">{isAuthor ? <><FilePenLine size={16} /> {isEn ? "Author Workbench" : "作者工作台"}</> : <><LockKeyhole size={16} /> {isEn ? "Author Unlock" : "作者解锁"}</>}</button>
               </div>
             </div>
           )}
@@ -641,8 +650,8 @@ export default function Home() {
               <div className="hero-scrim absolute inset-0" />
               <div className="relative z-10 flex min-h-[340px] max-w-[705px] flex-col justify-between p-7 sm:p-10 lg:min-h-[400px] lg:p-12">
                 <div className="eyebrow-row"><span>INFINITE</span></div>
-                <div><p className="hero-overline">AGENT小黄书 · LEARN AI FROM SCRATCH</p><h1 id="hero-title" className="hero-title">Agent<em>小黄书</em></h1><p className="hero-copy">抖音：001_INFINITE<span className="ml-8">X：@INFINITE_LIU</span></p></div>
-                <div className="flex flex-wrap gap-3"><button type="button" onClick={() => selectItem(content[0]?.id ?? "")} className="ink-button">{isEn ? "Start Reading" : "从导读开始"} <ArrowRight size={17} /></button>{isAuthor ? <button type="button" onClick={() => openAuthorWorkbench()} className="ghost-ink-button"><Plus size={17} /> 进入作者工作台</button> : <button type="button" onClick={() => setAuthorDialogOpen(true)} className="ghost-ink-button"><LockKeyhole size={17} /> 作者解锁后管理</button>}</div>
+                <div><p className="hero-overline">AGENT小黄书 · LEARN AI FROM SCRATCH</p><h1 id="hero-title" className="hero-title">Agent<em>小黄书</em></h1><p className="hero-copy">{isEn ? "Douyin: 001_INFINITE" : "抖音：001_INFINITE"}<span className="ml-8">X：@INFINITE_LIU</span></p></div>
+                <div className="flex flex-wrap gap-3"><button type="button" onClick={() => selectItem(content[0]?.id ?? "")} className="ink-button">{isEn ? "Start Reading" : "从导读开始"} <ArrowRight size={17} /></button>{isAuthor ? <button type="button" onClick={() => openAuthorWorkbench()} className="ghost-ink-button"><Plus size={17} /> {isEn ? "Open Workbench" : "进入作者工作台"}</button> : <button type="button" onClick={() => setAuthorDialogOpen(true)} className="ghost-ink-button"><LockKeyhole size={17} /> {isEn ? "Author Mode" : "作者解锁后管理"}</button>}</div>
               </div>
             </section>
 
@@ -651,7 +660,7 @@ export default function Home() {
                 <div><p className="eyebrow">{selectedItem.part}</p><div className="mt-3 flex flex-wrap items-center justify-between gap-5"><h2 className="content-title">{isEn ? "Now Reading" : "正在阅读"}</h2><div className="stat-rack"><div><strong>{content.length}</strong><span>{isEn ? "Units" : "内容单元"}</span></div><div><strong>{activePartOrder.length}</strong><span>{isEn ? "Parts" : "篇章与附录"}</span></div><div><strong>{isEn ? "EN / 中文" : (cloudSyncEnabled ? "云端" : "本地")}</strong><span>{isEn ? "Bilingual" : (cloudSyncEnabled ? "已发布" : "可编辑")}</span></div></div></div></div>
               </div>
               <div className="print-hidden flex flex-col gap-3 border-b border-[#20201d]/10 py-5 sm:flex-row sm:items-center sm:justify-between">
-                <label className="search-field"><Search size={17} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={isEn ? "Search chapters, commands, terms..." : "搜索教程正文、章节标题"} aria-label={isEn ? "Search tutorial content" : "搜索教程内容"} />{query && <button type="button" onClick={() => setQuery("")} aria-label="清空搜索"><X size={15} /></button>}</label>
+                <label className="search-field"><Search size={17} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={isEn ? "Search chapters, commands, terms..." : "搜索教程正文、章节标题"} aria-label={isEn ? "Search tutorial content" : "搜索教程内容"} />{query && <button type="button" onClick={() => setQuery("")} aria-label={isEn ? "Clear search" : "清空搜索"}><X size={15} /></button>}</label>
                 <div className="flex items-center gap-2"><span className="hidden text-xs tracking-[0.12em] text-[#20201d]/50 sm:block">{visibleItems.length} {isEn ? "results" : "个结果"}</span>{isAuthor && <button type="button" onClick={() => openAuthorWorkbench()} className="add-content-button"><FilePlus2 size={16} /> 作者工作台</button>}</div>
               </div>
 
@@ -662,7 +671,7 @@ export default function Home() {
               <article id="pdf-root" className="reader-paper mt-7">
                 <header className="reader-header">
                   <div className="reader-index"><span>{displayNumber(selectedItem)}</span><i /><span>{selectedItem.kind === "chapter" ? "CHAPTER" : selectedItem.kind.toUpperCase()}</span></div>
-                  <div className="reader-title-wrap"><p className="eyebrow">{selectedItem.part}</p><h2>{selectedItem.title}</h2><div className="reader-meta"><span>{selectedItem.modifiedAt}</span>{selectedItem.isCustom && <span className="personal-chip">个人内容</span>}</div></div>
+                  <div className="reader-title-wrap"><p className="eyebrow">{selectedItem.part}</p><h2>{selectedItem.title}</h2><div className="reader-meta"><span>{selectedItem.modifiedAt}</span>{selectedItem.isCustom && <span className="personal-chip">{isEn ? "Custom" : "个人内容"}</span>}</div></div>
                   {isAuthor && <div className="print-hidden reader-actions" data-html2canvas-ignore="true"><button type="button" onClick={() => openAuthorWorkbench(selectedItem.id)} aria-label="在作者工作台编辑当前章节"><Pencil size={16} /></button><button type="button" onClick={() => openAuthorWorkbench(selectedItem.id)} aria-label="在作者工作台管理当前章节"><LayoutList size={16} /></button></div>}
                 </header>
                 <div className="reader-rule" />
