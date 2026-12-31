@@ -2,7 +2,7 @@
 
 > A practical guide to AI agents for complete beginners, together with a continuously maintained, publicly published bilingual tutorial website.
 
-**Current version: V0.2 · Updated 2026-12-31**
+**Current version: V0.3 · Updated 2026-12-31**
 
 [中文](./README.md) · English
 
@@ -10,7 +10,7 @@
 
 ## About
 
-The guide takes readers from understanding AI agents and setting up their environment to learning standard development workflows and practical ways to earn with AI. The primary edition is in Simplified Chinese, and a full English edition is also available. The book contains **33 content units** across **8 parts and appendices**.
+The guide takes readers from understanding AI agents and setting up their environment to learning standard development workflows and practical ways to earn with AI. The primary edition is in Simplified Chinese, and a full English edition is also available. The book contains **27 focused units** across **8 parts and appendices**.
 
 The website opens in Simplified Chinese by default. Use the **中文 / English** switch at the top of the page, or open [?lang=en](https://infinite1994.github.io/agent-xiaohuangshu/?lang=en) directly. Both languages support Markdown export for individual chapters and PDF export for individual chapters or the entire book.
 
@@ -21,11 +21,11 @@ The website opens in Simplified Chinese by default. Use the **中文 / English**
 | Part | Topics |
 | --- | --- |
 | Preface & Getting Started | How to use the book; installing your first agent in 30 minutes |
-| Part 1: Understanding AI Agents | Core concepts, the evolution of AI coding tools, and the late-2026 landscape |
+| Part 1: Understanding AI Agents & the 2026 Ecosystem | Core concepts, popular China & overseas AI apps (Doubao, DeepSeek, Qwen, Kimi, ChatGPT, Claude, Gemini, Grok, Perplexity, Manus, Jimeng, Kling, Hailuo), and late-2026 models & coding tools |
 | Part 2: Installation & Setup | API keys and local tools; Claude Code, Codex, Hermes, Qwen Code, TRAE, ZCode, Deveco Code, and Ollama |
 | Part 3: Complete Guide to Skills | Cross-platform Agent Skills, MCP, finding and writing Skills |
-| Part 4: Development Process & Standard Workflows | Requirements, development, testing, releases, reviews, and prompt templates |
-| Part 5: Monetization Guide | Monetization principles, 14 paths, starting roadmap, and pitfalls |
+| Part 4: Building Projects & Prompt Templates | 5-step project workflow (scope, plan, diff, verify, rollback) and 6 copy-paste prompt templates |
+| Part 5: Monetization Guide | Monetization principles, 10 practical paths, 6-month starter roadmap, and pitfalls |
 | Part 6: Safety & Compliance | Permissions, security rules, legal boundaries, and compliance |
 | Appendices & Resources | Commands, resources, common errors, pricing, and glossary |
 

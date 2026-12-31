@@ -52,7 +52,7 @@ export async function openChapterPdfExport(item: ContentItem, lang: TutorialLang
 
   try {
     printWindow.document.open();
-    printWindow.document.write(`<!doctype html><html lang="${htmlLang}"><head><meta charset="UTF-8" /><base href="${baseHref}" /><title>${escapeHtml(item.title)}｜${brandTitle}</title><style>${styles}</style></head><body><article class="chapter-export-article"><header class="chapter-export-head"><span class="chapter-number">${escapeHtml(displayNumber(item))}</span><div><p>${escapeHtml(item.part)}</p><h1>${escapeHtml(item.title)}</h1><small>${escapeHtml(item.modifiedAt)}</small></div></header><div class="markdown-body">${renderMarkdown(item.markdown)}</div><footer class="chapter-export-foot">${footerText}</footer></article></body></html>`);
+    printWindow.document.write(`<!doctype html><html lang="${htmlLang}"><head><meta charset="UTF-8" /><base href="${baseHref}" /><title>${escapeHtml(item.title)}｜${brandTitle}</title><style>${styles}</style></head><body><article class="chapter-export-article"><header class="chapter-export-head"><span class="chapter-number">${escapeHtml(displayNumber(item))}</span><div><p>${escapeHtml(item.part)}</p><h1>${escapeHtml(item.title)}</h1><small>${escapeHtml(item.modifiedAt)}</small></div></header><div class="markdown-body">${renderMarkdown(item.markdown, lang)}</div><footer class="chapter-export-foot">${footerText}</footer></article></body></html>`);
     printWindow.document.close();
 
     await new Promise<void>((resolve) => {

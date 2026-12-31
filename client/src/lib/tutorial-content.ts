@@ -14,13 +14,13 @@ export type Draft = Pick<ContentItem, "part" | "number" | "title" | "kind" | "ma
 
 export const initialContent: ContentItem[] = tutorialSections.map((section) => ({
   ...section,
-  modifiedAt: "基础版本 · V0.2 (2026-12-31)",
+  modifiedAt: "基础版本 · V0.3 (2026-12-31)",
   isCustom: false,
 }));
 
 export const initialContentEn: ContentItem[] = tutorialSectionsEn.map((section) => ({
   ...section,
-  modifiedAt: "Base Edition · V0.2 (2026-12-31)",
+  modifiedAt: "Base Edition · V0.3 (2026-12-31)",
   isCustom: false,
 }));
 
