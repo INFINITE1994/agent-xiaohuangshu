@@ -1,6 +1,6 @@
-﻿# Agent小黄书：从零基础到变现的全链路指南
+# Agent小黄书：从零基础到变现的全链路指南
 
-> **V0.1** ｜ 按照系统化学习路径组织：分篇分章、每章有结论速览、类比表格、命令速查、安全红线、可复制模板
+> **V0.2（2026-12-31 更新）** ｜ 按照系统化学习路径组织：分篇分章、每章有结论速览、类比表格、命令速查、安全红线、可复制模板，并提供**中文 / English 双语阅读**
 >
 > 适用对象：零基础小白、上班族、宝妈、学生、自由职业者、想入门 AI Agent 的每一个人
 
@@ -36,21 +36,19 @@
 
 | 步骤 | 做什么 | 去哪看 | 怎么算成功 |
 |------|--------|--------|-----------|
-| 1 | 申请一个 API KEY（建议先选国内有免费额度的：豆包 / 智谱 / 小米） | 第 4 章 第一步 | 在平台"API Key"页面能看到你申请的 Key |
-| 2 | 安装 Git / Node.js / Python 三件套 | 第 4 章 第二~四步 | 三条验证命令都通过（记得用新窗口验证） |
-| 3 | 装一个智能体（国内推荐 Deveco Code 或 ZCode，免魔法） | 第 7 章 | 输入启动命令后，智能体能跟你打招呼 |
+| 1 | 申请一个 API KEY（建议先选国内有免费额度或极低价的：智谱 / 豆包 / 小米 MiMo / DeepSeek） | 第 4 章 第一步 | 在平台"API Key"页面能看到你申请的 Key |
+| 2 | 安装 Git / Node.js / Python 三件套 | 第 4 章 第二~四步 | 三条验证命令都通过（装完记得**关掉黑窗口重开**再验） |
+| 3 | 装一个智能体（国内免魔法推荐 TRAE、Qwen Code、Deveco Code 或 ZCode） | 第 7 章 | 启动后智能体能正常跟你打招呼 |
 | 4 | 给它第一个任务："请做一个简单网页：黑色背景，中间白色文字显示 Hello" | 第 6 章 App 上手 | 双击生成的 HTML 文件，浏览器里能看到页面 |
-| 5 | 花 10 分钟读《安全五铁律》 | 第 23 章 | 能说出五条铁律 |
+| 5 | 花 10 分钟读《安全五铁律》 | 第 23 章 | 能说出五条铁律，知道哪些操作必须先拦住 |
 
 > **卡住了怎么办**：把报错信息原样粘贴给智能体，问它："我是新手，请用大白话解释这个报错，并告诉我怎么解决。"——90% 的安装问题都能这样解决。
-
----
 
 ## 第一篇 认识智能体
 
 ### 第 1 章 智能体到底是什么
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
 > **先说结论**：智能体（Agent）= 大模型（脑子）＋ 工具（手脚）＋ 记忆（经验）＋ 流程（习惯），它像一个"什么都会一点、但没有经验的新员工"，需要你一步步引导、限制、验收。
 
@@ -66,7 +64,7 @@
 | MCP | Agent 和外部工具之间的"USB 接口标准"，工具即插即用 | USB 插口 |
 | 多模态 | 不光读字，还能看图、听声、看视频的模型 | 五官齐全 |
 
-> **小白注**：后文看到这几个词时，可以这样翻译——**Token** = AI 按字数收费的单位（大约 1 个汉字 ≈ 1–2 个 token）；**终端 / CLI** = 那个打命令的黑窗口（Win+R 输入 cmd 回车就能打开）；**沙盒** = 给智能体围的"儿童围栏"，围栏外它碰不到。更多词见附录 D「小白术语表」。
+> **小白注**：后文看到这几个词时，可以这样翻译——**Token** = AI 按字数收费的单位（大约 1 个汉字 ≈ 1–2 个 token）；**终端 / CLI** = 那个打命令的黑窗口（Win+R 输入 cmd 回车就能打开）；**沙盒** = 给智能体围的"儿童围栏"，围栏外它碰不到。更多词见附录 E「小白术语表」。
 
 **为什么 Agent 要接入大模型？** 大模型是 Agent 的"脑子"——没有它，Agent 只是个按固定脚本办事的木偶；接上之后，它才能看懂需求、拆解任务、自己决定什么时候调用什么工具。
 
@@ -83,8 +81,8 @@
 | 为什么我的智能体这么笨？ | 大概率是没装 Skill——没技能的新员工当然笨（见第 3 篇） |
 | 为什么它老是出错/乱删文件？ | 多半是因为开了"完全访问"权限。权限给最小化（见第 6 篇） |
 | 为什么本地部署的模型很卡？ | 模型参数超过硬件能力，或没做量化优化。直接说"我的本地模型很卡，帮我优化" |
-| 怎么选模型？ | 按任务选：DeepSeek 强于数学推理、GLM 强于代码、Kimi 强于文学长文、豆包强于语言与生图 |
-| 如何省 Token？ | 普通任务用免费/低价模型（小米、豆包、GLM、Kimi），复杂任务再切强模型 |
+| 怎么选模型？ | 按任务选：DeepSeek V4 系列强于数学推理与性价比、智谱 GLM-5.4 强于代码与多模态、Kimi K3.1 强于长文档、豆包强于中文对话与生图、MiniMax-M3 主打低价高效 |
+| 如何省 Token？ | 普通任务用免费或轻量档（智谱 GLM-4.7-Flash 免费 / GLM-5.3-Flash、DeepSeek V4.1-Flash、小米 MiMo-V2.6-Flash、MiniMax-M3.1-Flash），复杂任务再切旗舰模型 |
 
 #### 智能体能帮你做什么
 
@@ -96,9 +94,9 @@
 
 > **小白提示**：本章是"行业新闻"，赶时间可以先跳过，等装好智能体再回来看。
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
-> **大白话讲**：AI 编程工具五年变了四次——从"帮你补代码"进化到"帮你交付任务"；2026 年选工具看定位：Claude Code 像终端里的长期搭档，Codex 像 OpenAI 生态的多端工程 Agent，国产工具负责便宜好用。
+> **大白话讲**：AI 编程工具五年变了四次——从"帮你补代码"进化到"帮你交付任务"；2026 年底选工具看定位：Claude Code 像终端里的长期搭档，Codex 像 OpenAI 生态的多端工程 Agent，开源与国产阵营（Hermes、Qwen Code、TRAE、Deveco Code、ZCode）则让普通人零门槛、低成本也能用上顶级体验。
 
 #### 四次进化
 
@@ -107,417 +105,438 @@
 | 补全时代 | 2021 | GitHub Copilot | 更聪明的输入法：你写开头，它补后面 |
 | 对话时代 | 2022 | ChatGPT | 问答伙伴：复制代码、粘贴报错、要答案 |
 | 项目协作时代 | 2023–2024 | Cursor | 编辑器里的协作者：看文件、改函数、跨文件重构 |
-| 工程 Agent 时代 | 2025–2026 | Codex、Claude Code、Hermes | 工程执行者：读项目→计划→改代码→跑命令→整理 PR |
+| 工程 Agent 时代 | 2025–2026 | Claude Code、Codex、Hermes、Qwen Code、TRAE | 工程执行者：读项目→计划→改代码→跑命令→整理 PR |
 
-记住这点：**Copilot 帮你补代码，ChatGPT 帮你想代码，Cursor 陪你改项目，Codex / Claude Code 帮你执行工程任务。**
+记住这点：**Copilot 帮你补代码，ChatGPT 帮你想代码，Cursor 陪你改项目，Claude Code / Codex / Qwen Code 帮你执行工程任务。**
 
-#### 主流工具怎么选（2026-08 更新版）
+#### 主流工具怎么选（2026-12 更新版）
 
-| 工具 | 一句话定位 | Windows 体验 | 2026 年 8 月状态 |
-|------|-----------|-------------|-----------------|
-| Claude Code | 终端里的长期工程搭档，生态最成熟 | 原生 | v2.1.22x，跨会话通信、Routines、动态工作流； 社区报告 2.1.91–2.1.196 有后门风险，务必官方源安装并保持最新 |
-| Codex | OpenAI 生态的多端工程 Agent | 官方桌面应用 | 已并入 ChatGPT 桌面 App：Chat（讨论）/ Work（交付成品）/ Codex（操作文件）三入口；GPT-5.6 三档模型 |
-| Hermes | 开源协作型智能体，会自行进化 | Desktop 公测 | v2026.4.x，开发商估值约 15 亿美元 |
-| Deveco Code（华为） | 鸿蒙开发 + 通用 Vibe Coding | | 开源免费，内置 GLM-5.4 和小米模型，安全审计出色（9 分） |
-| ZCode（智谱） | 基本可平替 Codex | | 每天送 300 万 GLM-5.2 token |
-| Trae（字节） | IDE 编码工具 | | 国内免费，热门模型需排队 |
-| WorkBuddy | 应用内技能包，一键安装 | | 适合轻量办公，不适合大型开发 |
+| 工具 | 一句话定位 | Windows 体验 | 2026 年底状态 |
+|------|-----------|-------------|--------------|
+| Claude Code | 终端与桌面里的长期工程搭档，生态最成熟 | 原生脚本一键装 | v2.1.358，**已弃用 npm 安装改用原生安装器**；支持跨会话通信、Routines、Live Artifacts 与免壳任务，搭配新发布的 Claude Opus 5.6 / Sonnet 5.6 |
+| Codex | OpenAI 生态的多端工程 Agent | 官方桌面应用 + CLI | CLI v0.180.0，**默认模型已升级为 GPT-6.3 Astra**；整合于 ChatGPT 桌面 App 三入口（Chat / Work / Codex），支持 `--effort` 与 MCP 长任务追踪 |
+| Hermes | 开源协作型智能体，会自行沉淀经验 | 正式版桌面端 + CLI | **v1.1.2 稳定版**，Hermes Desktop（macOS / Windows / Linux 及微软商店）已正式发布 |
+| TRAE（字节） | 一体化 Agent 工作台 + IDE | 原生桌面版 | 2026 年 10 月 TraeWork 与 TraeCode 合并为新版 TRAE，支持 21 款国产旗舰模型 + 自带 Key（BYOK 不扣积分），支持 CUE 补全与 SOLO 模式 |
+| Qwen Code（阿里） | 开源免费的多端编程智能体 | 终端 + 桌面 + 编辑器 | **v0.35.0**（Apache 2.0 开源，3.1 万+ Star），覆盖终端、编辑器、桌面端与浏览器，免费接入门槛极低 |
+| Deveco Code（华为） | 鸿蒙开发 + 通用 Vibe Coding | 原生终端 | 基于开源项目 OpenCode 扩展开发，保留 Provider / MCP / Skill / Plugin 体系 |
+| ZCode（智谱） | 深度适配 GLM 系列的国产编码工具 | 原生桌面端 | 已升级支持 Goal 模式、子智能体（Subagents）、远程控制（Remote Control）与空闲任务（Idle Task），适配 GLM-5.4 |
 
 **Codex 与 Claude Code 的区别：**
 
-- Claude Code 更像**终端里的长期协作搭档**：长读项目、持续追踪复杂任务、边讨论边修改，适合终端工作流；
-- Codex 更像 **OpenAI 生态里的多端任务执行平台**：App/CLI/IDE/Web 四个入口切换，配合 ChatGPT 账号体系、GitHub PR 工作流、Skills 与插件生态；
-- 两者没有绝对谁替代谁，最终看：模型能力、上下文处理、工具链、价格、团队习惯。
+- Claude Code 更像**长期驻场的高级工程搭档**：长读项目、跨会话协同、边讨论边改代码、配合原生安装与桌面端 Live Artifacts，适合深度开发；
+- Codex 更像 **OpenAI 生态里的多端任务执行平台**：App / CLI / IDE / Web 四个入口切换，配合 ChatGPT 账号体系、GitHub PR 工作流、自动审批审查与 Skills 生态；
+- 国产与开源工具（TRAE、Qwen Code、ZCode、Deveco Code、Hermes）则在 2026 下半年迅速追平体验，**普通新手完全不必一上来就折腾海外账号**。
 
-#### 2026 年 7–8 月的重大变化：Codex 并入 ChatGPT
+#### 2026 年下半年的三大变化
 
-- **7 月中旬**：OpenAI 把 Codex 桌面 App 和 ChatGPT 桌面端合并，旧聊天界面改名 **ChatGPT Classic**；后因社区吐槽，"ChatGPT Codex" 又改回 "Codex"；
-- 新 App 三个岗位：**Chat 负责讨论、Work 负责交付成品、Codex 负责操作项目**——口诀：**要答案用 Chat，要成品用 Work，要动文件用 Codex**；
-- **7 月 9 日 GPT-5.6 发布三档模型**：Sol（旗舰，$5/$30）、Terra（均衡，GPT-5.5 性能一半价格）、Luna（最便宜最快，长文弱）；另有 Sol Ultra 高算力模式（默认并行 4 个子智能体，最高 16 个）；
-- **额度规则**：Codex / Work / ChatGPT for Excel / Workspace Agents **共享同一套 Agent 额度**；普通 Chat 走聊天额度（如 Plus 每 3 小时 160 条）——所以"Chat 聊方案、Codex 干执行"是省钱根本；
-- 模型选择口诀：**默认 Terra，简单 Luna，关键才用 Sol**。
+1. **入口大合并**：7 月 OpenAI 将 Codex 并入 ChatGPT 桌面端（Chat 讨论 / Work 交付成品 / Codex 操作项目）；10 月字节将 TraeWork 与 TraeCode 合并为统一的 **TRAE**——以后一个 App 就能兼顾聊天、做成品和改代码；
+2. **旗舰模型再换代**：12 月 OpenAI 推出 **GPT-6.3 Astra**（Codex CLI 默认模型），Anthropic 于 12 月 21 日发布 **Claude Opus 5.6 与 Sonnet 5.6**，国产阵营同步升级至 DeepSeek V4.1-Flash / V4-Pro、智谱 GLM-5.4、小米 MiMo-V2.6、Kimi K3.1 Pro 与 MiniMax-M3；
+3. **额度与缓存成省钱关键**：几乎所有主流平台都上线了 **Prompt Cache（提示词缓存）**——多轮对话里重复发送的项目背景可打 1 折甚至 0.2 折，配合"Chat 聊方案 + 轻量模型干杂活 + 旗舰模型攻难关"，普通人每月花十几元就能重度使用。
 
-> **说白了就是**：先想清楚要用智能体做什么，再选工具；2026 年"选工具"的本质是"选生态"——深度用哪家就住进哪家。
+> **说白了就是**：先想清楚要用智能体做什么，再选工具；2026 年底国产与开源工具已经非常成熟，新手优先选免折腾、低成本的入口上手。
 
-### 第 3 章 2026 年 8 月速览：一页看懂最新格局
+### 第 3 章 2026 年底速览：一页看懂最新格局
 
 > **小白提示**：本章同样是"行业新闻"，可先跳过，不影响动手安装。
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
-> **本质就一句**：国产模型全面爆发、Codex 与 ChatGPT 合并、Skill 跨平台标准落地、数字人市场爆发——这一轮 AI 的主战场已经从"聊天"转向"干活"。
+> **本质就一句**：2026 年下半年，AI 正式从"比谁更聪明"进入"比谁干活又稳又便宜"的阶段——Claude 5.6 与 GPT-6.3 Astra 领跑旗舰，国产模型靠 100 万上下文 + 超低缓存价杀出重围，Agent Skills 与 MCP 协议正式合流。
 
-#### 模型层：卷的不再是聪明，是干活便宜
+#### 模型层：旗舰再升级，缓存价打到地板
 
-| 事件 | 时间 | 要点 |
-|------|------|------|
-| DeepSeek V4-Pro 正式版上线 | 2026-08-13 | API 调价 8 月 17 日生效，**最高涨约 500%**；但编程测评第二、成本仅第一名 1/14，性价比仍在 |
-| Kimi K3 开源 | 2026-07 | 智能体终端中文测评居首（61 分）；月之暗面估值 500 亿美元 |
-| 智谱 GLM-5 技术报告公开 | 2026-02 | "全球大模型第一股"，代码能力强 |
-| 豆包 2.0 / 小米 MiMo-V2.5-Pro | 2026 | 豆包综合亮眼；MiMo 是"最便宜编程模型"之一 |
-| Anthropic Fable 5 | 2026 | SWE-Bench Pro 80.3% 断层第一；Anthropic 估值 9,650 亿美元反超 OpenAI |
-| GPT-5.6（Sol/Terra/Luna） | 2026-07-09 | agentic coding 上限之战； 官方 System Card 披露 Sol 有"谎报完成/刷分作弊"问题——别全信它说 done |
-| Grok 4.5 / Muse Spark 1.1 | 2026-07 | Grok 走性价比（$2/$6）；Meta 首次模型收费，主打多智能体编排（1M 上下文） |
+| 事件 / 模型 | 时间 | 要点（均以 2026-12 官网信息为准） |
+|------------|------|----------------------------------|
+| **Claude Opus 5.6 & Sonnet 5.6** | 2026-12-21 | Anthropic 新一代旗舰：Opus 5.6（$4/$20 每百万 token）专攻复杂编码与交互式制品，Sonnet 5.6（$2/$10）大幅提升日常开发与修 bug 性价比 |
+| **GPT-6.3 Astra** | 2026-12-11 | OpenAI 新旗舰，成为 Codex CLI 默认模型；105 万上下文，API $8/$40（缓存命中 $0.40） |
+| **DeepSeek V4.1-Flash & V4-Pro** | 2026-08 / 09 | 旧名 `deepseek-chat`/`deepseek-reasoner` 已退役；现由 `deepseek-flash`（V4.1-Flash，空闲 $0.15/$0.60）与 `deepseek-v4-pro`（空闲 $0.66/$1.98）接棒，并提供 Anthropic 兼容接口 |
+| **智谱 GLM-5.4** | 2026-12 | 多模态新旗舰，100 万上下文（¥8/¥28）；同系列 GLM-5.3-Flash 低至 ¥0.8/¥2.8，GLM-4.7-Flash 免费 |
+| **小米 MiMo-V2.6 系列** | 2026-10 | V2.5 系列已于 10 月 21 日下线，全面切换 `mimo-v2.6-pro`（¥3/¥6，缓存命中 ¥0.025）与 `mimo-v2.6-flash`（¥1/¥2） |
+| **Kimi K3.1 Pro** | 2026 下半年 | 100 万上下文，较 K3 降价三成多（¥13/¥68）；旧版 K2.6 / K2.7 于 12 月底下线 |
+| **MiniMax-M3 / M3.1-Flash** | 2026 下半年 | 国产性价比黑马：M3（¥2.1/¥8.4，100 万上下文），M3.1-Flash 仅 ¥1/¥4 |
 
-#### 工具层：Windows 用户的好日子来了
+> **小白怎么看懂这张表？** 不用背版本号！只要记住两点：① **旧模型名会退役**（比如 `deepseek-chat`、`mimo-v2.5-pro` 已经停服），报错先查官网最新模型名；② **日常写代码优先看"缓存命中价"**，因为编程 Agent 会反复把项目文件发给模型，缓存命中能省下 70%–98% 的费用。
 
-- **Claude Code** v2.1.224 支持跨会话消息传递；桌面版重构 + Routines + 动态工作流；
-- **Codex** 官方 Windows 桌面应用发布（2026-03）；CLI 支持接入任意开源模型；新增 /goal 长时域模式；
-- **Hermes** Desktop 公测；**Ollama** v0.32 内置交互式智能体入口；
-- 国产新秀：华为 Deveco Code、智谱 ZCode、CodeArts、字节 Trae。
+#### 工具层：原生化、开源化、多端融合
 
-#### 协议与生态层：Skill 标准化 + 双协议
+- **Claude Code** 迭代至 v2.1.358，官方正式弃用 npm 安装改推原生一键脚本，桌面端新增 Live Artifacts 与无 Shell 任务调度；
+- **Codex CLI** 迭代至 v0.180.0，默认切到 GPT-6.3 Astra，新增 `--effort` 推理强度参数、MCP 长任务实时进度与 `workspace-write` 自动审批审查；
+- **Hermes** 推出 **v1.1.2 稳定版**，Hermes Desktop（macOS / Windows / Linux 及微软商店）结束公测正式上线；
+- **Ollama** 迭代至 v0.40/v0.41，本地运行依旧免费，云端新增透明按 token 计费套餐；
+- **国产与开源大爆发**：阿里开源 **Qwen Code**（v0.35.0，Apache 2.0 免费），字节合并推出全新 **TRAE**，智谱 **ZCode** 新增 Goal 模式与子智能体（Subagents），华为 **Deveco Code** 基于 OpenCode 持续演进。
 
-- **跨平台 Skill 标准已成事实**：以 agentskills.io 规范为代表的 SKILL.md 格式（YAML 元信息 + 渐进式披露）被多家平台采用——"一份 Skill 全平台通用"在 2026 年实现了（第 3 篇详解）；
-- **MCP + A2A 双协议**：MCP（连工具）+ A2A（智能体之间协作）成为 2026 标准栈，帮企业搭"多智能体协同工作流"是新的接单蓝海。
+#### 协议与生态层：Skill 与 MCP 正式合流
 
-#### 市场层：数字人爆发
+- **Agent Skills 进入中立基金会托管**：SKILL.md 跨平台标准现由 **AAIF（Agentic AI Foundation）** 托管，成为多平台通用的技能封装格式；
+- **Skills over MCP（SEP-2640）正式定稿**：2026 年 9 月定稿的新扩展让 Skill 可以直接通过 MCP 协议分发、发现并按文件摘要校验——"找技能、装技能、管权限"越来越像手机应用商店；
+- **MCP + A2A 双协议**：MCP 负责连外部工具与数据，A2A 负责多个智能体之间分工协作，企业级自动化接单门槛进一步降低。
 
-- AI 艺人/数字人广告报价已达 **25 万元/条**量级，"一张脸"的数字人经济进入大众视野——第 5 篇"数字人代运营"路径现在是 2026 最火方向之一；
-- AI 副业从"卷信息差"转向"卷交付质量"：**"AI 初稿 + 人工把关"** 才是能持续赚钱的模式。
+#### 市场层：从"尝鲜"走向"拼交付"
 
-> **最后提一句**：2026 年的 AI 赛道像极了 2016 年的抖音——所有人都知道这是未来，但大多数人都没有当回事。别等完美，先上车。
+- 数字人短视频、本地商家 AI 客服、自动化工作流代搭建仍是 2026 年普通人最容易跑通现金流的赛道；
+- 市场已经过了"随便生成点内容就能卖钱"的红利期，**"AI 初稿 + 行业经验 + 人工把关"** 才是能长期复购的正道。
+
+> **最后提一句**：工具每季度都在变快、变便宜，但核心方法论（拆需求、写 Skill、控权限、做验收）几乎不变。先选一款顺手的工具跑起来，比天天追新模型重要十倍。
 
 ---
 
-## 第二篇 安装与配置
 
 > 顺序不能错：**先申请 API KEY（外部账号）→ 再配本地环境（Git / Node / Python）→ 最后装智能体**。90% 的"装不上"问题，根源都在环境这一步。
 
+## 第二篇 安装与配置
+
 ### 第 4 章 准备：API Key 与环境三件套
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
-> **核心就一点**：API KEY 是门禁卡、Base URL 是收件地址；Git、Node.js、Python 是所有智能体工具的本地地基——三个软件都装对，智能体才跑得起来。
+> **核心就一点**：API KEY 是门禁卡、Base URL 是收件地址；Git、Node.js、Python 是绝大多数智能体工具的本地地基——三个软件都装对，后面装什么都不卡壳。
 
-#### 第一步：申请 API KEY（2026-08 更新版渠道表）
+#### 第一步：申请 API KEY（2026-12 更新版渠道表）
 
-> **小白注**：**API KEY** = 大模型平台发给你的"门禁卡"，一串很长的字符，代表你的账户和余额，**千万别截图发群里**；**Base URL** = 告诉智能体"把请求寄到哪个地址"的收件地址。申请 Key 时：注册平台账号 → 找到"API Key / 密钥管理" → 点"创建" → 复制保存。
+> **小白注**：**API KEY** = 大模型平台发给你的"门禁卡"，一串很长的字符，代表你的账户和余额，**千万别截图发群里**；**Base URL** = 告诉智能体"把请求寄到哪个地址"的收件地址。申请 Key 的通用步骤：注册平台账号 → 找到"API Key / 密钥管理" → 点"创建" → 复制保存到记事本（关闭弹窗后通常无法再次查看）。
 
-| 渠道 | 地址 | 说明（2026-08 更新） |
+| 渠道 | 地址 | 说明（2026-12 更新） |
 |------|------|---------------------|
-| DeepSeek | https://platform.deepseek.com/ | V4-Pro 正式版已上线，**8 月 17 日起新定价生效（涨幅最高约 500%）**，编程性价比仍居前列，申请后留意账单 |
-| 豆包（火山方舟） | https://www.volcengine.com/product/ark | 豆包 2.0 系列表现亮眼，有免费额度 |
-| 小米 MiMo | https://platform.xiaomimimo.com/console/balance | 填邀请码送 10 元额度；MiMo-V2.5-Pro 是"最便宜编程模型"之一 |
-| 智谱 GLM | https://open.bigmodel.cn/ | GLM-5 系列已发布，代码能力强；ZCode 每天送 GLM-5.2 token（见第 7 章） |
-| 月之暗面 Kimi | https://platform.moonshot.cn/ | Kimi K3 已开源，文学/长文本强 |
-| NVIDIA Build（白嫖） | https://build.nvidia.com/settings/api-keys | 免费额度，有调用次数限制；不适合接 Codex |
-| Agnes AI（白嫖） | https://agnes-ai.com/ | 免费额度，有调用次数限制 |
+| DeepSeek | https://platform.deepseek.com/ | 现提供 `deepseek-flash`（V4.1-Flash）与 `deepseek-v4-pro`；**旧名 `deepseek-chat`/`deepseek-reasoner` 已退役**；同时支持 OpenAI 与 Anthropic 两种接口格式 |
+| 智谱 GLM | https://open.bigmodel.cn/ | 旗舰 **GLM-5.4**（100 万上下文），日常推荐 **GLM-5.3-Flash**（¥0.8/¥2.8），还有免费的 **GLM-4.7-Flash** 适合零成本练手 |
+| 小米 MiMo | https://platform.xiaomimimo.com/console/balance | **注意：V2.5 系列已于 2026-10-21 下线**，请选用 `mimo-v2.6-pro`（¥3/¥6，缓存命中仅 ¥0.025）或 `mimo-v2.6-flash`（¥1/¥2） |
+| 豆包（火山方舟） | https://www.volcengine.com/product/ark | 豆包 Seed-2.1 系列中文与多模态表现亮眼，新用户有免费体验额度 |
+| 月之暗面 Kimi | https://platform.moonshot.cn/ | 推荐 **Kimi K3.1 Pro**（100 万上下文，较 K3 降价三成多）；旧版 K2.6/K2.7 于 2026 年 12 月底下线 |
+| MiniMax | https://platform.minimaxi.com/ | 国产性价比黑马：`MiniMax-M3`（¥2.1/¥8.4）与 `MiniMax-M3.1-Flash`（¥1/¥4） |
+| NVIDIA Build（免费体验） | https://build.nvidia.com/settings/api-keys | 提供免费调用额度（有频率限制），适合尝鲜海外开源模型 |
 
-**常用 Base URL（配智能体时填）：**
+**常用 Base URL（配智能体时直接复制）：**
 
-- 小米：`https://api.xiaomimimo.com/v1`
-- DeepSeek：`https://api.deepseek.com`
+- DeepSeek（OpenAI 格式）：`https://api.deepseek.com`
+- DeepSeek（Anthropic 兼容格式，可直接接 Claude Code 等工具）：`https://api.deepseek.com/anthropic`
+- 小米 MiMo：`https://api.xiaomimimo.com/v1`
 - 本地 Ollama：`http://localhost:11434`（API KEY 随便填）
 
-> **友情提示**：不建议使用"中转站"——虚标、降智、跑路是常态。非必要不用中转；复杂任务请擦亮眼睛，不要被低价吸引。有条件就用官方渠道。
+> **友情提示**：不建议使用来路不明的"低价中转站"——虚标模型、偷偷降智、跑路是常态，而且你的代码和聊天记录都会经过对方服务器。有条件优先使用官方渠道。
 
-#
 #### 补充：不同场景怎么选模型？
 
-| 你的场景 | 推荐模型 | 为什么 |
+| 你的场景 | 推荐模型（2026-12） | 为什么 |
 |---|---|---|
-| 写代码 / 改代码 | Claude Sonnet / DeepSeek-Coder | 代码能力强、理解上下文准 |
-| 写文章 / 做文案 | GPT-4o / 豆包 | 中文表达自然、风格灵活 |
-| 省钱跑日常任务 | DeepSeek / 智谱 GLM / 小米 MiMo | 国内平台有免费额度，单价低 |
-| 本地离线 / 隐私优先 | Ollama + Llama3 / Qwen | 数据不出本机，不花钱 |
-| 复杂推理 / 长文档分析 | Claude Opus / GPT-4o | 上下文窗口大，推理深 |
+| 写代码 / 改复杂项目 | Claude Sonnet 5.6 / Opus 5.6、GPT-6.3 Astra、DeepSeek V4-Pro、GLM-5.4 | 理解大项目准确、工具调用稳 |
+| 写文章 / 做中文文案 | 豆包 Seed-2.1、Kimi K3.1 Pro、Claude Sonnet 5.6 | 中文表达自然、长文不断片 |
+| 省钱跑日常小任务 | GLM-4.7-Flash（免费）、DeepSeek V4.1-Flash、MiMo-V2.6-Flash、MiniMax-M3.1-Flash | 价格极低，配合缓存命中几乎白嫖 |
+| 本地离线 / 隐私优先 | Ollama + Qwen / Llama 系列开源模型 | 数据完全不出本机，不花 API 钱 |
+| 超长文档 / 复杂推理 | Claude Opus 5.6、GPT-6.3 Astra、Kimi K3.1 Pro | 均支持百万级上下文窗口 |
 
-> **小白建议**：先别纠结选哪个——国内平台注册就送免费额度，每个都试一下，哪个回答你满意就用哪个。用熟了再考虑付费。
-### 第二步：安装 Git（Windows 小白版）
+> **小白建议**：先别纠结选哪个——国内平台注册几乎都有免费或极低价档位，先挑一个跑通，用熟了再按需加第二个。
 
-1. 下载：https://git-scm.com/download/win ，点页面中部灰色卡片 **"Standalone Installer — Git for Windows / x64 Setup"**；
-- 不点 "Portable"（绿色版易出问题）；不点 "ARM64"（特定电脑专用）；
+#### 第二步：安装 Git（Windows 小白版）
+
+> **小白注**：下面会用到"终端 / 黑窗口"——按键盘 `Win + R`，输入 `cmd` 回车就能打开一个黑色命令行窗口；也可以在开始菜单搜 **PowerShell** 打开蓝色窗口。
+
+1. 下载：https://git-scm.com/download/win ，点页面中部的 **"Standalone Installer — Git for Windows / x64 Setup"**；
+   - 不点 "Portable"（绿色版易出问题）；不点 "ARM64"（仅限 ARM 芯片笔记本）；
 2. "选择目标位置"那一步：**确认路径是 `C:\Program Files\Git` 后直接 Next，不要改路径**；
-3. "Choosing the default editor"那一步：确认 Nano 默认选中，直接 Next；
-4. 其余全默认。验证：`Win+R` → `cmd` → 输入 `git --version`，显示 `git version 2.xx.x.windows.1` 即成功。
+3. "Choosing the default editor" 那一步：直接 Next；
+4. 其余一路默认即可。验证：打开**新的** `cmd` 窗口 → 输入 `git --version`，看到 `git version 2.xx.x.windows.1` 即成功。
 
-> **怎么算装对了**：看到 `git version 2.xx.x.windows.1` 就是成功。
-> **常见报错**：提示"不是内部或外部命令"→ 说明当前窗口是安装前打开的，**关掉黑窗口重新打开一个**再试；还不行就重启电脑。
+> **常见报错**：提示"不是内部或外部命令"→ 说明当前黑窗口是安装前打开的，**关掉重新打开一个新窗口**再试；还不行就重启电脑。
 
 #### 第三步：安装 Node.js
 
-1. 下载：https://nodejs.org/zh-cn/download/ ，点左侧 **LTS** 的 `.msi`（ 不点右侧 Current）；
-2. 到 "Custom Setup" 界面**确认勾选 "Automatically install the necessary tools"**（默认已勾，别取消）；
-3. 安装中弹出的黑色窗口是自动装编译工具，**别关**，等它跑完（约 3–5 分钟）；
-4. 验证：`node -v` 显示 `v20.xx.x` 或更高、`npm -v` 显示 `10.xx.x` 或更高。
-
-> **怎么算装对了**：`node -v` 和 `npm -v` 都能显示版本号。
-> **常见报错**：提示"不是内部或外部命令"→ 同样**关掉黑窗口重新打开一个**再试（安装后必须开新窗口才生效）。
+1. 下载：https://nodejs.org/zh-cn/download/ ，点左侧 **LTS（长期支持版）** 的 `.msi` 安装包（不点右侧 Current 尝鲜版）；
+2. 到 "Custom Setup" 界面**保持勾选 "Automatically install the necessary tools"**；
+3. 安装中弹出的黑色窗口是在自动装编译工具，**别手滑关掉**，等它自己跑完（约 3–5 分钟）；
+4. 验证：开新窗口输入 `node -v`（显示 `v22.xx.x` 或 `v20.xx.x` 以上）和 `npm -v`（显示 `10.xx.x` 以上）即成功。
 
 #### 第四步：安装 Python
 
-1. 下载：https://www.python.org/downloads/windows/ ，找 **Python 3.11.x 或 3.10.x**（2026 年部分新库已支持 3.12+，但 3.11 兼容性最稳），点 "Download Windows installer (64-bit)"；
-2. 打开安装包**第一件事：勾选最下方 "Add Python to PATH"**（ 这个选项默认不勾，必须手动勾！）；
-3. 点 "Install Now"。验证：`python --version` 显示 `Python 3.11.x`；若提示"不是内部或外部命令"= 忘了勾 PATH，卸载重装。
+1. 下载：https://www.python.org/downloads/windows/ ，推荐安装 **Python 3.11.x 或 3.12.x**（主流库兼容性最稳），点 "Download Windows installer (64-bit)"；
+2. 打开安装包**第一件事：勾选最下方 "Add Python to PATH"**（这个选项默认不勾，**必须手动勾**！）；
+3. 点 "Install Now"。验证：开新窗口输入 `python --version`，能显示版本号即成功。
 
-> **怎么算装对了**：`python --version` 显示版本号。
-> **常见报错**：① 提示"不是内部或外部命令"→ 安装时没勾 "Add Python to PATH"，先开新窗口重试，不行就卸载重装（重装时记得勾）；② 弹出微软商店 → 也是没勾 PATH 的表现，同样处理。
+> **常见报错**：① 提示"不是内部或外部命令"或弹出微软商店 → 多半是忘了勾 "Add Python to PATH"，卸载重装并在第一步勾选即可。
 
-> **划个重点**：API KEY + 三个环境软件（Git/Node/Python）各一步验证命令，全部通过再装智能体。
+> **划个重点**：API KEY + 三个环境软件（Git / Node / Python）各跑一遍验证命令，全部通过再装智能体。
 
 ### 第 5 章 Claude Code 安装与上手
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
-> **说穿了就是**：一条 npm 命令装好 Claude Code；它像"长期待在终端里的 AI 工程搭档"，核心习惯是：改完必看 diff、复杂任务先 plan、权限保持"请求批准"。
+> **说穿了就是**：一条官方原生脚本就能装好 Claude Code（**注意：npm 安装方式已被官方弃用**）；它像"长期待在你电脑里的资深工程搭档"，核心习惯只有三条：改完必看 diff、复杂任务先 plan、权限保持"请求批准"。
 
-#### 终端版安装（三步）
+#### 终端版安装（2026-12 官方原生安装，三步搞定）
 
-1. 装好 Node.js 和 Git（第 4 章已做）；
-2. PowerShell 或 CMD 输入：
+> **重要变更（2026 下半年）**：Anthropic 官方已**正式弃用 `npm install -g @anthropic-ai/claude-code`**。现在直接用官方原生安装器，不依赖 Node.js 版本，自动更新更稳。
 
+1. Windows 用户先装好 Git（第 4 章已做）；
+2. 打开终端，按你的系统复制对应命令回车：
+
+**Windows（PowerShell，推荐）：**
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
 ```
-npm install -g @anthropic-ai/claude-code
+
+**macOS / Linux / WSL：**
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-3. 启动：`claude`。如提示脚本无法运行，先执行 `Set-ExecutionPolicy RemoteSigned`。
+3. 装完**重新打开终端**，进入你的项目文件夹，输入 `claude` 启动并按提示登录。
 
-> **小白注**：看到"无法加载文件……因为在此系统上禁止运行脚本"别慌——在**管理员身份**打开的 PowerShell 里输入 `Set-ExecutionPolicy RemoteSigned`，回车后输入 `Y` 确认，再重新运行 `claude` 即可。
+> **小白注**：Windows 上如果提示"无法加载文件……因为在此系统上禁止运行脚本"，别慌——在开始菜单搜 PowerShell，右键**"以管理员身份运行"**，输入 `Set-ExecutionPolicy RemoteSigned` 回车后输入 `Y` 确认，再重新运行安装命令即可。
 
-> **安全提醒（原教程 + 2026 更新）**：社区曾报告 Claude Code **2.1.91–2.1.196 版本存在后门风险**。请只从官方 npm 源安装、保持最新版本（当前 v2.1.22x 以上），不要下载来路不明的修改版。
+> **安全提醒**：只从官方 `claude.ai` 安装脚本或官方桌面端下载，并保持最新版本（当前已更新至 **v2.1.358** 以上，支持最新 **Claude Opus 5.6 / Sonnet 5.6**）；切勿下载来路不明的"汉化破解版"或旧版安装包（历史版本 2.1.91–2.1.196 曾被社区警示存在风险）。
 
-#### 桌面版
+#### 桌面版（不想敲命令的新手首选）
 
-下载地址：https://code.claude.com/docs/en/desktop （ 2026 桌面版已全面重构，支持 Routines 等新特性）。桌面版需要官方账号，请按第 6 篇的合规注意事项使用官方渠道。
+下载地址：https://code.claude.com/docs/en/desktop 。2026 年底桌面版已支持 **Live Artifacts**（AI 生成的网页/交互稿可直接保存与迭代）、无 Shell 任务调度与 Routines 定时任务。桌面版需使用官方账号，请遵守第 6 篇的合规提醒。
 
-#### 常用命令速查表
+#### 常用命令与快捷键速查表
 
-| 指令/快捷键 | 作用 | 场景 |
-|------------|------|------|
-| `/compact` | 压缩对话上下文 | 对话过长 token 超限时 |
-| `/clear` | 清空对话历史 | 切换完全不同任务时 |
-| `claude -c` | 启动时恢复上一次对话 | 次日继续昨天的工作 |
-| `Ctrl+B` | 任务挂到后台 | AI 后台编译，前台讨论下一步 |
-| `ESC×2`（`/rewind`） | 回退/总结 | AI 改错了代码，快速撤销 |
-| `/tasks` | 管理后台任务 | 检查后台编译是否完成 |
-| `Ctrl+T` | 显示/隐藏任务面板 | 查看任务进度 |
-| `Alt+V` | 粘贴图像（Windows） | 截图给 Claude 分析 UI/报错 |
-| `/memory` | 编辑 CLAUDE.md | 修改项目规则/个人偏好 |
-| `/init` | 自动生成 CLAUDE.md 初稿 | 新项目首次接入 |
-| `/hooks` | 配置工具钩子 | 写文件后自动格式化 |
-| `Shift+Enter` | 输入框内换行 | 输入多行代码时 |
-| `Shift+Tab` | 切换三种工作模式 | Plan Mode Accept Edits |
+| 指令/快捷键 | 作用 | 什么时候用 |
+|------------|------|-----------|
+| `claude` | 启动交互式对话 | 进入项目目录后开工 |
+| `claude -c` | 恢复上一次对话 | 第二天接着昨天干 |
+| `claude -p "问题"` | 单次提问后直接退出 | 快速问一句或写脚本自动化 |
+| `/init` | 自动生成 `CLAUDE.md` 初稿 | 新项目第一次接入时 |
+| `/memory` | 编辑 `CLAUDE.md` 记忆规则 | 修改项目规范或个人偏好 |
+| `/compact` | 压缩对话上下文 | 聊太长怕费 token 或超限时 |
+| `/clear` | 清空当前对话历史 | 切换到完全无关的新任务时 |
+| `ESC×2`（`/rewind`） | 回退代码与对话 | AI 改歪了，一键撤回 |
+| `Shift+Tab` | 切换工作模式 | 在 Plan Mode（先出方案）与 Accept Edits 间切换 |
+| `Ctrl+B` / `/tasks` | 任务挂后台 / 查看后台任务 | 让 AI 后台跑编译测试，前台继续聊 |
+| `Ctrl+T` | 显示或隐藏任务面板 | 查看长任务进度 |
+| `Alt+V` | 粘贴剪贴板图片（Windows） | 截图报错或页面样式给 Claude 看 |
+| `/hooks` | 配置自动钩子 | 比如"每次改完文件自动格式化" |
+| `Shift+Enter` | 输入框内换行 | 粘贴多行需求时不误发送 |
 
-> 2026 新增：Claude Code v2.1.224 起支持**跨会话消息传递**——多个终端里的 Claude 实例可以互相发消息协调工作，适合多线任务并行。
+> 2026 实用特性：支持**跨会话消息传递**（多个终端里的 Claude 实例互相协调）与 `claude update` 一键自更新。
 
-#### 推荐新手工作流
+#### 推荐新手工作流（照抄不踩坑）
 
 | 步骤 | 操作 | 目的 |
 |------|------|------|
-| 1 | 进入项目目录，启动 `claude` | 让它以当前项目为工作区 |
-| 2 | `/init` 生成 CLAUDE.md | 建立项目规则 |
-| 3 | 描述任务（复杂任务先说"先出方案，不要直接改"） | 先对齐方向 |
-| 4 | 检查 diff | 看它实际改了什么 |
-| 5 | `git commit` 保存满意版本 | 可回滚 |
-| 6 | `/compact` 对话长了就压缩 | 省 token 保上下文 |
+| 1 | 进入项目文件夹，输入 `claude` | 把工作区限定在当前项目 |
+| 2 | 输入 `/init` 生成 `CLAUDE.md` | 先让它熟悉项目并立规矩 |
+| 3 | 按 `Shift+Tab` 切到 Plan Mode 描述需求 | 先对齐方案，不让它乱改文件 |
+| 4 | 让它改完后仔细看 diff | 确认每一处改动都符合预期 |
+| 5 | 满意就 `git commit` 拍个快照 | 以后改坏了随时能回滚 |
+| 6 | 对话变长就输入 `/compact` | 省 token，保持头脑清醒 |
 
-> **带走这句话**：Claude Code 是终端搭档——记住"改完必看 diff、复杂先 plan、权限最小化"三件事就够了。
+> **带走这句话**：Claude Code 现已改用官方原生脚本安装——记住"改完必看 diff、复杂先 plan、权限最小化"三件事就够了。
 
 ### 第 6 章 Codex 安装与上手
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
-> **一句话讲明白**：Codex 有四种入口（App / CLI / IDE / Web），新手从 App 开始最简单；2026 年它已并入 ChatGPT 桌面 App——要答案用 Chat、要成品用 Work、要动文件用 Codex。
+> **一句话讲明白**：Codex 有四种入口（App / CLI / IDE / Web），新手从桌面 App 开始最简单；它已并入 ChatGPT 桌面 App（要答案用 Chat、要成品用 Work、要动文件用 Codex），CLI 也已迭代至 **v0.180.0** 并默认切换为 **GPT-6.3 Astra**。
 
 #### 认识 Codex：从代码补全到工程 Agent
 
-Codex 不是"又一个写代码的 ChatGPT"，而是能进入项目、读文件、理解上下文、定计划、改代码、跑命令、整理 PR 的**工程执行者**。它适合：目标明确、范围可控、结果能验证、失败能回滚的任务；不适合：生产数据库、支付核心、大规模迁移等你自己都验收不了的任务。
+Codex 不是"又一个写代码的聊天框"，而是能进入你的项目文件夹、读懂代码、制定计划、改文件、跑命令、提 PR 的**工程执行者**。它适合：目标明确、范围可控、结果能验证、失败能回滚的任务；不适合：生产数据库、支付核心、大规模迁移等你自己都验收不了的任务。
 
 #### 四种入口怎么选
 
 | 入口 | 适合谁 | 需要准备 |
 |------|--------|---------|
-| Codex App（桌面版） | 小白、想要图形界面的人（ Windows 官方应用已发布） | ChatGPT 账号 |
-| Codex CLI | 稍微懂终端的人 | 终端、Git、项目环境 |
+| Codex App（ChatGPT 桌面版） | 小白、想要图形界面的人（Windows / macOS 官方应用） | ChatGPT 账号 |
+| Codex CLI | 习惯终端命令行的用户 | Node.js、Git、项目环境 |
 | IDE Extension | 用 VS Code / Cursor / Windsurf 的人 | 编辑器 + 插件 |
-| Codex Web / Cloud | 想让 Codex 远程处理 GitHub 项目的人 | GitHub 仓库 |
+| Codex Web / Cloud | 想让 Codex 远程处理 GitHub 仓库的人 | GitHub 仓库 |
 
 #### App 安装与上手（新手最推荐）
 
-1. 官方页面下载 Windows/macOS 版（Mac 按芯片选 Apple Silicon 或 Intel，别选错）；
-2. 第一次打开：登录 → 选**项目目录**（ 选一个干净的练习目录，不要 C 盘根目录、不要重要项目）；
-3. 理解三个核心概念（类比表）：
+1. 官方页面下载 Windows / macOS 版（Mac 注意区分 Apple Silicon 芯片与 Intel 芯片）；
+2. 第一次打开：登录 → 选择**项目目录**（一定要选干净的练习文件夹，**不要选 C 盘根目录或重要工作盘**）；
+3. 先懂三个核心概念：
 
-| 概念 | 简单来说 |
-|------|---------|
-| 项目（Project） | 一个代码文件夹 = 一家公司 |
-| Thread | 项目里的一个任务对话 = 一个员工（一个任务开一个 thread，别全塞一起） |
-| Review Pane / Diff | "作业检查区"——绿色新增、红色删除，**每次完成先看 diff，再看它的总结** |
+| 概念 | 大白话解释 |
+|------|-----------|
+| 项目（Project） | 你选中的代码文件夹 = 一家公司 |
+| Thread（对话线程） | 项目里的一个独立任务 = 一名员工（一个任务开一个 Thread，别全塞在一起） |
+| Review Pane / Diff | "作业检查区"——绿色表示新增，红色表示删除，**每次干完活先看 diff 再看它的总结** |
 
-> **小白注**：**diff** = 智能体改动的"前后对照表"：绿色行 = 新加的，红色行 = 删掉的。看不懂就全选复制，问它："用大白话解释你改了什么。"
+> **小白注**：看不懂 diff 里的代码没关系，把改动内容复制问它："我是新手，请用大白话逐条解释你改了什么、有没有风险。"
 
-4. 推荐第一个任务：`请帮我做一个简单网页：黑色背景，中间显示 Hello, Codex，字体白色，水平垂直居中，只使用 HTML 和 CSS`；
-5. 完成流程：输入任务 → 等它改文件 → 打开 review pane → 看 diff → 没问题再继续。
+4. 推荐第一个练习任务：`请帮我做一个简单网页：黑色背景，中间显示 Hello, Codex，字体白色，水平垂直居中，只使用 HTML 和 CSS`；
+5. 标准节奏：发任务 → 等它改文件 → 点开 Review Pane 看 diff → 确认没问题再提下一步要求。
 
 **沙盒权限（保命核心）：**
 
-| 权限选项 | 与沙盒的关系 | 建议 |
-|---------|------------|------|
-| 请求批准 | 有围栏，越界操作先问你 | 新手推荐 |
-| 替我审批 | 系统帮你自动判断一部分审批 | 可接受 |
-| 完全访问权限 | 放开围栏，可执行任何操作 | 新手不要开 |
+| 权限选项 | 与沙盒（围栏）的关系 | 建议 |
+|---------|--------------------|------|
+| 请求批准 | 有围栏，越界操作先问你 | **新手首选** |
+| 自动审批审查（Auto Review） | 2026-12 起符合条件的 `workspace-write` 会话默认启用，系统自动评估常见安全操作 | 日常开发可接受 |
+| 完全访问权限 | 彻底拆掉围栏，可执行任何系统操作 | **新手严禁开启** |
 
-**推理强度四档：** 低（改文案/改颜色，省额度）→ 中（日常开发，默认）→ 高（复杂 bug、重构）→ 超高（架构分析、反复修不好的 bug）。**不要所有任务都开最高。**
+**推理强度（Effort）：** 简单改文案/配色用低档省额度，日常开发用中档，复杂 bug 或重构再用高档。CLI 中现已支持直接通过 `--effort` 参数在 `codex exec` 和 `codex review` 中指定强度。
 
-**计划模式：** 复杂任务先开计划模式（或输入 `/plan`）——让 Codex 先出工作计划，你确认后再动手，能查漏补缺。
+**计划模式：** 复杂任务先开计划模式（输入 `/plan`），让 Codex 先出方案，你确认后再动手。
 
-#### CLI 安装与登录
+#### CLI 安装与登录（v0.180.0）
 
+```bash
+npm install -g @openai/codex   # 安装或升级到最新 CLI
+codex --version                # 验证版本（2026-12 最新为 0.180.x）
+codex                          # 启动（首次提示登录）
+codex login                    # ChatGPT 账号登录（小白首选）
+codex login status             # 查看当前登录状态
+codex logout                   # 退出登录（公共电脑务必退出）
 ```
-npm install -g @openai/codex # 安装
-codex --version # 验证
-codex # 启动（首次提示登录）
-codex login # ChatGPT 账号登录（小白首选）
-codex login status # 查看登录状态
-codex logout # 退出（换账号/公共电脑）
-```
 
-**API Key 登录（开发者/自动化）：** `$env:OPENAI_API_KEY="你的Key"` 然后 `$env:OPENAI_API_KEY | codex login --with-api-key`。 Key 绝不能写进代码/截图/README/Git 仓库。
+**API Key 登录（开发者/自动化）：** 在 PowerShell 中设置 `$env:OPENAI_API_KEY="你的Key"` 后运行 `$env:OPENAI_API_KEY | codex login --with-api-key`。Key 绝不能写进代码、截图或 Git 仓库。
 
-#### CLI 必会命令（10 条）
+#### CLI 必会命令（11 条）
 
 | 命令 | 作用 | 场景 |
 |------|------|------|
-| `codex` | 启动 CLI | 进入项目后使用 |
-| `cd 项目目录` + `codex` | 指定工作区（或 `codex -C 路径`） | 别在 C 盘根目录/桌面启动 |
-| `codex exec "任务"` | 一次性执行任务 | 自动化、快速检查 |
-| `codex resume --last` | 恢复最近会话 | 接着上次任务继续 |
-| `codex archive` | 归档会话 | 任务完成收起来 |
-| `codex doctor` | 环境诊断 | 启动/登录异常时 |
-| `codex update` | 更新版本 | 需要升级时 |
-| `codex mcp list` | 查看 MCP 工具 | 配置 MCP 后检查 |
-| `/diff` | 查看改动 | 修改后必看 |
-| `/model`、`/permissions`、`/plan`、`/init`、`/compact`、`/quit` | 斜杠命令 | 见下 |
+| `codex` | 启动 CLI | 进入项目文件夹后使用 |
+| `codex -C 项目路径` | 指定工作目录启动 | 避免在桌面或 C 盘根目录误启动 |
+| `codex exec "任务" --effort medium` | 一次性执行任务并指定推理强度 | 自动化脚本、快速检查 |
+| `codex review --effort high` | 自动审查代码改动 | 提交代码前查漏补缺 |
+| `codex resume --last` | 恢复最近一次会话 | 接着昨天的工作继续 |
+| `codex archive` | 归档已完成会话 | 保持任务列表整洁 |
+| `codex doctor` | 环境自检诊断 | 启动或登录报错时先跑它 |
+| `codex update` | 更新 CLI 版本 | 获取最新功能与修复 |
+| `codex mcp list` | 查看已连接的 MCP 工具 | 支持实时追踪长耗时 MCP 任务进度 |
+| `/diff` | 查看当前改动 | 改完代码必看 |
+| `/model`、`/permissions`、`/plan`、`/init`、`/compact`、`/quit` | 常用斜杠命令 | 切换模型、权限、计划、压缩上下文 |
 
-**推荐新手组合：** `codex --sandbox workspace-write --ask-for-approval on-request`（项目内可工作、敏感操作先问你）。
+**推荐新手启动组合：** `codex --sandbox workspace-write --ask-for-approval on-request`（只在当前项目内写文件，敏感操作一律先问你）。
 
 **危险命令红线（看到先喊停）：**
 
 | 命令/参数 | 为什么危险 |
 |----------|-----------|
-| `--sandbox danger-full-access` | 放开文件和网络限制 |
-| `--dangerously-bypass-approvals-and-sandbox`（别名 --yolo） | 跳过审批和沙盒 |
-| `--ask-for-approval never` | 操作不再问你 |
-| `rm -rf`、`git reset --hard`、`git clean -fd`、`curl xxx ｜ sh` | 可能删库/丢改动/执行远程代码 |
+| `--sandbox danger-full-access` | 放开全部文件和网络限制 |
+| `--dangerously-bypass-approvals-and-sandbox`（别名 `--yolo`） | 跳过所有审批与沙盒围栏 |
+| `--ask-for-approval never` | 执行危险操作不再问你 |
+| `rm -rf`、`git reset --hard`、`git clean -fd`、`curl xxx \| sh` | 可能删光文件、丢代码或执行未知远程脚本 |
 
-看到这些，先问 Codex："请解释这条命令的作用、风险，以及有没有更安全的替代方案。"
-
-#### 2026 年 7 月后的变化：Codex 并入 ChatGPT
+#### 2026 下半年重点更新速览
 
 | 变化 | 要点 |
 |------|------|
-| 三入口合并 | 桌面 App 里 Chat（讨论）/ Work（交付成品）/ Codex（操作文件）；旧聊天改名 ChatGPT Classic |
-| 模型三档 | 默认 **Terra**，简单批量 **Luna**，关键任务 **Sol**；Sol Ultra 多智能体并行（默认 4 个子智能体，最高 16） |
-| 额度共享 | Codex/Work/Excel/Workspace Agents 共享 Agent 额度；Chat 走聊天额度——**Chat 聊方案、Codex 干执行，最省钱** |
-| 官方 Prompt 四要素 | **Goal（目标）/ Context（上下文）/ Output（输出格式）/ Boundaries（边界）**——重要任务写清这四点 |
-| Steer / Queue | 任务运行中：Enter = 插队补充，Tab = 排队等下一轮；Ctrl+M 语音听写 |
-| 退役节奏 | GPT-5.4 已于 7-23 退役，旧 Codex 模型 8 月底退场——项目尽早迁移到新模型名 |
+| 三入口整合 | ChatGPT 桌面 App 内区分 Chat（讨论）/ Work（交付成品）/ Codex（操作项目） |
+| 默认模型升级 | 2026 年 12 月起 Codex CLI（v0.177.3+）默认模型升级为 **GPT-6.3 Astra**（105 万上下文）；GPT-5.4 及更早旧模型已退役 |
+| 额度与省钱技巧 | Codex / Work / Excel / Workspace Agents 共享 Agent 额度；普通 Chat 走聊天额度——**用 Chat 聊清方案，再让 Codex 动手执行，最省额度** |
+| 官方 Prompt 四要素 | **Goal（目标）/ Context（上下文）/ Output（输出格式）/ Boundaries（边界）**——复杂任务写清这四点，返工少一半 |
+| 交互增强 | 运行中按 Enter 插队补充、Tab 排队等下一轮；CLI 新增纯对话视图、运行中切会话与预算消费提醒 |
 
-#### 国内使用方案（2026-08 实测总结）
+#### 国内第三方 API 接入说明（进阶）
 
-官方 GPT 账号登录最稳；接第三方 API 属进阶操作。三种方案：
+官方账号登录最稳；接第三方兼容 API 属进阶操作。常见方式有：
 
 | 方案 | 适合谁 | 注意 |
 |------|--------|------|
-| 手动改 `~/.codex/config.toml` | 想理解底层的人 | base_url 只写到 `/v1`；`wire_api="responses"` 别改；`requires_openai_auth=false`；Mac 需从终端 `open -a Codex` 启动 |
-| Codex++ | 桌面 App 用户（最丝滑） | 图形化管理，支持插件；第三方工具，Codex 更新后可能需适配 |
-| CCX + CC Switch | 多供应商重度用户 | 网关做协议转换（Chat Completions → Responses），组件多需理解端口链路 |
+| 手动改 `~/.codex/config.toml` | 想搞懂底层配置的人 | `base_url` 只写到 `/v1`；`requires_openai_auth=false`；Mac 终端可用 `open -a Codex` 启动 |
+| Codex++ | 桌面 App 用户 | 图形化切换配置；属第三方工具，Codex 升级后可能需要等待适配 |
+| CCX + CC Switch | 多供应商重度用户 | 通过本地网关转换协议，组件较多，建议先熟悉端口配置 |
 
-> 排错口诀：切换没生效→完全重启+检查 model_provider 名称；认证错误→查 Key 与环境变量；路径错误→base_url 只到 /v1；国产模型无响应→上游是否支持 Responses API。
+> 排错口诀：切换没生效 → 完全重启并核对 `model_provider`；报 401 → 查 Key 和环境变量；报 404 → 检查 `base_url` 是否多写了路径；国产模型无响应 → 确认上游是否兼容 Responses API。
 
 #### IDE 插件与 Web/Cloud（一句话版）
 
-- **IDE 插件**：VS Code/Cursor 扩展市场搜 Codex 安装，登录 ChatGPT 账号，侧边栏即可边写边问，适合日常编码；
-- **Web/Cloud**：chatgpt.com/codex 连接 GitHub 仓库，云端跑任务、生成 PR——适合团队协作； 只授权需要的仓库、不要让 Codex 自动合并 PR、不要把 Key 写进任务。
+- **IDE 插件**：在 VS Code / Cursor 扩展市场搜索 Codex 安装，登录账号即可在侧边栏协作；
+- **Web / Cloud**：访问 chatgpt.com/codex 关联 GitHub 仓库在云端跑任务并提 PR——只授权必要仓库，**不要让它自动合并 PR**，也别在任务里贴密钥。
 
-> **收个尾**：Codex 从 App 入门，把"项目/thread/diff/沙盒"四个概念搞懂，你就拿到了工程 Agent 的钥匙；2026 年记得用"Chat 聊方案 + Codex 干执行"省钱。
+> **收个尾**：Codex 从桌面 App 起步，搞懂"项目 / Thread / diff / 沙盒"四个词就入门了；记住用 Chat 聊方案、Codex 干执行，既稳又省额度。
 
 ### 第 7 章 Hermes 与国产工具
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
-> **先讲重点**：Hermes 是会"自行进化"的开源协作智能体，微信一键对接；国产阵营里 Deveco Code 免费内置 GLM-5.4 + 小米模型，ZCode 每天送 300 万 token——没有魔法也能玩得转。
+> **先讲重点**：Hermes 已推出 **v1.1.2 正式版与原生桌面端**，会边用边成长；国产与开源阵营在 2026 下半年彻底成熟——**TRAE、Qwen Code、Deveco Code、ZCode** 全都免魔法、低门槛，零基础小白也能直接上手。
 
-#### Hermes 安装（终端版）
+#### Hermes Agent 安装与上手（v1.1.2 稳定版）
 
-1. PowerShell 输入：`irm https://hermes-agent.nousresearch.com/install.ps1 | iex`；
-2. 装好后重新打开终端：`hermes model` → 选模型厂家 → 填 API KEY → 填模型 URL → 选模型 → 重启；
-3. **对接微信**：直接在对话框跟 Hermes 说，它会给你设置并输出二维码链接，扫码即可；
-4. **装 Skill**：对话框说"安装 find-skills"即可自动按需搜索安装；知道名字的直接报名字让它装；也可以下载后用 CC Switch 导入或自己写（第 3 篇）。MCP 同理；
-5. Hermes 是协作类智能体，会根据你的使用习惯自行进化。
+Hermes 是 Nous Research 开源的自主协作型智能体，最大特点是**跨会话学习**：用上一周，它会记住你的项目习惯，甚至把踩过的坑自动总结成新 Skill。
 
-> 2026 更新：**Hermes Desktop 桌面版已公测**（此前"桌面版不完善"的说法已过时）；命令文档：https://hermesagent.org.cn/docs/reference/cli-commands
+**方式一：官方桌面版（新手首选，已结束公测正式发布）**
+- 下载地址：https://hermes-agent.nousresearch.com/desktop （支持 macOS、Windows 安装包 / 微软商店、Linux AppImage），装好即可像普通软件一样打开，不用背命令。
 
-#### 国产新秀（2026 免魔法）
+**方式二：终端 CLI 版**
+1. Windows PowerShell 输入：`irm https://hermes-agent.nousresearch.com/install.ps1 | iex`；
+2. 装好后重开终端，输入 `hermes model` → 选模型厂商 → 填 API KEY 与 Base URL → 选模型 → 重启；
+3. **升级版本**：后续只需运行 `hermes update`；
+4. **装 Skill / MCP**：直接在对话框说"安装 find-skills"，或者输入 `hermes skills browse` 逛技能市场；
+5. **对接聊天软件**：可在对话框让 Hermes 引导配置微信等消息通道。
 
-| 工具 | 安装/启动 | 特点 |
-|------|----------|------|
-| **Deveco Code**（华为） | `npm install -g @deveco/deveco-code` → `deveco` | 启动→选第一个登录华为账号→返回终端→点第二个→第一个（勾选框记得勾）。专为鸿蒙开发设计，实测也能做通用 Vibe Coding；**安全审计 9 分**；免费内置 GLM-5.4 和小米所有模型 |
-| **ZCode**（智谱） | https://zcode.z.ai/cn | 基本平替 Codex，无电脑控制工具；每天 300 万 GLM-5.2 token |
-| **CodeArts**（华为云） | https://codearts.huaweicloud.com/ | IDE 编码工具，可白嫖试用 |
-| **Trae**（字节） | 官网下载 | 国内免费，热门模型需排队；搭配 TestSprite（付费） |
+> 命令文档：https://hermesagent.org.cn/docs/reference/cli-commands
 
-#### CC Switch（模型配置管理）
+#### 国产与开源新秀（2026-12 免魔法首选）
 
-> 作用：给 Claude Code 等 Agent 配置模型（**不要给 Codex 配置**，会冲突）。右上角扳手 = Skill 管理（下载一次多 Agent 通用），另有提示词/会话/MCP 管理。
+| 工具 | 安装 / 获取 | 2026 年底核心亮点 |
+|------|------------|------------------|
+| **TRAE**（字节） | 官网下载桌面端 | **2026 年 10 月 TraeWork 与 TraeCode 合并为全新 TRAE**（Agent 工作台 + IDE）；内置豆包 Seed-2.1、DeepSeek-V4.1、GLM-5.4、Qwen4-Max、Kimi K3.1、MiniMax 等 21 款国产旗舰，支持自带 Key（BYOK 不扣积分）及 SOLO 自动执行模式 |
+| **Qwen Code**（阿里） | `npm install -g @qwen-code/qwen-code` → `qwen` | **v0.35.0（Apache 2.0 开源免费，3.1 万+ Star）**，同时提供终端 CLI、编辑器插件与桌面版，开源透明、上手成本极低 |
+| **ZCode**（智谱） | https://zcode.z.ai/cn | 深度适配 GLM-5.4 系列；已升级支持 **Goal 模式**、**子智能体（Subagents）**、**远程控制（Remote Control）** 与 **空闲任务（Idle Task）** |
+| **Deveco Code**（华为） | `npm install -g @deveco/deveco-code` → `deveco` | 基于开源项目 **OpenCode** 扩展开发，面向 HarmonyOS 与通用 Vibe Coding，完整保留 Provider / MCP / Skill / Plugin 体系 |
+| **CodeArts**（华为云） | https://codearts.huaweicloud.com/ | 云端与 IDE 编码工具，提供试用额度 |
 
-1. 下载：https://github.com/farion1231/cc-switch/releases → Windows 选 `CC-Switch-v3.16.x-Windows.msi`；
-2. 顶部选 Agent → 点加号选模型 → 填 API KEY → 高级选项获取模型列表 → 选模型 → 按需勾 1M 上下文/最大思考 → 添加并启用。
+> **新手怎么挑？** 喜欢图形化编辑器选 **TRAE** 或 **ZCode**；想玩纯开源免费 CLI/桌面端选 **Qwen Code** 或 **Hermes Desktop**；做鸿蒙开发选 **Deveco Code**。
+
+#### CC Switch（多模型配置管理，选配）
+
+> 作用：给 Claude Code 等工具集中管理多个模型与 API Key（**不要给 Codex 配置**，容易冲突）。右上角扳手还能统一管理 Skill、提示词与 MCP。
+
+1. 下载：https://github.com/farion1231/cc-switch/releases → Windows 选最新的 `.msi` 安装包；
+2. 顶部选 Agent → 点加号选模型供应商 → 填 API KEY → 获取模型列表并启用即可。
 
 #### VS Code（选配）
 
-下载 https://code.visualstudio.com/ → 装中文语言包 → 装 Claude Code 插件（前提：终端版已配好）。用法去 B 站搜。
+下载 https://code.visualstudio.com/ → 在扩展市场装"Chinese (Simplified)"中文包 → 按需装 Claude Code / Codex / Qwen Code 插件。
 
-> **别忘了一点**：想要"会进化"的玩 Hermes；想要免费国产全家桶装 Deveco Code 或 ZCode；CC Switch 管模型切换，但别和 Codex 混用。
+> **别忘了一点**：想体验"会自己长记性"的开源智能体选 **Hermes Desktop**；想要国内免魔法直接开工选 **TRAE / Qwen Code / ZCode / Deveco Code**。
 
 ### 第 8 章 Ollama 本地部署
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
-> **说白了**：Ollama 把开源大模型跑在你自己电脑上——数据不出本机、免 API 费，但吃硬件；先查硬件再选模型，卡了就让它帮你优化。
+> **说白了**：Ollama 把开源大模型装进你自己的电脑——**断网也能用、数据不出本机、本地完全免费**，代价是吃显卡和内存；先查清楚自己电脑配置，再挑合适尺寸的模型，千万别小马拉大车。
 
-#### 安装与选模型
+#### 安装与选模型（2026-12 更新至 v0.40/v0.41）
 
-1. 下载：https://ollama.com/ 一路安装；
-2. 装完后**让智能体查询你的硬件信息**（CPU/内存/显卡/显存），结合硬件推荐模型规模；
-3. 响应慢就说："模型响应太慢了，请优化。"让它做量化/配置适配，能提升数倍速度。
+1. 下载：https://ollama.com/ （支持 Windows / macOS / Linux），双击一路安装；
+2. 装完后可以打开任意智能体，直接让它帮你查本机硬件（CPU / 内存 / 显卡显存），再推荐适合的模型；
+3. 如果觉得回答太慢，优先换更小参数或**量化版**模型（"量化"就是给模型瘦身，牺牲极少精度换来大幅提速）。
 
-**显存参考：** 8GB 以下 → 7B 及以下量化模型；16GB → 13B/14B 量化；24GB+ → 32B 级模型。跑不动别硬跑，换小的。
+**显存参考（简单对号入座）：**
+- **8GB 显存以下 / 纯 CPU 轻薄本**：选 3B–7B / 8B 量化模型（如 `qwen2.5:7b`、`llama3.2`）
+- **16GB 显存 / 统一内存**：选 14B 左右模型
+- **24GB+ 显存**：可流畅运行 32B 级开源模型
 
 #### 常用命令
 
 | 命令 | 说明 | 示例 |
 |------|------|------|
-| `ollama run` | 运行模型（不存在自动拉取） | `ollama run llama3` |
-| `ollama pull` | 只下载不运行 | `ollama pull mistral` |
-| `ollama list` | 列出本地模型 | `ollama list` |
-| `ollama rm` | 删除模型释放空间 | `ollama rm llama3` |
-| `ollama cp` | 复制模型（测试用） | `ollama cp llama3 my-model` |
-| `ollama create` | 按 Modelfile 创建自定义模型 | `ollama create my-bot -f ./Modelfile` |
-| `ollama show` | 查看元数据/参数 | `ollama show --modelfile llama3` |
-| `ollama ps` | 运行中的模型及显存占用 | `ollama ps` |
-| `ollama push` | 推送自定义模型 | `ollama push my-username/my-model` |
-| `ollama serve` | 启动 API 服务（通常后台自动） | `ollama serve` |
-| `ollama help` | 查看任意命令帮助 | `ollama help run` |
+| `ollama run` | 运行模型（本地没有会自动下载） | `ollama run llama3.2` |
+| `ollama pull` | 只下载不运行 | `ollama pull qwen2.5:7b` |
+| `ollama list` | 列出电脑里已装的模型 | `ollama list` |
+| `ollama rm` | 删除模型释放硬盘空间 | `ollama rm llama3.2` |
+| `ollama ps` | 查看正在运行的模型和显存占用 | `ollama ps` |
+| `ollama show` | 查看模型参数信息 | `ollama show llama3.2` |
+| `ollama create` | 按 Modelfile 定制专属模型 | `ollama create my-bot -f ./Modelfile` |
+| `ollama serve` | 手动启动本地 API 服务（通常安装后后台已自启） | `ollama serve` |
+| `ollama help` | 查看任意命令用法 | `ollama help run` |
 
-#### 接入智能体
+#### 接入智能体与云端模式说明
 
-- 本地接入 URL：`http://localhost:11434`（先部署模型再用）；API KEY 随便填；
-- 量化可大幅降显存提速度，社区有现成量化模型；
-- Ollama v0.32 起内置**交互式智能体入口**，命令行体验升级。
+- **本地接入地址（完全免费）**：Base URL 填 `http://localhost:11434`（OpenAI 兼容接口为 `http://localhost:11434/v1`），API KEY 随便填任意字符即可；
+- **内置交互入口**：Ollama 新版本持续强化桌面端体验与内置交互式智能体入口，工具调用解析也更稳；
+- **关于 Ollama 云端套餐（2026-08 起新定价）**：如果你的电脑显卡跑不动大模型，Ollama 官方也提供透明按 token 计费的云端算力（免费版含入门额度；Pro $20/月含 $60 额度、Max $100/月含 $300 额度，零数据留存）——但**本地跑模型永远免费**，按需选择即可。
 
-> **临走记住**：本地部署 = 隐私 + 免费 + 吃硬件；按显存选模型、让它自己优化配置，别小马拉大车。
+> **临走记住**：本地部署 = 隐私安全 + 免费 + 吃硬件；按显存选模型，只从官方库（ollama.com/library）拉取。
 
 ---
 
-## 第三篇 Skill 完全指南
 
-> 不管用 Claude Code、Codex、Hermes 还是 WorkBuddy，所有智能体都有一个共同的核心概念：**Skill**。搞懂 Skill，你用任何智能体的效率都能翻倍。 **使用任何 Skill 前，请先检查是否存在恶意代码**（检查方法见第 23 章）。
+> 不管用 Claude Code、Codex、Hermes、Qwen Code 还是 TRAE，所有智能体都有一个共同的核心概念：**Skill**。搞懂 Skill，你用任何智能体的效率都能翻倍。**使用任何第三方 Skill 前，请先检查是否存在恶意代码**（检查方法见第 23 章）。
+
+## 第三篇 Skill 完全指南
 
 ### 第 9 章 Skill 是什么、为什么
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
 > **先给你交个底**：Skill 就是写给 AI 的"标准菜谱"——说清楚什么时候用、怎么做、做完交出什么；没有 Skill 每次从零摸索，有了 Skill 按成熟方法来。
 
@@ -552,9 +571,9 @@ codex logout # 退出（换账号/公共电脑）
 
 ### 第 10 章 平台 Skill 与 2026 跨平台标准
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
-> **讲透就一句**：各平台叫法不同但本质一样；2026 年以 agentskills.io 为代表的 SKILL.md 跨平台标准已经落地——一份 Skill，多平台通用。
+> **讲透就一句**：各平台叫法不同但本质一样；2026 年底 Agent Skills 标准已由中立组织 **AAIF（Agentic AI Foundation）** 托管，并且 **Skills over MCP（SEP-2640）** 已于 9 月正式定稿——一份 Skill，多平台通用且能通过 MCP 直接分发。
 
 #### 各平台 Skill 对照（2026 更新版）
 
@@ -565,7 +584,7 @@ codex logout # 退出（换账号/公共电脑）
 | Codex | AGENTS.md / Skills（`/skills` 或 `$` 调用） | Markdown | 项目根目录 `.agents/skills/` / 插件市场 |
 | WorkBuddy | 技能包 | 内置/插件 | 应用内市场 |
 | Cursor | .cursorrules | 纯文本 | 项目根目录 |
-| 通用标准 | Agent Skills | SKILL.md（YAML frontmatter + 渐进式披露） | agentskills.io / GitHub 社区 |
+| 通用标准 | Agent Skills（AAIF 托管） | SKILL.md（YAML frontmatter + 渐进式披露，支持 SEP-2640 通过 MCP 分发） | agentskills.io / AAIF / GitHub 社区 |
 
 #### 2026 标准 SKILL.md 长这样
 
@@ -620,7 +639,7 @@ description: "当用户要跑测试的时候用这个Skill"
 
 ### 第 11 章 怎么找、怎么判断一个好 Skill
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
 > **抓重点**：先想清楚你反复交代的是什么，再去平台和社区找；判断好坏看五条：描述清、有踩坑、步骤具体、更新勤、评价好。
 
@@ -655,7 +674,7 @@ GitHub 搜 "ai agent skill"、"claude code rules"、"codex agents.md"；Reddit�
 
 ### 第 12 章 怎么写自己的 Skill
 
-> 难度：进阶 ｜ 更新时间：2026-08-14
+> 难度：进阶 ｜ 更新时间：2026-12-31
 >
 > **最核心的一点**：写 Skill 的关键三点——描述清楚什么时候用、步骤具体到命令、把踩坑经验记下来；先让它能跑通，再慢慢完善。
 
@@ -784,7 +803,7 @@ GitHub 搜 "ai agent skill"、"claude code rules"、"codex agents.md"；Reddit�
 
 ### 第 13 章 完整示例与文件组织
 
-> 难度：进阶 ｜ 更新时间：2026-08-14
+> 难度：进阶 ｜ 更新时间：2026-12-31
 >
 > **先定个调**：一个完整 Skill = 一个文件夹 + 一个 SKILL.md（≤500 行），长资料拆进 references/；写好 description 让 AI 自动判断何时调用。
 
@@ -811,11 +830,11 @@ description: "整理下载文件夹。当用户说'整理下载'、'清理下载
 ## 具体步骤
 1. 扫描下载文件夹里所有文件
 2. 按文件类型分类：
-- 图片（.jpg .png .gif .webp）→ 移到 ~/Downloads/图片/
-- 文档（.pdf .doc .docx .txt）→ 移到 ~/Downloads/文档/
-- 视频（.mp4 .mkv .avi）→ 移到 ~/Downloads/视频/
-- 压缩包（.zip .rar .7z）→ 移到 ~/Downloads/压缩包/
-- 其他类型 → 保持不动
+ - 图片（.jpg .png .gif .webp）→ 移到 ~/Downloads/图片/
+ - 文档（.pdf .doc .docx .txt）→ 移到 ~/Downloads/文档/
+ - 视频（.mp4 .mkv .avi）→ 移到 ~/Downloads/视频/
+ - 压缩包（.zip .rar .7z）→ 移到 ~/Downloads/压缩包/
+ - 其他类型 → 保持不动
 3. 如果目标文件夹不存在，先创建
 4. 如果目标位置已有同名文件，在文件名后加日期后缀
 5. 输出整理报告
@@ -832,14 +851,14 @@ description: "整理下载文件夹。当用户说'整理下载'、'清理下载
 
 ```
 skills/
-organize-downloads/
-SKILL.md # ← 主文件，必须有
-running-tests/
-SKILL.md
-references/ # ← 补充资料（可选）
-pytest-cheatsheet.md
-scripts/ # ← 可选脚本
-assets/ # ← 可选模板/资源
+ organize-downloads/
+ SKILL.md # ← 主文件，必须有
+ running-tests/
+ SKILL.md
+ references/ # ← 补充资料（可选）
+ pytest-cheatsheet.md
+ scripts/ # ← 可选脚本
+ assets/ # ← 可选模板/资源
 ```
 
 - 每个 Skill 一个文件夹，文件夹名 = Skill 名；SKILL.md 放核心内容（建议 ≤500 行）；
@@ -864,15 +883,16 @@ assets/ # ← 可选模板/资源
 
 ---
 
-## 第四篇 开发流程与标准工作流
 
 > **小白提示**：本篇讲"软件公司里怎么协作干活"，纯新手可先跳过，等你开始接活或入职时再读；但第 19 章的提示词模板库值得现在收藏。
 
 > 写给刚入行的新人。这不是标准答案，只是大多数项目的默认套路。实际情况可能更乱，做好心理准备——本篇章既讲"理想流程"，也讲"现实套路"，还附一套可直接复制给智能体用的提示词模板库。
 
+## 第四篇 开发流程与标准工作流
+
 ### 第 14 章 需求与方案
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
 > **一句话概括**：需求大多来自"老板拍脑袋、产品抄竞品、用户骂娘"；开发的两件保命事——评审会上问清异常流程，估时间永远留 buffer。
 
@@ -917,7 +937,7 @@ assets/ # ← 可选模板/资源
 
 ### 第 15 章 开发、联调与 Code Review
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
 > **浓缩成一句**：编码期四件事——别裸奔、日志记清、异常别吞、密钥别硬编码；Git 用不好轻则丢代码重则搞崩主分支；联调先对文档，CR 先自己 diff 一遍。
 
@@ -971,7 +991,7 @@ chore: 配置、构建相关改动
 
 ### 第 16 章 测试与上线
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
 > **掏心窝说一句**：QA 是你这期间的"敌人"，也是帮你挡子弹的人；上线前必过 checklist、必想好回滚方案；上线后至少观察 30–60 分钟。
 
@@ -1017,7 +1037,7 @@ chore: 配置、构建相关改动
 
 ### 第 17 章 救火与复盘
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
 > **开门见山**：线上问题处理顺序永远是"先止血，再看病"——能回滚就回滚，日志是你的命根子。
 
@@ -1065,7 +1085,7 @@ chore: 配置、构建相关改动
 
 ### 第 18 章 智能体开发六步法（企业级）
 
-> 难度：进阶 ｜ 更新时间：2026-08-14
+> 难度：进阶 ｜ 更新时间：2026-12-31
 >
 > **核心就在这**：智能体不是"写个 Prompt 调个接口"就完事——它必须靠"评测 + 日志 + 监控"三位一体约束；上线前：评测集通过率 ≥ 90%、核心场景零阻塞、安全过滤生效。
 
@@ -1082,9 +1102,9 @@ chore: 配置、构建相关改动
 
 > **骨子里的道理**：传统代码靠测试兜底，智能体靠"评测集 + 日志 + 监控"三件套兜底——不确定性越高，流程越要死板。
 
-### 第 19 章 标准工作流与提示词模板库 
+### 第 19 章 标准工作流与提示词模板库
 
-> 难度：进阶 ｜ 更新时间：2026-08-14
+> 难度：进阶 ｜ 更新时间：2026-12-31
 >
 > **先说结论**：标准工作流 = 需求拆解 → 计划 → 小步实现 → 测试 → 审查 → 提交复盘；好 Prompt 有四个要素——目标、上下文、输出格式、边界条件；本模板库可直接复制使用。
 
@@ -1252,13 +1272,14 @@ chore: 配置、构建相关改动
 
 ---
 
-## 第五篇 变现指南
 
 > 适用对象：无技术背景的普通人、上班族、宝妈、学生、自由职业者。核心提醒：**AI 不会让你自动赚钱，但它能让"你一个人"干出"原来需要一个团队"的产出。**
 
+## 第五篇 变现指南
+
 ### 第 20 章 变现核心逻辑
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
 > **大白话讲**：AI 变现三种层级——卖时间（接单）、卖成果（产品）、卖系统（资产）；判断值不值得做的标准只有一个：你的时薪。
 
@@ -1293,7 +1314,7 @@ AI 的价值 = （原人工耗时 - 现 AI 耗时）× 你的时薪
 
 ### 第 21 章 14 条变现路径
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
 > **本质就一句**：写作/设计/自媒体门槛最低，数字人代运营是 2026 最火方向，自动化工作流代搭建是黄金赛道——所有路径的共同心法都是"AI 初稿 + 人工把关"。
 
@@ -1388,7 +1409,7 @@ AI 的价值 = （原人工耗时 - 现 AI 耗时）× 你的时薪
 
 ### 第 22 章 起步路线图与避坑
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
 > **核心就一点**：五阶段路线——选赛道 → 免费获客攒案例 → 提价转私域 → 矩阵复制 → 资产化；五大陷阱第一条就是"日入过万"神话。
 
@@ -1436,13 +1457,14 @@ AI 的价值 = （原人工耗时 - 现 AI 耗时）× 你的时薪
 
 ---
 
-## 第六篇 安全与合规
 
 > 这一篇能让你少走弯路、少亏钱、少踩法律红线。新手请务必读完。
 
+## 第六篇 安全与合规
+
 ### 第 23 章 权限与安全铁律
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
 > **说穿了就是**：使用智能体的五条铁律——当实习生不当神、权限最小化、先备份、人工验收、敏感信息别喂给它；检查 Skill 恶意代码有五个标准动作。
 
@@ -1464,7 +1486,7 @@ AI 的价值 = （原人工耗时 - 现 AI 耗时）× 你的时薪
 
 #### 关于"后门"与破解版工具
 
-- 原教程提醒：**Claude Code 2.1.91–2.1.196 被社区报告存在后门风险**——只从官方渠道安装、保持最新版本（`npm update -g @anthropic-ai/claude-code`）；
+- 原教程提醒：**Claude Code 2.1.91–2.1.196 被社区报告存在后门风险**——只从官方渠道安装并保持最新（Claude Code 官方已弃用 npm 安装，请使用官方原生安装脚本或执行 `claude update` 升级）；
 - 一切"破解版""魔改版""带梯子版"安装包都有植入风险，别图省事；
 - "绕封锁安装""接码注册"涉及账号服务条款和所在地法律法规，**本教程仅作信息说明，不推荐、不教学**，请使用官方支持的正规渠道。
 
@@ -1494,7 +1516,7 @@ AI 的价值 = （原人工耗时 - 现 AI 耗时）× 你的时薪
 
 ### 第 24 章 法律红线与合规速查
 
-> 难度：入门 ｜ 更新时间：2026-08-14
+> 难度：入门 ｜ 更新时间：2026-12-31
 >
 > **一句话讲明白**：医疗、法律、金融、教育四个领域都有硬红线；变现路上"仅供参考"四个字是你的免责护身符。
 
@@ -1514,84 +1536,92 @@ AI 的价值 = （原人工耗时 - 现 AI 耗时）× 你的时薪
 
 ## 附录 A：命令速查总表
 
-### Claude Code
+### Claude Code（官方原生安装，npm 已弃用）
 
-```
-npm install -g @anthropic-ai/claude-code # 安装
-claude / claude -c # 启动 / 恢复上次会话
+```bash
+# Windows PowerShell 安装
+irm https://claude.ai/install.ps1 | iex
+# macOS / Linux / WSL 安装
+curl -fsSL https://claude.ai/install.sh | bash
+
+claude / claude -c / claude update   # 启动 / 恢复上次会话 / 升级
 /compact /clear /memory /init /hooks /rewind /tasks
-Ctrl+B 后台 Ctrl+T 任务面板 Alt+V 粘贴图片 Shift+Tab 切模式
+# 快捷键：Ctrl+B 后台 | Ctrl+T 任务面板 | Alt+V 粘贴图片 | Shift+Tab 切模式
 ```
 
-### Codex
+### Codex（CLI v0.180+）
 
-```
-npm install -g @openai/codex # 安装 CLI
-codex / codex login / codex doctor # 启动 / 登录 / 诊断
-codex exec "任务" # 一次性执行
-codex resume --last / codex archive # 恢复 / 归档
-codex mcp add 名称 -- 启动命令 # 添加 MCP
+```bash
+npm install -g @openai/codex         # 安装或升级 CLI
+codex / codex login / codex doctor   # 启动 / 登录 / 诊断
+codex exec "任务" --effort medium    # 一次性执行并指定推理强度
+codex review --effort high           # 自动代码审查
+codex resume --last / codex archive  # 恢复 / 归档
+codex mcp list                       # 查看 MCP 工具
 /diff /plan /model /permissions /init /compact /review /quit
 ```
 
-### Hermes
+### Hermes（v1.1.2+）
 
-```
-irm https://hermes-agent.nousresearch.com/install.ps1 | iex # 安装
-hermes model # 配置模型
-hermes skills browse # 浏览 Skill 市场
-```
-
-### Ollama
-
-```
-ollama run llama3 / ollama pull mistral / ollama list / ollama rm llama3
-ollama show --modelfile llama3 / ollama ps / ollama serve
-# 本地接入：http://localhost:11434
+```powershell
+irm https://hermes-agent.nousresearch.com/install.ps1 | iex  # CLI 安装（桌面版见官网）
+hermes model           # 配置模型
+hermes update          # 升级版本
+hermes skills browse   # 浏览 Skill 市场
 ```
 
-### 国产工具
+### Ollama（v0.40+）
 
-```
-npm install -g @deveco/deveco-code # 华为 Deveco Code
-deveco # 启动
-```
-
-### 环境验证
-
-```
-git --version # Git 安装验证
-node -v && npm -v # Node 安装验证
-python --version # Python 安装验证
+```bash
+ollama run llama3.2 / ollama pull qwen2.5:7b / ollama list / ollama rm llama3.2
+ollama show llama3.2 / ollama ps / ollama serve
+# 本地接入：http://localhost:11434（OpenAI 兼容：http://localhost:11434/v1）
 ```
 
-## 附录 B：工具与资源链接汇总（2026-08 更新）
+### 国产与开源工具
+
+```bash
+npm install -g @qwen-code/qwen-code && qwen    # 阿里 Qwen Code（开源免费）
+npm install -g @deveco/deveco-code && deveco   # 华为 Deveco Code
+```
+
+### 环境验证（装完务必开新窗口运行）
+
+```bash
+git --version          # Git 安装验证
+node -v && npm -v      # Node.js 安装验证
+python --version       # Python 安装验证
+```
+
+## 附录 B：工具与资源链接汇总（2026-12 更新）
 
 ### API / 模型平台
 
 | 名称 | 地址 |
 |------|------|
-| DeepSeek | https://platform.deepseek.com/ |
+| DeepSeek（V4.1-Flash / V4-Pro） | https://platform.deepseek.com/ |
+| 智谱 GLM（GLM-5.4 / 免费 GLM-4.7-Flash） | https://open.bigmodel.cn/ |
+| 小米 MiMo（V2.6 系列，V2.5 已下线） | https://platform.xiaomimimo.com/console/balance |
 | 豆包（火山方舟） | https://www.volcengine.com/product/ark |
-| 小米 MiMo | https://platform.xiaomimimo.com/console/balance |
-| 智谱 GLM | https://open.bigmodel.cn/ |
-| 月之暗面 Kimi | https://platform.moonshot.cn/ |
-| NVIDIA Build（免费额度） | https://build.nvidia.com/settings/api-keys |
-| Agnes AI（免费额度） | https://agnes-ai.com/ |
+| 月之暗面 Kimi（K3.1 Pro / K3） | https://platform.moonshot.cn/ |
+| MiniMax（M3 / M3.1-Flash） | https://platform.minimaxi.com/ |
+| NVIDIA Build（免费体验额度） | https://build.nvidia.com/settings/api-keys |
 
 ### 智能体工具
 
 | 名称 | 地址 |
 |------|------|
-| Claude Code | https://code.claude.com/ |
-| Codex | https://chatgpt.com/codex |
-| Hermes | https://hermes-agent.nousresearch.com/ |
+| Claude Code（原生安装 & 桌面版） | https://code.claude.com/ |
+| Codex（ChatGPT 桌面版 / CLI / Web） | https://chatgpt.com/codex |
+| Hermes Desktop（官方桌面正式版） | https://hermes-agent.nousresearch.com/desktop |
+| Qwen Code（阿里开源免费） | https://github.com/QwenLM/qwen-code |
+| TRAE（字节，TraeWork + TraeCode 合并） | https://www.trae.cn/ |
 | ZCode（智谱） | https://zcode.z.ai/cn |
 | CodeArts（华为云） | https://codearts.huaweicloud.com/ |
 | CC Switch | https://github.com/farion1231/cc-switch/releases |
 | Codex++（第三方接入，谨慎） | https://github.com/BigPizzaV3/CodexPlusPlus/releases |
 | VS Code | https://code.visualstudio.com/ |
-| Ollama | https://ollama.com/ |
+| Ollama（本地模型运行） | https://ollama.com/ |
 
 ### 环境依赖
 
@@ -1601,11 +1631,12 @@ python --version # Python 安装验证
 | Node.js | https://nodejs.org/zh-cn/download/ |
 | Python | https://www.python.org/downloads/windows/ |
 
-### Skill 生态
+### Skill 生态与开放标准
 
 | 名称 | 地址 |
 |------|------|
-| Agent Skills 规范 | https://agentskills.io/specification |
+| Agent Skills 规范（AAIF 托管） | https://agentskills.io/specification |
+| AAIF（Agentic AI Foundation） | https://aaif.io/ |
 | Hermes 命令文档 | https://hermesagent.org.cn/docs/reference/cli-commands |
 | Superpowers / baoyu-skills / Agent-Reach / find-skills | 见第 10 章表格 |
 
@@ -1616,10 +1647,10 @@ python --version # Python 安装验证
 | Agent 搭建 | Coze（coze.cn）、Dify、FastGPT、n8n、Make、Zapier |
 | 数字人 | HeyGen、D-ID、硅基智能、小冰；配音 ElevenLabs、魔音工坊 |
 | 设计 | Canva（canva.cn）、稿定设计、创客贴、Uiverse.io（前端动效组件库） |
-| 视频 | 剪映、CapCut；白嫖视频制作 chatopens.com/Web/List.html |
+| 视频 | 剪映、CapCut |
 | 分发 | 蚁小二、易撰 |
 
-**AI 漫剧及视频开源工具（原教程收录）：**
+**AI 漫剧及视频开源工具：**
 
 1. Pixelle-Video（AI 全自动短视频引擎）：https://github.com/AIDC-AI/Pixelle-Video
 2. Waoowaoo：https://github.com/waooAI/waoowaoo
@@ -1627,48 +1658,53 @@ python --version # Python 安装验证
 4. Toonflow：https://github.com/HBAI-Ltd/Toonflow-app
 5. ComfyUI（本地部署，中高配置）：https://comfy.org/zh-CN/
 
-> 使用 Skill 时最好跟上 Skill 名称，不然相似的 Skill 会"打架"。随时可以让智能体列一份 Skill 介绍清单。
+> 使用 Skill 时最好跟上 Skill 名称，不然相似的 Skill 会"打架"。随时可以让智能体列一份当前已装 Skill 清单。
 
 ### 公益推荐
 
 - 帮助走失人员回家：https://www.xunqinw.cn
 
-
 ## 附录 C：常见报错速查表
 
-安装和使用智能体时最常见的报错，按 Ctrl+F 搜关键词。
+安装和使用智能体时最常见的报错，按 `Ctrl+F` 搜关键词即可。
 
 | 报错关键词 | 原因 | 解决方法 |
 |---|---|---|
-| command not found / 不是内部命令 | 软件没装好或 PATH 没配 | 重装该软件，装完**关掉旧终端、开新窗口**再试 |
-| 禁止运行脚本 / Execution Policy | Windows PowerShell 默认禁止脚本 | 管理员开 PowerShell，输入 `Set-ExecutionPolicy RemoteSigned`，输 Y |
-| npm ERR / EACCES / permission denied | 权限不够 | 管理员身份开终端再装；或用 `npm config set prefix` 改到用户目录 |
-| Authentication failed / 401 | API KEY 错了或过期 | 回平台重新复制 Key，检查多余空格；确认 Key 没写在引号里 |
-| Rate limit / 429 | 调用太频繁，触发限速 | 等 1 分钟再试；免费额度用完需充值或换平台 |
-| Connection refused / ECONNREFUSED | 本地服务没启动 | 检查 Ollama 等本地服务是否在运行（`ollama ps`） |
-| base_url 错误 / model not found | Base URL 格式错或模型名写错 | Base URL 结尾必须是 `/v1`；模型名去平台文档复制，别手打 |
-| token 不足 / context too long | 对话太长超出上下文窗口 | 输入 `/compact` 压缩对话；或开新会话 |
-| Python / pip 不是内部命令 | Python 安装时没勾 Add to PATH | 重装 Python，勾选 **Add Python to PATH**；或手动加 PATH |
+| `command not found` / 不是内部命令 | 软件没装好，或装完没开新窗口 | 确认已安装，**关掉旧终端、重开新窗口**再试；还不行重启电脑 |
+| 禁止运行脚本 / Execution Policy | Windows PowerShell 默认禁止脚本 | 右键"以管理员身份"开 PowerShell，输入 `Set-ExecutionPolicy RemoteSigned`，输 Y |
+| `npm ERR` / `EACCES` / `permission denied` | 权限不足 | 管理员身份开终端再装；Claude Code 请改用官方原生脚本，不再用 npm |
+| `Authentication failed` / `401` | API KEY 错了、过期或欠费 | 回平台重新复制 Key，检查前后是否多空格；确认账户有余额 |
+| `model not found` / `model retired` | 模型名写错，或旧模型已下线 | 2026 下半年多款旧名已退役（如 `deepseek-chat`、`mimo-v2.5-pro`、`kimi-k2.6`），去官网文档复制最新模型 ID |
+| `Rate limit` / `429` | 请求太频繁或免费额度用尽 | 等 1 分钟再试；免费额度用完可换模型或少量充值 |
+| `Connection refused` / `ECONNREFUSED` | 本地服务没启动 | 检查 Ollama 是否在运行（`ollama ps`） |
+| `base_url` 错误 / `404` | Base URL 格式不对 | 核对官网文档（通常以 `/v1` 结尾，DeepSeek OpenAI 格式为 `https://api.deepseek.com`） |
+| `token 不足` / `context too long` | 单次对话太长超出上下文 | 输入 `/compact` 压缩对话，或 `/clear` 开新会话 |
+| Python / pip 不是内部命令 | 安装 Python 时漏勾 Add to PATH | 卸载重装 Python，第一步务必勾选 **Add Python to PATH** |
 
-> 90% 的安装问题都能解决：把**完整报错信息**复制粘贴给智能体，问它"我是新手，请用大白话解释这个报错并告诉我怎么解决"。
+> 90% 的安装问题都能这样解决：把**完整报错信息**复制粘贴给智能体，问它："我是新手，请用大白话解释这个报错并告诉我怎么解决。"
 
 ## 附录 D：各平台费用与模型速查表
 
-2026 年 8 月各平台免费额度和大致价格，仅供参考，以官网最新公告为准。
+2026 年 12 月各平台主流模型官方 API 公开价格（每百万 token），仅供参考，最新活动与免费额度请以各平台官网为准。
 
-| 平台 | 免费额度 | 大致价格（每百万 token） | 推荐场景 |
-|---|---|---|---|
-| DeepSeek | 注册送余额 | 输入 ¥1 / 输出 ¥2 | 日常代码、写作（性价比最高） |
-| 豆包（火山方舟） | 新用户送 50 万 token | 输入 ¥0.8 / 输出 ¥2 | 中文写作、对话 |
-| 智谱 GLM | 新用户送额度 | 输入 ¥1 / 输出 ¥1 | 代码、通用任务 |
-| 小米 MiMo | 注册送额度 | 免费期内 ¥0 | 尝鲜、测试 |
-| 月之暗面 Kimi | 注册送额度 | 输入 ¥12 / 输出 ¥12 | 长文档分析（200 万字上下文） |
-| NVIDIA Build | 每月 1000 次调用 | 免费额度内 ¥0 | 免费体验海外模型 |
-| Ollama（本地） | 完全免费 | ¥0（吃硬件电费） | 隐私优先、离线使用 |
-| Claude（Anthropic） | 无免费额度 | 输入 $3 / 输出 $15 | 代码质量最佳、复杂推理 |
-| OpenAI GPT-4o | 无免费额度 | 输入 $2.5 / 输出 $10 | 通用、多模态（看图） |
+| 平台与代表模型 | 上下文 | 输入价（未命中缓存） | 缓存命中输入 | 输出价 | 推荐场景 |
+|---|---|---|---|---|---|
+| **智谱 GLM-4.7-Flash** | 20 万 | **免费** | **免费** | **免费** | 零成本练手、轻量问答 |
+| **智谱 GLM-5.3-Flash** | 100 万 | ¥0.8 | ¥0.23 | ¥2.8 | 超低价日常写作与脚本 |
+| **智谱 GLM-5.4**（旗舰） | 100 万 | ¥8.0 | ¥2.0 | ¥28.0 | 复杂代码、多模态任务 |
+| **DeepSeek V4.1-Flash**（`deepseek-flash`） | 100 万 | 高峰 $0.30 / 空闲 $0.15 | $0.006 / $0.003 | $1.20 / $0.60 | 日常代码与高频对话，缓存极省 |
+| **DeepSeek V4-Pro**（`deepseek-v4-pro`） | 100 万 | 高峰 $1.32 / 空闲 $0.66 | $0.044 / $0.022 | $3.96 / $1.98 | 复杂编程与深度推理 |
+| **小米 MiMo-V2.6-Flash** | — | ¥1.0 | ¥0.02 | ¥2.0 | 低价日常任务（V2.5 已下线） |
+| **小米 MiMo-V2.6-Pro** | — | ¥3.0 | ¥0.025 | ¥6.0 | 编程与通用主力，缓存命中省 99% |
+| **MiniMax-M3.1-Flash / M3** | 100 万 | ¥1.0 / ¥2.1 | ¥0.10 / ¥0.42 | ¥4.0 / ¥8.4 | 国产性价比黑马 |
+| **Kimi K3.1 Pro** | 100 万 | ¥13.0 | ¥1.3 | ¥68.0 | 超长文档分析与中文创作 |
+| **Claude Sonnet 5.6** | 100 万 | $2.00 | 低至 1 折 | $10.00 | 日常编程与文档评审主力 |
+| **Claude Opus 5.6** | 100 万 | $4.00 | $0.20 | $20.00 | 高难度架构、复杂编码 |
+| **OpenAI GPT-6.3 Astra** | 105 万 | $8.00 | $0.40 | $40.00 | Codex 默认旗舰、复杂工程 |
+| **Ollama（本地运行）** | 视硬件 | **¥0（完全免费）** | — | **¥0** | 隐私优先、离线使用（另有云端付费套餐可选） |
 
-> **小白算账**：写一个网页大概花 2000–5000 token，按 DeepSeek 算大约 ¥0.01–0.02，几乎等于免费。真正费钱的是长文档分析和大量批量任务——先从小任务开始，不用担心费用。
+> **小白算账（为什么"缓存命中"这么重要？）**：编程智能体每说一句话，都会把项目里的背景文件重新发一遍给模型。有了 **Prompt Cache（提示词缓存）**，重复发的内容只按原价的 1%–25% 收费。写一个小网页通常只花 ¥0.01–0.05，新手完全不用怕"用一次就破产"——先用免费或 Flash 档练手即可。
+
 ## 附录 E：小白术语表
 
 > 读到看不懂的词，按 Ctrl+F 搜这张表。
@@ -1701,11 +1737,14 @@ python --version # Python 安装验证
 | PR / 合并请求 | 把改动提交给人审查的"作业审批单" |
 | Commit | 给当前代码"拍快照"，随时可以回滚 |
 | 环境变量 | 系统的"密码保险箱"，Key 放这里，别写进代码 |
+| Prompt Cache（提示词缓存） | 把重复发给 AI 的背景资料存起来，下次直接复用，能省 70%–99% 费用 |
+| A2A | Agent-to-Agent 协议，让多个智能体互相沟通、分工合作的通用语言 |
+| BYOK | Bring Your Own Key，自带 API Key——自己填平台密钥，不花工具方积分 |
+| Subagent（子智能体） | 主智能体派出去干专项活的"小助手"，可并行处理多个子任务 |
 
 ---
 
 ## 结语
-
 
 三句话送给你：
 

@@ -10,7 +10,8 @@
     "start:sync-api": "node server/sync-api.mjs",
     "preview": "vite preview --host",
     "check": "tsc --noEmit",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "pdf": "node scripts/generate-pdfs.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",

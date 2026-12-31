@@ -83,7 +83,8 @@ server/
   sync-api.mjs            Render 同步 API
   sql/                    SQLPub 初始化脚本
 source/
-  agent-xiaohuangshu.md   教程原稿
+  agent-xiaohuangshu.md     中文教程原稿
+  agent-xiaohuangshu.en.md  英文教程原稿（English edition）
 scripts/
   prepare-github-pages.mjs  Pages 规范 URL、robots 与 sitemap 生成
 ```
@@ -100,6 +101,14 @@ pnpm run build:pages
 ```
 
 `pnpm run dev` 启动本地阅读站；`pnpm run check` 执行 TypeScript 检查；`pnpm run build:pages` 会生成兼容 GitHub Pages 项目子路径的生产产物，并同步生成 `robots.txt`、`sitemap.xml` 与规范 URL。
+
+每次更新教程正文并同步网站内置数据后，可运行以下命令，从仓库内置内容重新生成根目录的中文 [完整 PDF](./Agent小黄书PDF.pdf) 与英文 [English PDF](./Agent-Yellow-Book-PDF.pdf)：
+
+```bash
+pnpm run pdf
+```
+
+该命令会自动构建并启动仅使用仓库内置内容的本地站点，通过网站的整本导出功能生成两种语言的 PDF。需要安装 Playwright Chromium（`pnpm exec playwright install chromium`），或使用系统中的 Chromium / Google Chrome；也可通过 `PDF_BROWSER_PATH` 指定浏览器。生成中文 PDF 需要系统安装中文字体。
 
 若需要本地运行云端同步 API，请先配置数据库环境变量，再执行：
 
