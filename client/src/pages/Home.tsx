@@ -401,7 +401,7 @@ export default function Home() {
     if (!(await persistContent(restored))) return;
     persistSelectedId(restored[0]?.id ?? "");
     setQuery("");
-    toast.success("已恢复基础教程 V0.4.2。\n");
+    toast.success("已恢复基础教程 V0.4.3。\n");
   };
 
   const exportPdf = async () => {
@@ -431,7 +431,7 @@ export default function Home() {
     const exportMarkup = isEn
       ? `
       <section class="pdf-cover">
-        <p>AGENT YELLOW BOOK · V0.4.2</p>
+        <p>AGENT YELLOW BOOK · V0.4.3</p>
         <h1>Agent Yellow Book</h1>
         <h2>From Zero to Shippable AI Agents</h2>
         <div><span>Complete Guide Export</span><span>${exportContent.length} Units</span></div>
@@ -440,7 +440,7 @@ export default function Home() {
       <main>${chapters}</main>`
       : `
       <section class="pdf-cover">
-        <p>AGENT小黄书 · V0.4.2</p>
+        <p>AGENT小黄书 · V0.4.3</p>
         <h1>Agent小黄书</h1>
         <h2>从零基础到可交付的能力</h2>
         <div><span>完整教程导出</span><span>${exportContent.length} 个内容单元</span></div>
@@ -621,7 +621,7 @@ export default function Home() {
               <a href="#top" className="brand-lockup masthead flex items-center gap-2 lg:hidden" aria-label="返回页面顶部">
                 <span className="brand-mark h-8 w-8"><img src={staticAssetUrl("agent-book-mark.webp")} alt="" /></span><span className="brand-name text-[1.05rem]">Agent小黄书</span>
               </a>
-              <div className="hidden items-center gap-2 text-xs font-medium tracking-[0.12em] text-[#20201d]/52 md:flex"><span className="h-2 w-2 rounded-full bg-[#e94e1b]" /> {isEn ? "Updated Edition V0.4.2" : "持续更新 V0.4.2"}</div>
+              <div className="hidden items-center gap-2 text-xs font-medium tracking-[0.12em] text-[#20201d]/52 md:flex"><span className="h-2 w-2 rounded-full bg-[#e94e1b]" /> {isEn ? "Updated Edition V0.4.3" : "持续更新 V0.4.3"}</div>
               <div className="ml-auto flex items-center gap-2">
                 <div className="inline-flex items-center rounded-full border border-[#20201d]/18 bg-[#ebe5d8]/80 p-0.5 text-xs font-semibold" role="group" aria-label="Language switch">
                   <button type="button" onClick={() => switchLanguage("zh")} aria-pressed={!isEn} data-lang-switch="zh" className={`rounded-full px-2.5 py-1 transition ${!isEn ? "bg-[#20201d] text-[#f4f0e7]" : "text-[#20201d]/68 hover:text-[#20201d]"}`}>中文</button>

@@ -1,4 +1,4 @@
-/** Agent小黄书教程正文数据（V0.4.2）。 */
+/** Agent小黄书教程正文数据（V0.4.3）。 */
 
 export type TutorialSection = {
   id: string;
@@ -13,10 +13,10 @@ export const tutorialSections: TutorialSection[] = [
   {
     "id": "book-introduction",
     "number": "00",
-    "title": "Agent小黄书：从零基础到变现的全链路指南（V0.4.2）",
+    "title": "Agent小黄书：从零基础到变现的全链路指南（V0.4.3）",
     "kind": "introduction",
     "part": "前言与准备",
-    "markdown": "> **版本说明：V0.4.2（2027-01-01 更新）**\n> 本书是一本写给普通人、职场人与独立创作者的 **AI 智能体（AI Agent）实战手册**。你不一定要会写代码，但只要能把需求说清楚、会复制粘贴指令、愿意按步骤验收结果，就能用 2026 年底最新的 AI 工具把想法变成真正能用的网页、自动化工具或可交付项目。\n\n### V0.4 相比旧版做了哪些大升级？\n\n1. **全面引入 2026 年底前沿智能体工作法（第三篇）**：不再停留在“一问一答写代码”，而是用大白话讲透 **上下文工程（Context Engineering）**、**规格驱动开发（Spec-Driven）**、**子智能体（Subagents）与云端后台任务**、**浏览器自动化接管**、**自动验收闭环**与 **Prompt Caching 缓存降本**。\n2. **全新加入《主流应用操作指南：从 0 到 1 完成一个项目》（第五篇）**：手把手拆解 **3 套零基础可照抄跑通的完整项目**：\n   - **国内免魔法路线**：用 **TRAE 中国版**从 0 做出并上线一个“个人习惯打卡与记账网页”；\n   - **海外前沿 CLI 路线**：用 **Claude Code / OpenAI Codex** 按规格驱动流程交付并发布多页面工具站；\n   - **零代码不碰终端路线**：用 **Lovable / v0 / 扣子（Coze）** 不写一行代码做出可分享的 AI 微应用。\n3. **彻底重写《2026 变现指南》（第七篇）**：删除过时口号，全部换成 2026 年中国大陆与海外真实可落地的 8 条路径、90 天从 0 到第一笔收入行动表、真实平台抽成与防骗红线，以及 2026 年中国短视频/图文 AI 内容强制标识新规。\n4. **全书价格、模型与工具均核对至 2026 年 12 月官方页面**：删掉已停更或更名的旧工具踩坑步骤，标注清楚哪些免费、哪些按量计费、哪些免魔法可用。"
+    "markdown": "> **版本说明：V0.4.3（2027-01-02 更新）**\n> 本书是一本写给普通人、职场人与独立创作者的 **AI 智能体（AI Agent）实战手册**。你不一定要会写代码，但只要能把需求说清楚、会复制粘贴指令、愿意按步骤验收结果，就能用 2026 年底最新的 AI 工具把想法变成真正能用的网页、自动化工具或可交付项目。\n\n### V0.4 相比旧版做了哪些大升级？\n\n1. **全面引入 2026 年底前沿智能体工作法（第三篇）**：不再停留在“一问一答写代码”，而是用大白话讲透 **上下文工程（Context Engineering）**、**规格驱动开发（Spec-Driven）**、**子智能体（Subagents）与云端后台任务**、**浏览器自动化接管**、**自动验收闭环**与 **Prompt Caching 缓存降本**。\n2. **全新加入《主流应用操作指南：从 0 到 1 完成一个项目》（第五篇）**：手把手拆解 **3 套零基础可照抄跑通的完整项目**：\n   - **国内免魔法路线**：用 **TRAE 中国版**从 0 做出并上线一个“个人习惯打卡与记账网页”；\n   - **海外前沿 CLI 路线**：用 **Claude Code / OpenAI Codex** 按规格驱动流程交付并发布多页面工具站；\n   - **零代码不碰终端路线**：用 **Lovable / v0 / 扣子（Coze）** 不写一行代码做出可分享的 AI 微应用。\n3. **彻底重写《2026 变现指南》（第七篇）**：删除过时口号，全部换成 2026 年中国大陆与海外真实可落地的 8 条路径、90 天从 0 到第一笔收入行动表、真实平台抽成与防骗红线，以及 2026 年中国短视频/图文 AI 内容强制标识新规。\n4. **全书价格、模型与工具均核对至 2026 年 12 月官方页面**：删掉已停更或更名的旧工具踩坑步骤，标注清楚哪些免费、哪些按量计费、哪些免魔法可用。"
   },
   {
     "id": "section-8",
@@ -88,7 +88,7 @@ export const tutorialSections: TutorialSection[] = [
     "title": "第 7 章 免魔法国产工具与本地部署（TRAE / Qwen Code / Hermes / Ollama）",
     "kind": "chapter",
     "part": "第二篇 安装与配置",
-    "markdown": "如果你不想折腾海外网络和外币信用卡，2026 年底国内直连的智能体工具已经非常成熟，足以完成 90% 的个人与商业项目。\n\n---\n\n### 一、TRAE 中国版（字节跳动，新手免魔法第一推荐）\n\n- **官网**：`https://www.trae.cn`（海外用户对应 `trae.ai`）\n- **官方免费与会员方案（核对 `trae.cn/pricing`）**：\n  - **免费版 Free（¥0）**：**每月 500 积分**，所有功能可用，支持 **2 个云端任务同时执行**，内置 Seed-2.1-Turbo / Seed-Code（5 折）与 DeepSeek-V4.1-Flash / V4-Pro（闲时 5 折）。\n  - **会员 Lite**：¥49/月（首月 ¥39），2,000 积分/月 + 签到多得 3,000 积分。\n  - **会员 Pro**：¥99/月（首月 ¥69），4,000 积分/月 + 签到 3,000 积分，支持 **10 个云端任务并发**。\n- **为什么推荐给普通人**：中文界面、自带完整代码编辑器和实时预览，支持把“从需求拆解到写代码再到云端执行”全打包在一个窗口里完成（**第 13 章有完整手把手从 0 到 1 实战**）。\n\n---\n\n### 二、Qwen Code（阿里开源终端智能体）\n\n- **官方仓库**：`https://github.com/QwenLM/qwen-code`\n- **安装方式**：\n  ```bash\n  npm install -g @qwen-code/qwen-code\n  qwen --version\n  ```\n- **2026 年底配置避坑**：早期教程提到的旧免费 OAuth 登录通道已由官方停用（见 GitHub Issue #17505），现在请直接去**阿里云百炼（DashScope）**或 **DeepSeek 开放平台**申请 API Key，按 OpenAI 兼容模式填入 `OPENAI_API_KEY` 和 `OPENAI_BASE_URL` 即可畅通使用。\n\n---\n\n### 三、Hermes Agent（多平台开源智能体框架）\n\n- 适合想把智能体接入日常聊天工具、支持跨模型自由切换和长期定时任务的用户（已发布桌面稳定版）。可通过官方安装脚本部署，并自由挂载 DeepSeek、Qwen 或海外模型 API。\n\n---\n\n### 四、Ollama 本地部署（零 API 费用 + 100% 数据不出电脑）\n\n如果你要处理**公司机密文档、财务表格或隐私日记**，不想把任何数据发到云端服务器，就用 **Ollama**：\n\n1. 去官网 `https://ollama.com` 下载对应系统安装包（支持 Windows / macOS / Linux）。\n2. 打开终端，根据你电脑的内存（或显存）拉取一个本地模型：\n   - **8GB–16GB 内存电脑**：`ollama run qwen3:8b` 或 `ollama run deepseek-r1:8b`\n   - **32GB+ 内存（如 Mac 统一内存）**：`ollama run qwen3:32b`\n3. **常用 3 条命令**：\n   - `ollama list`：查看已下载的模型\n   - `ollama ps`：查看当前正在后台运行的模型\n   - `ollama rm 模型名`：删掉不用的模型释放硬盘空间\n4. **本地与云端按需切换**：本地跑模型**永远免费**；如果偶尔遇到本机显卡带不动的大任务，Ollama 官方也提供按 token 计费的云端算力套餐供按需升级。"
+    "markdown": "如果你不想折腾海外网络和外币信用卡，2026 年底国内直连的智能体工具已经非常成熟，足以完成 90% 的个人与商业项目。\n\n---\n\n### 一、TRAE 中国版（字节跳动，新手免魔法第一推荐）\n\n- **官网**：`https://www.trae.cn`（海外用户对应 `trae.ai`）\n- **官方免费与会员方案（核对 `trae.cn/pricing`）**：\n  - **免费版 Free（¥0）**：**每月 500 积分**，所有功能可用，支持 **2 个云端任务同时执行**，内置 Seed-2.1-Turbo / Seed-Code（5 折）与 DeepSeek-V4.1-Flash / V4-Pro（闲时 5 折）。\n  - **会员 Lite**：¥49/月（首月 ¥39），2,000 积分/月 + 签到多得 3,000 积分。\n  - **会员 Pro**：¥99/月（首月 ¥69），4,000 积分/月 + 签到 3,000 积分，支持 **10 个云端任务并发**。\n- **为什么推荐给普通人**：中文界面、自带完整代码编辑器和实时预览，支持把“从需求拆解到写代码再到云端执行”全打包在一个窗口里完成（**第 13 章有完整手把手从 0 到 1 实战**）。\n\n---\n\n### 二、Qwen Code（阿里开源终端智能体）\n\n- **官方仓库**：`https://github.com/QwenLM/qwen-code`\n- **安装方式**：\n  ```bash\n  npm install -g @qwen-code/qwen-code\n  qwen --version\n  ```\n- **2026 年底配置避坑**：早期教程提到的旧免费 OAuth 登录通道已由官方停用（见 GitHub Issue #17505），现在请直接去 **阿里云百炼（DashScope）** 或 **DeepSeek 开放平台**申请 API Key，按 OpenAI 兼容模式填入 `OPENAI_API_KEY` 和 `OPENAI_BASE_URL` 即可畅通使用。\n- **通过菜单连接模型**：在项目文件夹的终端中运行 `qwen`，首次启动会出现连接菜单；之后也可以输入 `/auth` 再次打开。已有阿里云百炼 API Key 的用户选择 **Alibaba ModelStudio**，使用 DeepSeek API Key 的用户选择 **Third-party Providers**，再按提示填写。如果你已在 [Qwen Chat](https://chat.qwen.ai/) 订阅 **Plus** 或 **Pro**，可以选择 **Qwen Account with Subscription**，在浏览器中登录同一个账号，这样就不用手动填写 API Key。这是付费订阅方式，以前的免费 OAuth 通道并未因此恢复。来源：[Qwen Code 官方连接说明](https://qwenlm.github.io/qwen-code-docs/zh/users/configuration/auth/)。\n- **0.36.0 权限更新**：Qwen Code 于 2027 年 1 月 1 日发布 [v0.36.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0)。在会询问权限的模式（Ask Permissions）下，即使终端命令只读取文件、不修改文件，遇到以下两种情况，Qwen Code 现在也会先询问你：命令要读取当前项目文件夹以外的文件（Qwen Code 自己使用的目录除外），或者命令使用了 Qwen Code 无法识别的选项。你之前设置的允许规则仍然有效。Auto 模式仍可直接读取项目外的普通文件，这一版本加强了对已知敏感位置的检查。遇到确认提示时，先看清要读取的文件，不希望 AI 看到就拒绝。通过 npm 安装的用户需要 Node.js 22 或更高版本，可运行 `npm install -g @qwen-code/qwen-code@latest` 升级，再用 `qwen --version` 查看当前版本。\n\n---\n\n### 三、Hermes Agent（多平台开源智能体框架）\n\n- 适合想把智能体接入日常聊天工具、支持跨模型自由切换和长期定时任务的用户（已发布桌面稳定版）。可通过官方安装脚本部署，并自由挂载 DeepSeek、Qwen 或海外模型 API。\n\n---\n\n### 四、Ollama 本地部署（零 API 费用 + 100% 数据不出电脑）\n\n如果你要处理**公司机密文档、财务表格或隐私日记**，不想把任何数据发到云端服务器，就用 **Ollama**：\n\n1. 去官网 `https://ollama.com` 下载对应系统安装包（支持 Windows / macOS / Linux）。\n2. 打开终端，根据你电脑的内存（或显存）拉取一个本地模型：\n   - **8GB–16GB 内存电脑**：`ollama run qwen3:8b` 或 `ollama run deepseek-r1:8b`\n   - **32GB+ 内存（如 Mac 统一内存）**：`ollama run qwen3:32b`\n3. **常用 3 条命令**：\n   - `ollama list`：查看已下载的模型\n   - `ollama ps`：查看当前正在后台运行的模型\n   - `ollama rm 模型名`：删掉不用的模型释放硬盘空间\n4. **本地与云端按需切换**：本地跑模型**永远免费**；如果偶尔遇到本机显卡带不动的大任务，Ollama 官方也提供按 token 计费的云端算力套餐供按需升级。"
   },
   {
     "id": "chapter-8",
@@ -205,7 +205,7 @@ export const tutorialSections: TutorialSection[] = [
   {
     "id": "section-1514",
     "number": "A",
-    "title": "附录 A：主流工具命令速查总表（V0.4.2）",
+    "title": "附录 A：主流工具命令速查总表（V0.4.3）",
     "kind": "appendix",
     "part": "附录与资源",
     "markdown": "### 1. Claude Code（官方原生安装）\n```bash\n# macOS / Linux 安装\ncurl -fsSL https://claude.ai/install.sh | bash\n# Windows PowerShell 安装\nirm https://claude.ai/install.ps1 | iex\n\nclaude              # 在当前目录启动交互会话\n# 常用斜杠命令：/init  /compact  /clear  /context  /cost  /agents  /mcp\n# 快捷键：Shift + Tab 切换 Plan Mode / 自动编辑模式\n```\n\n### 2. OpenAI Codex CLI\n```bash\nnpm install -g @openai/codex\ncodex                       # 启动交互会话\ncodex exec \"运行测试并修复报错\"  # 非交互单次执行（适合脚本/CI）\n# 常用斜杠命令：/init（生成 AGENTS.md） /model  /permissions  /review  /status\n```\n\n### 3. Qwen Code（开源 CLI）\n```bash\nnpm install -g @qwen-code/qwen-code\nqwen --version\n# 配置阿里云百炼或 DeepSeek 等 OpenAI 兼容 API Key 后启动 qwen\n```\n\n### 4. Ollama（本地离线模型）\n```bash\nollama run qwen3:8b         # 下载并运行本地模型\nollama list                 # 查看已下载模型\nollama ps                   # 查看正在运行的模型\nollama rm qwen3:8b          # 删除模型释放空间\n```\n\n### 5. Git 救命 5 条命令（做项目必背）\n```bash\ngit status                  # 看哪些文件改了\ngit diff                    # 逐行看具体改了什么\ngit add -A && git commit -m \"说明\"  # 存档\ngit checkout -- .           # 放弃当前未提交的全部修改（后悔药）\ngit log --oneline -n 10     # 查看最近 10 次存档记录\n```"
@@ -256,6 +256,6 @@ export const tutorialSections: TutorialSection[] = [
     "title": "结语：从今天起，做一个会指挥智能体的普通人",
     "kind": "supplement",
     "part": "第八篇 安全与合规",
-    "markdown": "读到这里，你已经走完了 **《Agent小黄书》V0.4.2**。\n\n过去一年里，很多曾经爆火的工具更名了、合并了，甚至停更了；以后还会有更强的新模型和新工具出现。但请记住：**工具永远在变，底层心法不变**——\n\n1. **先动手，再完美**：不要等把所有概念都背熟才开始。合上这页，挑第 13、14、15 章里最顺手的那一套实战，今天就把你的第一个真实小项目做出来并分享出去。\n2. **用规格管住 AI，用验收兜住底线**：你不需要成为背诵语法的程序员，但你可以成为极其出色的“需求定义者”和“质量把关人”。\n3. **敬畏商业常识与合规红线**：离割韭菜的暴富神话远一点，离具体人群的真实痛点近一点。\n\n祝你用智能体把时间还给自己，把想法变成作品。我们下一个版本见！"
+    "markdown": "读到这里，你已经走完了 **《Agent小黄书》V0.4.3**。\n\n过去一年里，很多曾经爆火的工具更名了、合并了，甚至停更了；以后还会有更强的新模型和新工具出现。但请记住：**工具永远在变，底层心法不变**——\n\n1. **先动手，再完美**：不要等把所有概念都背熟才开始。合上这页，挑第 13、14、15 章里最顺手的那一套实战，今天就把你的第一个真实小项目做出来并分享出去。\n2. **用规格管住 AI，用验收兜住底线**：你不需要成为背诵语法的程序员，但你可以成为极其出色的“需求定义者”和“质量把关人”。\n3. **敬畏商业常识与合规红线**：离割韭菜的暴富神话远一点，离具体人群的真实痛点近一点。\n\n祝你用智能体把时间还给自己，把想法变成作品。我们下一个版本见！"
   }
 ];

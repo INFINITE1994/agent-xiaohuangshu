@@ -1,11 +1,11 @@
-# Agent Yellow Book (V0.4.2 · Updated Jan 1, 2027)
+# Agent Yellow Book (V0.4.3 · Updated Jan 2, 2027)
 
 > A practical late-2026 handbook covering AI agent fundamentals, frontier agent engineering, 3 end-to-end 0-to-1 hands-on project walkthroughs, and realistic monetization.
 
 <!-- unit: book-introduction | part: Preface & Getting Started -->
-## Agent Yellow Book: From Zero to Shippable AI Agents (V0.4.2)
+## Agent Yellow Book: From Zero to Shippable AI Agents (V0.4.3)
 
-> **Edition Note: V0.4.2 (Updated Jan 1, 2027)**
+> **Edition Note: V0.4.3 (Updated Jan 2, 2027)**
 > This is a practical **AI Agent handbook** written for everyday people, knowledge workers, and solo creators. You do not need to be a professional programmer: if you can describe what you want clearly, copy-paste commands, and verify results step by step, you can turn ideas into working web apps, automations, and shippable projects with late-2026 AI tools.
 
 ### What Is New in V0.4?
@@ -355,6 +355,8 @@ If you want zero VPN headaches—or 100% offline privacy for sensitive documents
   qwen --version
   ```
 - **Late-2026 Setup Note**: The older free OAuth tier has been discontinued (confirmed in GitHub Issue #17505). Configure an API key from **Alibaba Cloud DashScope (Bailian)** or **DeepSeek** via OpenAI-compatible environment variables (`OPENAI_API_KEY` & `OPENAI_BASE_URL`).
+- **Connect a model from the menu**: Run `qwen` in a terminal opened in your project folder. A connection menu appears on first launch; you can open it again later by entering `/auth`. If you already have an Alibaba Cloud DashScope (Bailian) API key, choose **Alibaba ModelStudio**. If you use a DeepSeek API key, choose **Third-party Providers**. Then follow the prompts. If you already subscribe to **Plus** or **Pro** on [Qwen Chat](https://chat.qwen.ai/), you can choose **Qwen Account with Subscription** and sign in to the same account in your browser, without entering an API key manually. This option requires a paid subscription; it does not restore the old free OAuth access. Source: [Qwen Code official authentication guide](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/).
+- **Permission update in 0.36.0**: Qwen Code released [v0.36.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0) on January 1, 2027. In Ask Permissions mode, even a terminal command that only reads files without changing them now requires your confirmation in two cases: the command reads files outside the current project folder (excluding directories used by Qwen Code itself), or it uses an option that Qwen Code does not recognize. Previously configured allow rules still apply. Auto mode can still read ordinary files outside the project, and this release strengthens checks on known sensitive locations. When you see a confirmation prompt, check which file will be read, and decline if you do not want the AI to see it. Users who installed Qwen Code with npm need Node.js 22 or later. Run `npm install -g @qwen-code/qwen-code@latest` to upgrade, then run `qwen --version` to check the current version.
 
 ---
 
@@ -991,7 +993,7 @@ Agents that can edit files, run terminal commands, and browse the web need clear
 ---
 
 <!-- unit: section-1514 | part: Appendices & Resources -->
-## Appendix A: Command Cheat Sheet (V0.4.2)
+## Appendix A: Command Cheat Sheet (V0.4.3)
 
 ### 1. Claude Code (Official Native Installer)
 ```bash
@@ -1510,7 +1512,7 @@ If you only want to remember the most common ones, these 6 are enough:
 <!-- unit: section-1706 | part: Part 8: Safety & Compliance -->
 ## Epilogue: Start Directing Agents Today
 
-You have finished **Agent Yellow Book V0.4.2**.
+You have finished **Agent Yellow Book V0.4.3**.
 
 Tools will keep changing—new models will launch and older ones will retire. What stays timeless are three habits:
 1. **Ship first, polish second**: Pick one walkthrough from Chapters 13, 14, or 15 and publish your first working project today.

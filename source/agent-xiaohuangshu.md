@@ -1,11 +1,11 @@
-# Agent小黄书（V0.4.2 · 2027-01-01 更新）
+# Agent小黄书（V0.4.3 · 2027-01-02 更新）
 
 > 从零基础、2026 前沿智能体工程、主流应用从 0 到 1 实操项目到合规变现的全链路实战指南。
 
 <!-- unit: book-introduction | part: 前言与准备 -->
-## Agent小黄书：从零基础到变现的全链路指南（V0.4.2）
+## Agent小黄书：从零基础到变现的全链路指南（V0.4.3）
 
-> **版本说明：V0.4.2（2027-01-01 更新）**
+> **版本说明：V0.4.3（2027-01-02 更新）**
 > 本书是一本写给普通人、职场人与独立创作者的 **AI 智能体（AI Agent）实战手册**。你不一定要会写代码，但只要能把需求说清楚、会复制粘贴指令、愿意按步骤验收结果，就能用 2026 年底最新的 AI 工具把想法变成真正能用的网页、自动化工具或可交付项目。
 
 ### V0.4 相比旧版做了哪些大升级？
@@ -377,7 +377,9 @@ codex --version
   npm install -g @qwen-code/qwen-code
   qwen --version
   ```
-- **2026 年底配置避坑**：早期教程提到的旧免费 OAuth 登录通道已由官方停用（见 GitHub Issue #17505），现在请直接去**阿里云百炼（DashScope）**或 **DeepSeek 开放平台**申请 API Key，按 OpenAI 兼容模式填入 `OPENAI_API_KEY` 和 `OPENAI_BASE_URL` 即可畅通使用。
+- **2026 年底配置避坑**：早期教程提到的旧免费 OAuth 登录通道已由官方停用（见 GitHub Issue #17505），现在请直接去 **阿里云百炼（DashScope）** 或 **DeepSeek 开放平台**申请 API Key，按 OpenAI 兼容模式填入 `OPENAI_API_KEY` 和 `OPENAI_BASE_URL` 即可畅通使用。
+- **通过菜单连接模型**：在项目文件夹的终端中运行 `qwen`，首次启动会出现连接菜单；之后也可以输入 `/auth` 再次打开。已有阿里云百炼 API Key 的用户选择 **Alibaba ModelStudio**，使用 DeepSeek API Key 的用户选择 **Third-party Providers**，再按提示填写。如果你已在 [Qwen Chat](https://chat.qwen.ai/) 订阅 **Plus** 或 **Pro**，可以选择 **Qwen Account with Subscription**，在浏览器中登录同一个账号，这样就不用手动填写 API Key。这是付费订阅方式，以前的免费 OAuth 通道并未因此恢复。来源：[Qwen Code 官方连接说明](https://qwenlm.github.io/qwen-code-docs/zh/users/configuration/auth/)。
+- **0.36.0 权限更新**：Qwen Code 于 2027 年 1 月 1 日发布 [v0.36.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0)。在会询问权限的模式（Ask Permissions）下，即使终端命令只读取文件、不修改文件，遇到以下两种情况，Qwen Code 现在也会先询问你：命令要读取当前项目文件夹以外的文件（Qwen Code 自己使用的目录除外），或者命令使用了 Qwen Code 无法识别的选项。你之前设置的允许规则仍然有效。Auto 模式仍可直接读取项目外的普通文件，这一版本加强了对已知敏感位置的检查。遇到确认提示时，先看清要读取的文件，不希望 AI 看到就拒绝。通过 npm 安装的用户需要 Node.js 22 或更高版本，可运行 `npm install -g @qwen-code/qwen-code@latest` 升级，再用 `qwen --version` 查看当前版本。
 
 ---
 
@@ -1058,7 +1060,7 @@ AI 越火，盯着普通人钱包的镰刀就越多。赚钱之前，先学会**
 ---
 
 <!-- unit: section-1514 | part: 附录与资源 -->
-## 附录 A：主流工具命令速查总表（V0.4.2）
+## 附录 A：主流工具命令速查总表（V0.4.3）
 
 ### 1. Claude Code（官方原生安装）
 ```bash
@@ -1577,7 +1579,7 @@ git log --oneline -n 10     # 查看最近 10 次存档记录
 <!-- unit: section-1706 | part: 第八篇 安全与合规 -->
 ## 结语：从今天起，做一个会指挥智能体的普通人
 
-读到这里，你已经走完了 **《Agent小黄书》V0.4.2**。
+读到这里，你已经走完了 **《Agent小黄书》V0.4.3**。
 
 过去一年里，很多曾经爆火的工具更名了、合并了，甚至停更了；以后还会有更强的新模型和新工具出现。但请记住：**工具永远在变，底层心法不变**——
 
